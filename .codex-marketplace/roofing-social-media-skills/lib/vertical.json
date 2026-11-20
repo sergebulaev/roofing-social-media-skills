@@ -1,0 +1,23 @@
+{
+  "slug": "roofing",
+  "slug_prefix": "roofing",
+  "repo": "roofing-social-media-skills",
+  "display_name": "Roofing Social Media Skills",
+  "memory_dir_name": "roofing-memory",
+  "memory_env": "ROOFING_MEMORY_DIR",
+  "skills": {
+    "planner": "roofing-content-planner",
+    "writer": "roofing-post-writer",
+    "signature": "roofing-storm-watch"
+  },
+  "languages": [
+    "en"
+  ],
+  "domains": [
+    "weather"
+  ],
+  "feeds": [
+    "nws_alerts",
+    "spc_hail"
+  ]
+}

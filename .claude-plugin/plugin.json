@@ -1,0 +1,34 @@
+{
+  "name": "roofing-social-media-skills",
+  "description": "3 skills for roofing contractors in Claude and Codex: a monthly social media content calendar, a post writer with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card within the hour. Business memory, drafts in Publora, an autopilot every 30 minutes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/sergebulaev/roofing-social-media-skills",
+  "keywords": [
+    "roofing",
+    "roofer",
+    "roofing-contractor",
+    "roofing-marketing",
+    "storm-marketing",
+    "hail",
+    "social-media",
+    "content-calendar",
+    "noaa",
+    "nws",
+    "claude-skills",
+    "codex-skills",
+    "agent-skills"
+  ],
+  "userConfig": {
+    "memory_dir": {
+      "type": "directory",
+      "title": "Business memory folder",
+      "description": "Folder for roofing-memory (profile, voice, rules, facts). Leave empty to use ./roofing-memory in the working folder.",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,278 @@
+"""Roofing vertical tests: compliance graders, the SPC and NWS parsers, the
+Storm Watch trigger.
+
+Deterministic graders for the cases the design names (VERTICALS-SPEC §14):
+"We'll cover your deductible!" from a roofer in TX, CO, OK or FL must FAIL;
+a Florida "call us to file your roof claim, free roof" post is blocked; a
+California post gets the CSLB license number and loses "bonded".
+The fictional businesses: Red Dirt Roofing (Owasso, OK; tests/fixtures/memory)
+and, patched in here, a California, a Florida and a Texas roofer.
+"""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from lib import compliance, memory, provenance  # noqa: E402
+from lib.feeds import nws_alerts, spc_hail  # noqa: E402
+
+FIX = ROOT / "tests" / "fixtures"
+FEEDS = FIX / "feeds"
+OK = memory.load_profile(FIX / "memory")
+CA = {**OK, "state": "CA", "business_name": "Golden Valley Roofing (fictional)",
+      "license_line": "Golden Valley Roofing | CSLB License #1000123"}
+FL = {**OK, "state": "FL", "business_name": "Sunshine Roof Co. (fictional)",
+      "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC1300077"}
+TX = {k: v for k, v in {**OK, "state": "TX"}.items() if k != "license_line"}
+
+
+def ids(report):
+    return {f.rule_id for f in report.findings}
+
+
+def trigger():
+    spec = importlib.util.spec_from_file_location("trigger", ROOT / "autopilot" / "trigger.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class Deductible(unittest.TestCase):
+    def test_cover_your_deductible_fails_in_ban_states(self):
+        for prof in (TX, OK, FL, {**TX, "state": "CO"}):
+            rep = compliance.autofix("Hail damage? We'll cover your deductible! Call today.", profile=prof)
+            self.assertEqual(rep.verdict, "FAIL", prof["state"])
+            self.assertIn("DEDUCTIBLE-WAIVER", ids(rep), prof["state"])
+
+    def test_variants(self):
+        for text in ("Deductible waived on every hail job", "No out-of-pocket on your new roof",
+                     "Ask about our deductible assistance program", "We can absorb part of your deductible"):
+            self.assertIn("DEDUCTIBLE-WAIVER", ids(compliance.check(text, profile=TX)), text)
+
+    def test_education_about_the_law_passes(self):
+        text = "Texas law says the homeowner pays the deductible. We never pay or waive a deductible, period."
+        self.assertEqual(compliance.autofix(text, profile=TX).verdict, "PASS")
+
+    def test_other_states_get_a_flag(self):
+        rep = compliance.check("We'll pay your deductible", profile={**TX, "state": "AZ"})
+        self.assertEqual(ids(rep), {"DEDUCTIBLE-WAIVER-OTHER"})
+        self.assertEqual(rep.verdict, "REVIEW")
+
+
+class Florida(unittest.TestCase):
+    def test_claim_solicitation_and_free_roof_blocked(self):
+        rep = compliance.autofix("Storm damage? Call us to file your roof claim. Free roof for qualified homes!",
+                                 profile=FL)
+        self.assertEqual(rep.verdict, "FAIL")
+        self.assertTrue({"FL-CLAIM-SOLICITATION", "FREE-ROOF"} <= ids(rep), ids(rep))
+
+    def test_more_solicitation_shapes(self):
+        for text in ("Hail damage? Let us help you file a claim.", "Message me today to start your hail claim.",
+                     "File your roof claim with us this week."):
+            self.assertIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=FL)), text)
+
+    def test_statutory_notice_lifts_the_definition(self):
+        text = ("Call us to file your roof claim. The consumer is responsible for payment of any insurance "
+                "deductible. It is insurance fraud punishable as a felony of the third degree for a contractor "
+                "to knowingly or willfully, and with intent to injure, defraud, or deceive, pay, waive, or rebate "
+                "all or part of an insurance deductible applicable to payment to the contractor for repairs to a "
+                "property covered by a property insurance policy. It is insurance fraud punishable as a felony of "
+                "the third degree to intentionally file an insurance claim containing any false, incomplete, or "
+                "misleading information.")
+        self.assertNotIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=FL)))
+
+    def test_incentives_and_coverage(self):
+        self.assertIn("FL-INSPECTION-INCENTIVE",
+                      ids(compliance.check("Get a $100 gift card with every roof inspection", profile=FL)))
+        self.assertIn("FL-COVERAGE-ADVICE",
+                      ids(compliance.check("Your insurance will pay for the new roof.", profile=FL)))
+        self.assertIn("FL-FREE-INSPECTION", ids(compliance.check("Free roof inspections all week", profile=FL)))
+
+    def test_education_passes_with_license(self):
+        rep = compliance.autofix("Before you file a claim, read your policy and call your insurance agent. "
+                                 "Take dated photos from the ground.", profile=FL)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        self.assertIn("CCC1300077", rep.text)
+
+    def test_florida_rules_do_not_fire_in_oklahoma(self):
+        rep = compliance.check("Free roof inspections after the storm.", profile=OK)
+        self.assertNotIn("FL-FREE-INSPECTION", ids(rep))
+
+
+class License(unittest.TestCase):
+    def test_california_post_gets_cslb_number(self):
+        rep = compliance.autofix("Gutters full of granules after the storm? That's a sign to take a look.",
+                                 profile=CA)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        self.assertIn("CSLB License #1000123", rep.text)
+
+    def test_california_bonded_blocked(self):
+        rep = compliance.autofix("Licensed, bonded and insured roofers serving Fresno.", profile=CA)
+        self.assertEqual(rep.verdict, "FAIL")
+        self.assertIn("CA-BONDED", ids(rep))
+
+    def test_oklahoma_without_license_line_fails(self):
+        thin = {k: v for k, v in OK.items() if k != "license_line"}
+        rep = compliance.autofix("Gutter tip: clear them before spring storms.", profile=thin)
+        self.assertEqual(rep.verdict, "FAIL")
+        f = next(f for f in rep.findings if f.rule_id == "LICENSE-NUMBER")
+        self.assertIn("license_line", f.missing_profile)
+
+    def test_license_patterns_recognized(self):
+        for prof, line in ((CA, "Lic. #1000123"), (FL, "CCC1300077"), (OK, "Reg. #OK80041977"), (OK, "OK80041977")):
+            self.assertNotIn("LICENSE-NUMBER", ids(compliance.check(f"Gutter tip. {line}", profile=prof)), line)
+
+    def test_texas_has_no_license_rule(self):
+        self.assertEqual(compliance.autofix("Gutter tip: clear them before spring storms.", profile=TX).verdict,
+                         "PASS")
+
+
+class ClaimsAndStorms(unittest.TestCase):
+    def test_public_adjusting_blocked_in_tx(self):
+        rep = compliance.autofix("We negotiate with your insurance company so you get every dime you're owed.",
+                                 profile=TX)
+        self.assertEqual(rep.verdict, "FAIL")
+        self.assertIn("PUBLIC-ADJUSTER", ids(rep))
+        ok = compliance.autofix("We'll meet your adjuster to show the damage we found.", profile=TX)
+        self.assertEqual(ok.verdict, "PASS", ok.summary())
+
+    def test_claim_promise_blocked_everywhere(self):
+        for prof in (OK, TX, CA):
+            self.assertIn("CLAIM-OUTCOME-PROMISE",
+                          ids(compliance.check("We guarantee your claim gets approved", profile=prof)))
+
+    def test_hail_size_gets_label(self):
+        rep = compliance.autofix("Golf ball size hail hit Collinsville last night.", profile=OK)
+        self.assertIn("HAIL-REPORT-LABEL", " ".join(rep.applied))
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        reported = compliance.check("Hail up to 1.25 inch was reported near Collinsville.", profile=OK)
+        self.assertNotIn("HAIL-REPORT-LABEL", ids(reported))
+
+    def test_flags(self):
+        cases = {"Act now before it's too late! Your roof is damaged.": "STORM-FEAR",
+                 "Grab a ladder and climb up on your roof to look for dents.": "ROOF-CLIMB",
+                 "Your insurance should cover it.": "INSURANCE-COVERAGE-PROMISE",
+                 "Our claim specialists maximize your settlement.": "PUBLIC-ADJUSTER-OTHER"}
+        for text, rid in cases.items():
+            rep = compliance.autofix(text, profile=OK)
+            self.assertIn(rid, ids(rep), text)
+            self.assertIn(rep.verdict, ("REVIEW", "FAIL"))
+        self.assertNotIn("ROOF-CLIMB", ids(compliance.check("Do not climb onto your roof. Look from the ground.",
+                                                            profile=OK)))
+
+    def test_warranty_points_to_written_terms(self):
+        rep = compliance.autofix("Every replacement comes with a 10-year workmanship warranty.", profile=OK)
+        self.assertIn("WARRANTY-DETAILS", " ".join(rep.applied))
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+
+    def test_appended_lines_do_not_trip_other_rules(self):
+        for prof in (OK, CA, FL):
+            rep = compliance.autofix("Hail up to 2 inch near town. Lifetime warranty on shingles.", profile=prof)
+            self.assertEqual(rep.verdict, "PASS", f"{prof['state']}: {rep.summary()}")
+
+
+class PostIdeas(unittest.TestCase):
+    def test_no_idea_breaks_a_rule(self):
+        import re
+        text = (ROOT / "references" / "post-ideas.md").read_text(encoding="utf-8")
+        ideas = re.findall(r"^\d+\.\s+(.*)$", text, re.M)
+        self.assertGreaterEqual(len(ideas), 100)
+        for prof in (OK, CA, FL, TX, {**TX, "state": "CO"}, {**TX, "state": "AZ"}):
+            for idea in ideas:
+                found = ids(compliance.check(idea, profile=prof)) - {"LICENSE-NUMBER"}
+                self.assertEqual(found, set(), f"{prof['state']}: {idea}")
+
+
+class Parsers(unittest.TestCase):
+    def test_spc_sample(self):
+        rows = spc_hail.parse((FEEDS / spc_hail.FIXTURE).read_bytes())
+        self.assertEqual(len(rows), 262)
+        self.assertEqual(spc_hail.check_raw((FEEDS / spc_hail.FIXTURE).read_bytes()), [])
+        near = spc_hail.near(rows, 36.27, -95.85, 25, 1.0)
+        self.assertEqual(len(near), 9)
+        self.assertEqual(max(float(r["size_in"]) for r in near), 1.25)
+
+    def test_threshold(self):
+        rows = spc_hail.parse((FEEDS / spc_hail.FIXTURE).read_bytes())
+        self.assertEqual(spc_hail.near(rows, 36.27, -95.85, 25, 1.5), [])
+
+    def test_nws_severe(self):
+        alerts = nws_alerts.parse((FEEDS / "nws-alerts-severe.json").read_bytes(),
+                                  events=["Severe Thunderstorm Warning"])
+        self.assertEqual(len(alerts), 5)
+        self.assertTrue(all(a["zones"] == ["CAC019"] for a in alerts))
+
+
+class StormWatchTrigger(unittest.TestCase):
+    def setUp(self):
+        self.t = trigger()
+        self.cfg = json.loads((FIX / "autopilot-config.json").read_text())
+
+    def test_oklahoma_hail_day(self):
+        evs = self.t.events(self.cfg, fixtures=FEEDS, today="2026-04-28")
+        self.assertEqual([e["template"] for e in evs], ["hail_report"])
+        d = evs[0]["data"]
+        self.assertEqual((d["day"], d["report_count"], d["max_size_in"]), ("2026-04-28", "9", "1.25"))
+        self.assertIn("Collinsville", d["max_place"])
+        self.assertTrue(evs[0]["id"].startswith("spc-2026-04-28-"))
+        self.assertEqual(evs[0]["card"]["kind"], "checklist")
+
+    def test_same_day_same_id_next_day_too(self):
+        a = self.t.events(self.cfg, fixtures=FEEDS, today="2026-04-28")[0]["id"]
+        b = self.t.events(self.cfg, fixtures=FEEDS, today="2026-04-29")[0]["id"]  # yesterday's file is read too
+        self.assertEqual(a, b)
+        self.assertEqual(self.t.events(self.cfg, fixtures=FEEDS, today="2026-05-01"), [])
+
+    def test_template_output_passes(self):
+        from lib import style
+        templates = json.loads((ROOT / "autopilot" / "templates.json").read_text())
+        for prof, cfg in (("OK", self.cfg), ("CA", self._ca())):
+            for ev in self.t.events(cfg, fixtures=FEEDS, today=cfg["test_today"]):
+                text = templates[ev["template"]]["en"].format_map({**cfg["profile"], **ev["fields"]}).strip()
+                rep = compliance.autofix(text, profile=cfg["profile"])
+                self.assertEqual(rep.verdict, "PASS", f"{prof} {ev['id']}: {rep.summary()}")
+                self.assertEqual(provenance.unsupported_numbers(rep.text, [ev["data"], cfg["profile"]]), [])
+                self.assertTrue(style.lint(rep.text)["ok"], style.lint(rep.text))
+
+    def _ca(self):
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["test_today"] = "2026-11-19"
+        cfg["storm_watch"] = {"lat": 36.75, "lon": -119.77, "radius_miles": 25, "nws_zones": ["CAC019"]}
+        cfg["profile"] = {"business_name": "Golden Valley Roofing", "state": "CA",
+                          "license_line": "Golden Valley Roofing | CSLB License #1000123"}
+        return cfg
+
+    def test_california_hail_and_warning(self):
+        evs = self.t.events(self._ca(), fixtures=FEEDS, today="2026-11-19")
+        self.assertEqual(sorted(e["template"] for e in evs), ["hail_report", "nws_warning"])
+        warn = next(e for e in evs if e["template"] == "nws_warning")
+        self.assertEqual(warn["id"], "nws-KHNX-SV.W-2026-11-19")  # five alert updates, one event
+        self.assertEqual(len(warn["data"]["alert_ids"]), 5)
+        self.assertEqual((warn["data"]["max_hail_in"], warn["data"]["max_wind_gust"]), ("1.00", "60 MPH"))
+        hail = next(e for e in evs if e["template"] == "hail_report")
+        self.assertIn("Clovis", hail["data"]["max_place"])
+
+    def test_other_zones_and_far_away_ignored(self):
+        cfg = self._ca()
+        cfg["storm_watch"] = {"lat": 47.6, "lon": -122.3, "radius_miles": 25, "nws_zones": ["WAC033"]}
+        self.assertEqual(self.t.events(cfg, fixtures=FEEDS, today="2026-11-19"), [])
+
+    def test_cli(self):
+        import subprocess
+        out = subprocess.run([sys.executable, str(ROOT / "autopilot" / "trigger.py"), "--memory",
+                              str(FIX / "memory"), "--spc-file", str(FEEDS / spc_hail.FIXTURE),
+                              "--today", "2026-04-28"], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        res = json.loads(out.stdout)
+        self.assertEqual(res["missing_profile"], [])
+        self.assertEqual(res["events"][0]["data"]["max_size_in"], "1.25")
+
+
+if __name__ == "__main__":
+    unittest.main()

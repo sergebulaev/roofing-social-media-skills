@@ -1,0 +1,42 @@
+{
+  "name": "roofing-social-media-skills",
+  "owner": {
+    "name": "Serge Bulaev",
+    "url": "https://github.com/sergebulaev"
+  },
+  "metadata": {
+    "description": "Claude skills for roofing social media: post ideas from NOAA hail reports and NWS storm warnings, contractor license and storm-chaser rule check, images and scheduling. Claude Code, Codex, Claude."
+  },
+  "plugins": [
+    {
+      "name": "roofing-social-media-skills",
+      "source": "./",
+      "description": "3 skills for roofing contractors in Claude and Codex: a monthly social media content calendar, a post writer with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card within the hour. Business memory, drafts in Publora, an autopilot every 30 minutes.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Serge Bulaev",
+        "url": "https://github.com/sergebulaev"
+      },
+      "homepage": "https://github.com/sergebulaev/roofing-social-media-skills",
+      "license": "MIT",
+      "keywords": [
+        "roofing",
+        "roofer",
+        "roofing-contractor",
+        "roofing-marketing",
+        "storm-marketing",
+        "hail",
+        "social-media",
+        "content-calendar",
+        "noaa",
+        "nws",
+        "claude-skills",
+        "codex-skills",
+        "agent-skills",
+        "anthropic",
+        "ai-agents"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

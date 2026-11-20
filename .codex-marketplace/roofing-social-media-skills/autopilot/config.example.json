@@ -1,0 +1,33 @@
+{
+  "repo": "roofing-social-media-skills",
+  "language": "en",
+  "mode": "llm",
+  "max_drafts_per_day": 3,
+  "cards": true,
+  "platforms": [
+    "facebook-REPLACE_WITH_YOUR_CONNECTION_ID",
+    "instagram-REPLACE_WITH_YOUR_CONNECTION_ID"
+  ],
+  "storm_watch": {
+    "lat": "",
+    "lon": "",
+    "radius_miles": 25,
+    "min_hail_in": 1.0,
+    "nws_zones": [],
+    "nws_events": [
+      "Severe Thunderstorm Warning",
+      "Tornado Warning",
+      "Hurricane Warning",
+      "High Wind Warning",
+      "Winter Storm Warning"
+    ]
+  },
+  "profile": {
+    "business_name": "Your business as licensed",
+    "owner_name": "",
+    "state": "",
+    "license_line": "",
+    "handle": "",
+    "pixfaro_brand_kit": "no"
+  }
+}
