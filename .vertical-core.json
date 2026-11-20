@@ -1,5 +1,5 @@
 {
- "core_commit": "476c549",
+ "core_commit": "70c0e20",
  "vertical": "roofing",
  "note": "Written by vertical-skills-core/generator. Shared and generated files are listed with their hashes; do not edit them here.",
  "files": {
@@ -26,7 +26,7 @@
   "lib/_env.py": "3ef985cdad2a0149c6f9d86c9aab0f9b213e35dd97579f2f31b5f5122639a0ba",
   "lib/_http.py": "f12904c4213943d196784a6ad4c3ef6836ef6a1ab7d585f3e48e10a575e5ab74",
   "lib/cards.py": "28c11e89295b49a9d201fe4bc1b2d53482b65e94aaacde0f720e1aa6383070ab",
-  "lib/compliance.py": "47a14436ec0715259b13206d9d0e124528cef0e2c073da8151fc7e1916779c83",
+  "lib/compliance.py": "a0bbe9b6f4b6287ec1aa9075d0e2527a0f82553a4d0edc800b4dc9b8b12ac0a0",
   "lib/feeds/__init__.py": "bb8535126c8b5740c78d403046abaf833589d2e3d56296e4a22f6a930a001363",
   "lib/feeds/holidays.py": "d00334186111d1ae47e06a1076275e683baf6ba112b265e070df1fd99d7a89a1",
   "lib/feeds/nws_alerts.py": "8c951e280711a68cb35b7a991266b0775dd13e8c3c7df80ce5b2e8c0aad43f37",
@@ -36,7 +36,7 @@
   "lib/pixfaro.py": "0201faf09b988f160c4f7d7eaec64cba57162cef1e62add4036f5a17f633012c",
   "lib/provenance.py": "94a7f7ef16d40769ec56913c5177f70c10814da6c8bb321843b76853b0ed99ba",
   "lib/publora.py": "85eb14c8afc0fa6ba93e8bebbdf5aced4533d1bfe5b3d508f42ab6c795175804",
-  "lib/rules_common.json": "64e7936583d8e5a23148f43e9f1c1dabf1e9fc7f5c12d8ab1d54436d051baed6",
+  "lib/rules_common.json": "a3b4119a6ec6a64421b2f10179a3bf05e495257e7f6e42763fa3fa86b0e8622d",
   "lib/style.py": "9df92de78202552d938f5da60ab414bd5bd44d635ad0841cfb77de48a90e885e",
   "lib/utm.py": "42f35105a7744588ed27495169661fadba6d04be26eac3f47e9cbc68b91bfac3",
   "lib/vertical.json": "56487c68096e9c47387dcd486fe6fd0dddf01e40fd55e3f764aa116ca0184702",
@@ -68,6 +68,6 @@
   "tests/fixtures/feeds/nws-alerts-severe.json": "9563fb25ec1cecfc64174ad8fdf63e01f517421615082d7a3e7a8bb7fa2e2b98",
   "tests/fixtures/feeds/nws-alerts-tx.json": "92c31d73b9d17adc0434d6a41343b9c9f07c3929c93629e78117f59b02b7e4fb",
   "tests/fixtures/feeds/spc-hail-sample.csv": "02cb80f203544905e0115ec795d7af766dd11d5e38baee1b0294f78c7ac95b05",
-  "tests/test_core.py": "087d77be00c0c83bdbad92dd901c118b5c5222785c6333e8e1656e44e19bb739"
+  "tests/test_core.py": "f755f964b0a280ef64a2af8697f838a772bd92c8c498caec1650f8ebe9d610cc"
  }
 }
