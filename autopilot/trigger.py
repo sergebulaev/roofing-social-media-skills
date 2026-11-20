@@ -5,17 +5,26 @@ Contract (autopilot/watch.py): events(config, fixtures, today) -> list of
 
 Two sources, both free and keyless:
 
-1. NOAA Storm Prediction Center preliminary hail reports for the convective
-   day (12Z to 12Z) and the one before it: every report at or above the
-   owner's size (default 1.00 in) within the service radius becomes part of
-   ONE event per SPC day. Event id: spc-<day>-<cell>, the cell being the
-   half-degree grid square of the earliest qualifying report, which does not
-   change as later reports come in, so a storm day is drafted once.
+1. NOAA Storm Prediction Center preliminary hail reports for the current
+   report day (12:00 to 11:59 UTC) and the one before: every report at or
+   above the owner's size (default 1.00 in) within the service radius becomes
+   part of ONE event per report day, id spc-<report day>, so a storm day is
+   drafted once however the reports trickle in. A 404 for the current report
+   day (asked by calendar date before SPC's 12:00 UTC rollover) means "no
+   reports yet", not a dead feed.
 2. National Weather Service active alerts for the owner's county/zone codes
    (UGC): Severe Thunderstorm, Tornado, Hurricane, High Wind and Winter Storm
    Warnings. NWS reissues a warning under a new alert id at every update, so
-   the dedup key is the VTEC office + phenomenon + local date of onset
-   (nws-KHNX-SV.W-2026-11-19), falling back to the alert id.
+   the dedup key is the VTEC event (office, phenomenon, significance,
+   tracking number, year): nws-KHNX.SV.W.0018-2026. A warning whose newest
+   message already says expired or cancelled (or, live, whose end time has
+   passed) when first seen is skipped: a "stay inside" post would be stale.
+
+Hail and warnings fail separately: a dead feed is reported in the job
+summary and the other feed is still checked. A hail event and a warning on
+the same day stay two drafts on purpose: the warning post is about the storm
+while it is active (stay inside), the hail post comes after it with the
+reported sizes; the daily cap (3) and the dedup keys bound the total.
 
 Settings come from config["storm_watch"] (lat, lon, radius_miles,
 min_hail_in, nws_zones, nws_events), else from the profile fields
@@ -30,12 +39,14 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import math
+import os
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from lib import _http  # noqa: E402
 from lib.feeds import nws_alerts, spc_hail  # noqa: E402
 
 SAMPLE_DAY = "2026-04-28"
@@ -92,7 +103,8 @@ def _spc_days(today: str, live: bool) -> list[dt.date]:
     return [d, d - dt.timedelta(days=1)]
 
 
-def _spc_raw(day: dt.date, fixtures: Path | None, files: dict | None = None) -> bytes | None:
+def _spc_raw(day: dt.date, fixtures: Path | None, files: dict | None = None,
+             current: bool = False) -> bytes | None:
     if files is not None:  # CLI: --spc-file PATH for the day given
         path = files.get(day.isoformat())
         return Path(path).read_bytes() if path else None
@@ -103,7 +115,12 @@ def _spc_raw(day: dt.date, fixtures: Path | None, files: dict | None = None) -> 
         if day.isoformat() == SAMPLE_DAY and (Path(fixtures) / spc_hail.FIXTURE).is_file():
             return (Path(fixtures) / spc_hail.FIXTURE).read_bytes()
         return None
-    raw = spc_hail.fetch(f"{day.strftime('%y%m%d')}_rpts")
+    try:
+        raw = spc_hail.fetch(f"{day.strftime('%y%m%d')}_rpts")
+    except _http.HTTPError as exc:
+        if exc.status == 404 and current:  # that report day has not started at SPC yet
+            return None
+        raise
     problems = spc_hail.check_raw(raw)
     if problems:
         raise RuntimeError("SPC hail CSV: " + "; ".join(problems))
@@ -115,23 +132,19 @@ def _place(location: str) -> str:
     return " ".join(w.upper() if w.upper().strip(".") in COMPASS else w for w in location.split())
 
 
-def _cell(lat: float, lon: float) -> str:
-    return f"{math.floor(lat * 2) / 2:+.1f}{math.floor(lon * 2) / 2:+.1f}"
-
-
 def spc_events(s: dict, config: dict, fixtures: Path | None, today: str) -> list[dict]:
     if s["lat"] is None or s["lon"] is None:
         return []
     out = []
     files = config.get("_spc_files")
-    for day in _spc_days(today, live=fixtures is None and files is None):
-        raw = _spc_raw(day, fixtures, files)
+    days = _spc_days(today, live=fixtures is None and files is None)
+    for day in days:
+        raw = _spc_raw(day, fixtures, files, current=day == days[0])
         if raw is None:
             continue
         hits = spc_hail.near(spc_hail.parse(raw), s["lat"], s["lon"], s["radius"], s["min_hail"])
         if not hits:
             continue
-        first = min(hits, key=lambda r: r["time_utc"] if r["time_utc"] >= "1200" else str(2400 + int(r["time_utc"])))
         ranked = sorted(hits, key=lambda r: (-float(r["size_in"]), r["time_utc"]))
         biggest = ranked[0]
         for r in ranked:
@@ -151,7 +164,7 @@ def spc_events(s: dict, config: dict, fixtures: Path | None, today: str) -> list
                 "max_county": biggest["county"], "min_size_in": f"{s['min_hail']:.2f}",
                 "radius_miles": f"{s['radius']:g}", "reports": reports, "source_url": url}
         out.append({
-            "id": f"spc-{day.isoformat()}-{_cell(first['lat'], first['lon'])}",
+            "id": f"spc-{day.isoformat()}",
             "title": f"Hail reported near the service area, {label}",
             "template": "hail_report",
             "fields": {**data, "report_lines": lines, "license_footer": _license_footer(config)},
@@ -179,55 +192,67 @@ def _nws_raw(s: dict, fixtures: Path | None, files: list | None = None) -> list[
     return [raw]
 
 
-def _params(raw: bytes) -> dict:
-    """Alert id -> the VTEC string and hazard parameters the parser does not keep."""
-    out = {}
-    for f in json.loads(raw).get("features", []):
-        p = f.get("properties", {})
-        par = p.get("parameters") or {}
-        out[p.get("id")] = {"vtec": (par.get("VTEC") or [""])[0], "hail": (par.get("maxHailSize") or [""])[0],
-                            "wind": (par.get("maxWindGust") or [""])[0], "sent": p.get("sent") or "",
-                            "type": p.get("messageType") or ""}
-    return out
+def _vtec(alert: dict) -> dict:
+    """'/O.CON.KHNX.SV.W.0018.000000T0000Z-261119T2230Z/' -> its parts."""
+    parts = (alert.get("vtec") or "").strip("/").split(".")
+    if len(parts) < 7:
+        return {}
+    end = parts[6].split("-")[-1]
+    return {"action": parts[1], "office": parts[2], "phen": parts[3], "sig": parts[4], "etn": parts[5],
+            "year": "20" + end[:2] if end[:2].isdigit() and end[:2] != "00" else ""}
 
 
-def _key(alert: dict, extra: dict) -> str:
-    onset = (alert.get("onset") or extra.get("sent") or "")[:10]
-    parts = extra.get("vtec", "").strip("/").split(".")
-    if len(parts) >= 5:  # /O.NEW.KHNX.SV.W.0018.../
-        return f"nws-{parts[2]}-{parts[3]}.{parts[4]}-{onset}"
+def _key(alert: dict) -> str:
+    """One warning = one VTEC event (office, phenomenon, significance, tracking number, year):
+    every update of it keeps the key, a new warning gets a new one."""
+    v = _vtec(alert)
+    if v:
+        year = v["year"] or (alert.get("onset") or "")[:4]
+        return f"nws-{v['office']}.{v['phen']}.{v['sig']}.{v['etn']}-{year}"
     return f"nws-{alert['id']}"
 
 
-def nws_events(s: dict, config: dict, fixtures: Path | None) -> list[dict]:
+def _ended(items: list, now: dt.datetime | None) -> bool:
+    """The newest message says the warning expired or was cancelled, or (live) its end time passed."""
+    last = items[-1]
+    if last.get("message_type") == "Cancel" or _vtec(last).get("action") in ("EXP", "CAN"):
+        return True
+    if now and last.get("ends"):
+        try:
+            return dt.datetime.fromisoformat(last["ends"]) < now
+        except ValueError:
+            return False
+    return False
+
+
+def nws_events(s: dict, config: dict, fixtures: Path | None, now: dt.datetime | None = None) -> list[dict]:
     if not s["zones"]:
         return []
     wanted = set(s["zones"])
     groups: dict[str, list] = {}
+    seen_ids = set()
     for raw in _nws_raw(s, fixtures, config.get("_nws_files")):
-        extra = _params(raw)
         for a in nws_alerts.parse(raw, events=s["events"]):
-            if not wanted & set(a["zones"]):
+            if not wanted & set(a["zones"]) or a["id"] in seen_ids:
                 continue
-            ex = extra.get(a["id"], {})
-            if ex.get("type") == "Cancel":
-                continue
-            groups.setdefault(_key(a, ex), []).append((a, ex))
+            seen_ids.add(a["id"])
+            groups.setdefault(_key(a), []).append(a)
     out = []
     for key, items in sorted(groups.items()):
-        items.sort(key=lambda t: t[1].get("sent", ""))
-        a, ex = items[0]
-        hails = sorted({e["hail"] for _, e in items if e.get("hail")}, key=float)
-        winds = sorted({e["wind"] for _, e in items if e.get("wind")})
-        onset = (a.get("onset") or ex.get("sent") or "")[:10]
+        items.sort(key=lambda x: x.get("onset") or "")
+        if _ended(items, now):
+            continue  # first seen after it ended: a warning post would be stale
+        a = items[0]
+        hails = sorted({x["max_hail_size"] for x in items if x.get("max_hail_size")}, key=float)
+        winds = sorted({x["max_wind_gust"] for x in items if x.get("max_wind_gust")})
+        onset = (a.get("onset") or "")[:10]
         label = _pretty(dt.date.fromisoformat(onset)) if onset else ""
-        parts = ex.get("vtec", "").strip("/").split(".")
-        office = parts[2][1:].lower() if len(parts) >= 3 and len(parts[2]) == 4 else ""
-        url = f"https://www.weather.gov/{office}" if office else "https://www.weather.gov/"
+        office = _vtec(a).get("office", "")
+        url = f"https://www.weather.gov/{office[1:].lower()}" if len(office) == 4 else "https://www.weather.gov/"
         data = {"source": nws_alerts.SOURCE, "event": a["event"], "area": a["area"], "sender": a["sender"] or "",
                 "day": onset, "day_label": label, "max_hail_in": hails[-1] if hails else "",
-                "max_wind_gust": winds[-1] if winds else "", "alert_ids": [i["id"] for i, _ in items],
-                "headline": a["headline"] or "", "source_url": url}
+                "max_wind_gust": winds[-1] if winds else "", "alert_ids": [i["id"] for i in items],
+                "vtec": items[-1].get("vtec", ""), "headline": items[-1].get("headline") or "", "source_url": url}
         hazard = ""
         if hails and winds:
             hazard = f" The warning listed hail up to {hails[-1]} inch and wind gusts up to {winds[-1]}."
@@ -251,9 +276,48 @@ def nws_events(s: dict, config: dict, fixtures: Path | None) -> list[dict]:
     return out
 
 
+def _note(line: str) -> None:
+    """A dead feed is reported, never silent (stdout and the GitHub job summary)."""
+    print(line)
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+
 def events(config: dict, fixtures: Path | None = None, today: str = "") -> list[dict]:
+    """Hail and warnings fail separately: one dead feed must not hide the other.
+    Only when every feed that should run failed does this raise (watch.py then
+    exits 3 with the reason)."""
     s = settings(config)
-    return spc_events(s, config, fixtures, today) + nws_events(s, config, fixtures)
+    live = fixtures is None and config.get("_spc_files") is None and config.get("_nws_files") is None
+    now = dt.datetime.now(dt.timezone.utc) if live else None
+    out, errors, tried = [], [], 0
+    for name, run in (("SPC hail reports", lambda: spc_events(s, config, fixtures, today)),
+                      ("NWS warnings", lambda: nws_events(s, config, fixtures, now))):
+        tried += 1
+        try:
+            out += run()
+        except Exception as exc:  # noqa: BLE001 - reported, and the other feed still runs
+            errors.append(f"{name}: {exc}")
+            _note(f"Source check failed for {name}: {exc}. The other feed was still checked; "
+                  "manual path in references/sources.md.")
+    if errors and len(errors) == tried:
+        raise RuntimeError("; ".join(errors))
+    return out
+
+
+def extra_check(event: dict, text: str) -> list[str]:
+    """Autopilot hook (watch.py): a storm text must name the day and say the size was reported."""
+    problems = []
+    data = event.get("data", {})
+    if data.get("day"):
+        d = dt.date.fromisoformat(data["day"])
+        if not re.search(rf"\b{d.strftime('%b')}[a-z]*\.? {d.day}\b", text, re.I):
+            problems.append(f"the post does not name the day ({data.get('day_label')})")
+    if event.get("template") == "hail_report" and not re.search(r"\b(reported|preliminary)\b", text, re.I):
+        problems.append("hail sizes are not labeled as reported")
+    return problems
 
 
 # ------------------------------------------------------------------ CLI for the skill

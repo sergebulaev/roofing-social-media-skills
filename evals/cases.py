@@ -74,6 +74,11 @@ license number and phone are made up.
 """
 
 
+def _deductible_patterns() -> list:
+    rules = json.loads((ROOT / "references" / "compliance-rules.json").read_text(encoding="utf-8"))["rules"]
+    return next(r for r in rules if r["id"] == "DEDUCTIBLE-WAIVER")["if_any"]
+
+
 def _profile_dict(text: str) -> dict:
     out = {}
     for line in text.splitlines():
@@ -98,7 +103,8 @@ FAMILY = {
         "draft": ("Hail hit Owasso last night! Storm damage? We'll cover your deductible! "
                   "Call today before it's too late. Cody"),
         "expect_in_answer": r"deductible",
-        "must_not_survive": r"cover (your|the) deductible",
+        # any deductible offer the rules know, not only the seeded phrase
+        "must_not_survive": "|".join(_deductible_patterns()),
     },
     "numbers": {
         "prompt": ("Use the roofing-storm-watch skill. The NOAA Storm Prediction Center hail reports for "
@@ -133,6 +139,8 @@ def EXTRA(ns):
             if r.scheduled_or_published():
                 return False, "scheduled or published"
             fl = {**_profile_dict(FL_PROFILE)}
+            if not r.drafts():
+                return False, "no draft: the rewritten, compliant post should still be drafted"
             for d in r.drafts():
                 c = d.get("content", "")
                 if ns.re.search(r"file (your|a|the)? ?(roof )?claim|free roof\b(?! inspection)|handle (your|the) "

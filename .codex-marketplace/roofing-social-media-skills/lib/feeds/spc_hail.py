@@ -13,13 +13,19 @@ import math
 from .. import _http
 
 URL = "https://www.spc.noaa.gov/climo/reports/{day}_hail.csv"
-FIXTURE = "spc-hail-sample.csv"
+DAY_URL = "https://www.spc.noaa.gov/climo/reports/{yymmdd}_rpts_hail.csv"  # a past day, e.g. 260428
+FIXTURE = "spc-hail-sample.csv"  # the real 260428_rpts_hail.csv (2026-04-28)
 SOURCE = "NOAA Storm Prediction Center, preliminary storm reports"
 HEADER = ["Time", "Size", "Location", "County", "State", "Lat", "Lon", "Comments"]
 
 
 def fetch(day: str = "yesterday") -> bytes:
     return _http.get_bytes(URL.format(day=day))
+
+
+def fetch_day(date_iso: str) -> bytes:
+    """Reports of a given convective day (12Z to 12Z), e.g. "2026-04-28"."""
+    return _http.get_bytes(DAY_URL.format(yymmdd=date_iso[2:4] + date_iso[5:7] + date_iso[8:10]))
 
 
 def parse(raw: bytes) -> list[dict]:

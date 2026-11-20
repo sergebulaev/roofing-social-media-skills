@@ -39,7 +39,8 @@ Contents
 - **Parser:** `lib/feeds/spc_hail.py`: `parse(raw)` (size as "1.25"),
   `near(reports, lat, lon, radius_miles, min_size_in)`, `check_raw(raw)` (the
   header). `autopilot/trigger.py` adds the day, the dedup id
-  (`spc-<day>-<half-degree cell>`) and the post data.
+  (`spc-<report day>`, one per day) and the post data. A 404 for the current
+  report day (before SPC's 12:00 UTC rollover) counts as no reports.
 - **Cadence:** reports arrive within minutes to hours of a storm; the
   autopilot checks every 30 minutes (`*/30 * * * *`), so a draft is waiting
   within the hour.
@@ -69,8 +70,9 @@ Contents
   1.00 in and gusts up to 60 MPH listed.
 - **Parser:** `lib/feeds/nws_alerts.py` (`parse(raw, events=[...])`,
   `check_raw`); `autopilot/trigger.py` reads `parameters` from the same JSON
-  and groups updates into one event per office, warning type and day
-  (`nws-KHNX-SV.W-2026-11-19`).
+  and groups updates into one event per VTEC warning
+  (`nws-KHNX.SV.W.0018-2026`); a warning already expired or cancelled when
+  first seen is skipped (the saved fixture ends with EXP messages).
 - **Source link in a post:** the issuing office's page,
   `https://www.weather.gov/<office>` (for example `https://www.weather.gov/hnx`,
   `https://www.weather.gov/tsa`, HTTP 200).

@@ -120,7 +120,10 @@ and leaves **drafts** in Publora, never live posts. Fork, add
 For Storm Watch it runs every 30 minutes; put your service area in
 `storm_watch` in the config (latitude, longitude, radius in miles, the
 smallest hail size, your NWS county and zone codes). At most 3 drafts a day,
-one per storm day or warning.
+one per storm day or warning. A public fork runs free; a private copy
+bills GitHub Actions minutes (a 30-minute schedule is about 1,440 minutes a
+month against 2,000 on GitHub Free), and GitHub pauses scheduled workflows
+after 60 days without repository activity (`references/autopilot.md`).
 
 ## Memory
 

@@ -159,7 +159,7 @@ learned: ...
    the hour of the report), so draft first and tell the owner the drafts are
    waiting; scheduling only after a read-back and a yes. This skill never
    publishes.
-9. **Log** the event id (`spc-<day>-<cell>` or `nws-<office>-<type>-<day>`)
+9. **Log** the event id (`spc-<report day>` or `nws-<office>.<phen>.<sig>.<number>-<year>`)
    in `ideas.md` as `used` with the date, so the same storm is not drafted
    twice by hand and by the autopilot.
 

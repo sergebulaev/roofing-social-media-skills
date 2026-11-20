@@ -1,6 +1,6 @@
 ---
 name: roofing-social-media
-description: "Social media skills for roofing contractors: a monthly content calendar, posts with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card. Business memory, drafts in Publora, never published without your yes."
+description: "Social media skills for roofing contractors: a monthly content calendar, posts with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card. Business memory, drafts in Publora, never published without your yes. Not for other trades or a general social media plan (use a general skill)."
 license: MIT
 ---
 

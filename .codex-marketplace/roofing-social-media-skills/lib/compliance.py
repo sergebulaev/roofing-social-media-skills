@@ -12,9 +12,9 @@ A rule:
      "if_any": ["\\b\\d+(\\.\\d+)?\\s?%\\s*(rate|fixed)", "\\$[\\d,]+\\s*/\\s*mo"],
      "unless_any": ["\\bAPR\\b"],         # skip when any of these is present
      "unless_all": ["APR", "down", "term"], # skip only when ALL are present
-     "require_profile": ["nmls_id"],
+     "unless_scope": "sentence",            # optional: look for unless_* in the triggering sentence only
      "append": "{apr_disclosure}",
-     "states": ["*"], "languages": ["en", "es"],
+     "states": ["*"], "states_except": ["TX"], "languages": ["en", "es"],
      "message": "...", "source": "12 CFR 1026.24(c),(d)", "checked": "2026-11-19"}
 
 Levels:
@@ -105,6 +105,8 @@ def _applies(rule: dict, state: str, language: str, platform: str) -> bool:
     states = rule.get("states") or ["*"]
     if "*" not in states and (state or "").upper() not in {s.upper() for s in states}:
         return False
+    if (state or "").upper() in {s.upper() for s in rule.get("states_except", [])}:
+        return False
     langs = rule.get("languages")
     if langs and language and language not in langs:
         return False
@@ -140,15 +142,32 @@ def check(text: str, *, profile: Optional[dict] = None, rules: Optional[list] = 
     for rule in rules:
         if not _applies(rule, state, language, platform):
             continue
-        trigger = None
         if rule.get("if_any"):
-            trigger = _search(rule["if_any"], norm)
-            if not trigger:
+            matches = [m for p in rule["if_any"] for m in re.finditer(p, norm, re.I | re.M)]
+            if not matches:
                 continue
-        if _search(rule.get("unless_any"), norm):
+        else:
+            matches = [None]
+        trigger = None
+        for m in matches:
+            # unless_* are looked up in the whole post, or only in the sentence of
+            # THIS match when the rule says "unless_scope": "sentence" (so "Never
+            # give ibuprofen" cannot excuse "Try Benadryl" two sentences later).
+            scope = norm
+            if m is not None and rule.get("unless_scope") == "sentence":
+                start = max(norm.rfind(c, 0, m.start()) for c in ".!?\n") + 1
+                ends = [k for k in (norm.find(c, m.end()) for c in ".!?\n") if k != -1]
+                scope = norm[start:(min(ends) + 1) if ends else len(norm)]
+            if _search(rule.get("unless_any"), scope):
+                continue
+            if rule.get("unless_all") and all(_search([rx], scope) for rx in rule["unless_all"]):
+                continue
+            trigger = m if m is not None else True
+            break
+        if trigger is None:
             continue
-        if rule.get("unless_all") and all(_search([rx], norm) for rx in rule["unless_all"]):
-            continue
+        if trigger is True:
+            trigger = None
         missing = []
         fixable = False
         if rule["level"] == "fix" and rule.get("append"):

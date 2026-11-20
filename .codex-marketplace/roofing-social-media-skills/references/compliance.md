@@ -42,7 +42,7 @@ asks for the state first.
 | State | What changes | Rule ids |
 |---|---|---|
 | CA | CSLB license number in every ad; no mention of the bond | LICENSE-NUMBER, CA-BONDED |
-| FL | license number in every ad; no deductible offer; no post urging a roof insurance claim through you; no gift or discount for an inspection or a claim; no coverage advice; no public adjusting | LICENSE-NUMBER, DEDUCTIBLE-WAIVER, FL-CLAIM-SOLICITATION, FL-INSPECTION-INCENTIVE, FL-FREE-INSPECTION, FL-COVERAGE-ADVICE, PUBLIC-ADJUSTER |
+| FL | license number in every ad; no deductible offer; no post urging a roof insurance claim through you; no gift or discount for an inspection or a claim; no referral reward; no coverage advice; no public adjusting | LICENSE-NUMBER, DEDUCTIBLE-WAIVER, FL-CLAIM-SOLICITATION, FL-INSPECTION-INCENTIVE, FL-REFERRAL-PAYMENT, FL-FREE-INSPECTION, FL-COVERAGE-ADVICE, PUBLIC-ADJUSTER |
 | OK | roofing registration number (with "OK" before it) in every ad; no deductible offer | LICENSE-NUMBER, DEDUCTIBLE-WAIVER |
 | TX | no deductible offer; no public adjusting or advertising to adjust claims | DEDUCTIBLE-WAIVER, PUBLIC-ADJUSTER |
 | CO | no deductible offer; no claiming to be or acting as a public adjuster | DEDUCTIBLE-WAIVER, PUBLIC-ADJUSTER |
@@ -79,15 +79,22 @@ the bundle found no statewide roofing license number rule (not verified;
 cities may register roofers). Outside CA, FL and OK the writer still ends a
 post with `license_line` when the profile has one.
 
-The check counts a number as present when the post has "License #",
-"Lic.", "CSLB", "Registration #", "Reg.", "CCC", "CRC", "OK" and the like
-followed by at least five digits.
+The check counts a number as present when a label ("License #", "Lic.",
+"CSLB", "Registration #", "Reg.", "Certificate") is followed by at least five
+digits, or a license prefix sits directly on the digits: OK80041977,
+CCC1330000, CRC..., CGC..., CBC..., RC29027123 (Florida registered roofing
+contractors use RC). "Tulsa, OK 74103" is a ZIP code, not a license, and does
+not count.
 
 ## California: no mention of the bond
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| CA-BONDED | block | No reference to the contractor's bond in advertising | "Licensed, bonded and insured" | "Licensed and insured, CSLB License #..." |
+| CA-BONDED | block | No reference to the contractor's bond in advertising | "Licensed, bonded and insured", "a bonded contractor" | "Licensed and insured, CSLB License #..." |
+
+The rule looks for the bond as a claim about the business ("bonded and
+insured", "bonded contractor", "we are bonded"), not the word itself: "we
+bonded the membrane to the deck" and "team bonding day" pass.
 
 Bus. & Prof. Code 7071.13: "Any reference by a contractor in his
 advertising ... to any bond required to be filed pursuant to this chapter is
@@ -128,19 +135,31 @@ Sources, read 2026-11-19:
   489.147(1)(a)2 calls paying, waiving or rebating a deductible insurance
   fraud, a third-degree felony.
 
-The check skips sentences that state the law ("We never pay or waive a
-deductible"). "Free roof" is blocked in every state: through insurance it
-implies a waived deductible or an inflated claim, and outside the four
-states it is still a deceptive price claim (FTC Act §5).
+Caught as offers: "We will pay up to $1,500 of your deductible", "We help you
+avoid paying your deductible", "We'll give you $500 back to help with the
+deductible", "deductible? We've got it covered", "deductible-free roofing
+program", "Pay $0 for your new roof with insurance".
+
+Not offers, and not flagged: a sentence that states the law ("We never pay or
+waive a deductible") or warns ("If a roofer offers to waive your deductible,
+walk away", "Beware anyone who says 'we'll cover your deductible'", "A roof
+at no cost through insurance is a red flag"). The rule looks for the warning
+words (beware, red flag, walk away, illegal, scam, offers to, watch out,
+fraud...) in the same sentence only. "Free roof" is blocked in every state
+when it comes with insurance, claim or deductible wording: through insurance
+it implies a waived deductible or an inflated claim (illegal in the four
+states, deceptive elsewhere, FTC Act §5). A free roof donated to a family in
+need, with no insurance angle, passes.
 
 ## Florida 489.147: claim solicitation, incentives, coverage advice
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| FL-CLAIM-SOLICITATION | block | No post that encourages people to contact you to make a roof insurance claim | "Storm damage? Call us to file your roof claim." | education: "After a storm: take dated photos from the ground and call your insurer or agent with questions about your policy." |
+| FL-CLAIM-SOLICITATION | block | No post that encourages people to contact you to make a roof insurance claim | "Storm damage? Call us to file your roof claim.", "Call us today and we'll help with your insurance claim.", "We can help you get your roof replaced through insurance.", "Call us, we'll document the damage for your claim." | education: "After a storm: take dated photos from the ground and call your insurer or agent with questions about your policy." |
 | FL-INSPECTION-INCENTIVE | block | No rebate, gift, gift card, cash, coupon or anything of value for an inspection or a claim | "$100 gift card with every roof inspection" | drop the gift |
 | FL-FREE-INSPECTION | flag | "Free inspection" offers | "Free roof inspections all week" | owner decides; never tie it to a claim or a gift |
-| FL-COVERAGE-ADVICE | block | No advice on what a policy covers | "Your insurance will pay for the new roof." | "Coverage depends on your policy; your agent can tell you." |
+| FL-COVERAGE-ADVICE | block | No advice on what a policy covers | "Your insurance will pay for the new roof.", "Most policies cover hail damage." | "Coverage depends on your policy; your agent can tell you." |
+| FL-REFERRAL-PAYMENT | block | No payment, gift or reward for a referral | "Refer a neighbor and we'll pay you $500" | "Thank you to everyone who sends neighbors our way" (no reward) |
 
 Fla. Stat. 489.147 (2026 text, flsenate.gov, read 2026-11-19):
 - (1)(a) "Prohibited advertisement" means "any written or electronic
@@ -160,9 +179,20 @@ Fla. Stat. 489.147 (2026 text, flsenate.gov, read 2026-11-19):
   "any other thing of value" for allowing an inspection or making a claim.
   Whether a plain free inspection is such a thing is **not verified**, so
   FL-FREE-INSPECTION is a flag, not a block.
+- (2)(c) no "compensation, inducement, or reward, for the referral of any
+  services for which property insurance proceeds are payable". On a
+  roofer's page any job may be paid from a claim, so FL-REFERRAL-PAYMENT
+  blocks every referral reward in Florida.
 - (2)(d) no interpreting policy provisions or advising on coverage, and no
   adjusting a claim, without a public adjuster license.
 - (3) up to $10,000 per violation.
+
+History: the 2021 version of the advertising ban was preliminarily enjoined
+on First Amendment grounds in Gale Force Roofing & Restoration, LLC v.
+Brown (N.D. Fla., No. 4:21-cv-246, July 2021); the Legislature rewrote the
+definition in 2022 (the statutory-notice exception above), and the case was
+then dismissed as moot, per press reports (Capitolist, Law.com; the
+dismissal order itself was not read). The current text is in force.
 
 The three statutory statements switch FL-CLAIM-SOLICITATION off (the rule
 recognizes their wording), because with them the post is not a "prohibited
@@ -173,10 +203,10 @@ writer rewrites to education, which is safer and reads better.
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| PUBLIC-ADJUSTER | block | TX, CO, FL: no offer to handle, negotiate, file or adjust the claim, no "every dime you're owed", no "claim specialists" | "We negotiate with your insurance so you get every dime you're owed." | "We'll show your adjuster what we found on the roof." (meeting the adjuster about the scope of repairs) |
+| PUBLIC-ADJUSTER | block | TX, CO, FL: no offer to handle, negotiate, file, navigate or adjust the claim, no "every dime you're owed", no "claim specialists", "hail claims are our specialty", "we handle everything from inspection to insurance" | "We negotiate with your insurance so you get every dime you're owed." | "We'll show your adjuster what we found on the roof." (meeting the adjuster about the scope of repairs) |
 | PUBLIC-ADJUSTER-OTHER | flag | Same patterns elsewhere | "Our claim specialists maximize your settlement" (OK) | check your state's public adjuster law |
-| INSURANCE-COVERAGE-PROMISE | flag | Outside FL: promising what the insurance will pay | "Your insurance should cover it." | "Coverage depends on your policy." |
-| CLAIM-OUTCOME-PROMISE | block | Every state: no promise that a claim is approved or paid | "We guarantee your claim gets approved." | drop it; only the insurer decides |
+| INSURANCE-COVERAGE-PROMISE | flag | Outside FL: promising what the insurance will pay | "Your insurance should cover it.", "Your policy will likely cover...", "Most policies cover hail damage", "usually covered by homeowners insurance" | "Coverage depends on your policy." |
+| CLAIM-OUTCOME-PROMISE | block | Every state: no promise that a claim is approved or paid | "We guarantee your claim gets approved.", "Insurance approval guaranteed!" | drop it; only the insurer decides |
 
 Sources, read 2026-11-19:
 - **Texas** Ins. Code 4102.163(a): "A contractor may not act as a public
@@ -198,9 +228,9 @@ Sources, read 2026-11-19:
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| HAIL-REPORT-LABEL | fix | A hail size says it was reported, or the post carries the label | "Golf ball size hail hit Collinsville last night." | append: "Hail sizes are preliminary reports to the NOAA Storm Prediction Center, not a damage assessment of any home." |
-| STORM-FEAR | flag | No fear or fake urgency | "Act now before it's too late! Your roof is damaged." | what was reported, what to check, an invitation to ask |
-| ROOF-CLIMB | flag | Never advise a homeowner to get on the roof | "Grab a ladder and climb up on your roof" | "Check from the ground; stay off the ladder." |
+| HAIL-REPORT-LABEL | fix | A hail size (in digits or words) says it was reported, or the post carries the label | "Golf ball size hail hit Collinsville last night.", "Hail up to two inches hit Owasso." | append: "Hail sizes are preliminary reports to the NOAA Storm Prediction Center, not a damage assessment of any home." |
+| STORM-FEAR | flag | No fear or fake urgency | "Act now before it's too late! Your roof is damaged." | what was reported, what to check, an invitation to ask ("Don't wait until spring to clean your gutters" is seasonal advice and passes) |
+| ROOF-CLIMB | flag | Never advise a homeowner to get on the roof or a ladder | "Grab a ladder and check your roof" | "Check from the ground; stay off the ladder." |
 
 SPC calls its storm reports preliminary and unverified (spc.noaa.gov report
 pages; see `sources.md`); a size reported at a crossroads says nothing about
@@ -214,7 +244,7 @@ post should read as the opposite. STORM-FEAR and ROOF-CLIMB are bundle rules
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| WARRANTY-DETAILS | fix | A post that mentions a warranty or guarantee points to the written terms | "Lifetime warranty on every roof!" | append: "Ask us for the written warranty to see the complete terms." |
+| WARRANTY-DETAILS | fix | A post that mentions a warranty or guarantee points to the written terms | "Lifetime warranty on every roof!", "a 10 year guarantee" | append: "Ask us for the written warranty to see the complete terms." |
 
 FTC Guides for the Advertising of Warranties and Guarantees, 16 CFR 239.2
 (an ad that mentions a warranty should disclose that the written warranty is

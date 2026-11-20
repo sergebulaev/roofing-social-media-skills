@@ -65,9 +65,11 @@ class ComplianceEngine(unittest.TestCase):
         self.assertEqual(rep.verdict, "FAIL")
 
     def test_autofix_never_touches_block(self):
-        rep = compliance.autofix("Leave a 5 star review, get 10% off", rules=self.rules)
+        text = "Leave a 5 star review, get 10% off"
+        rep = compliance.autofix(text, rules=self.rules)
         self.assertEqual(rep.verdict, "FAIL")
-        self.assertEqual(rep.applied, [])
+        self.assertTrue(rep.text.startswith(text), "the blocked passage must be left for the writer to rewrite")
+        self.assertIn("FTC-REVIEW-INCENTIVE", [f.rule_id for f in rep.findings])
 
 
 class Provenance(unittest.TestCase):
@@ -79,6 +81,12 @@ class Provenance(unittest.TestCase):
     def test_money_normalized(self):
         self.assertEqual(provenance.unsupported_numbers("Median $725,000", [{"p": "725000"}]), [])
         self.assertEqual(provenance.unsupported_numbers("$1,200/mo", [{}]), ["$1,200"])
+
+    def test_masks_need_word_boundaries(self):
+        self.assertEqual(provenance.unsupported_numbers("Refer a friend, get a $50 Amazon card", [{}]), ["$50"])
+        self.assertEqual(provenance.unsupported_numbers("We use 40 amalgam-free kits", [{}]), ["40"])
+        self.assertEqual(provenance.unsupported_numbers("Open until 6 pm on December 24", [{}]), [])
+        self.assertEqual(provenance.unsupported_numbers("Psalm 119:105 and Psalm 23:1-3", [{}]), [])
 
     def test_dates_counts_years_free(self):
         self.assertEqual(provenance.unsupported_numbers(

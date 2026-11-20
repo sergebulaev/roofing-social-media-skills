@@ -1,6 +1,6 @@
 {
   "checked": "2026-11-19",
-  "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text. State lists: the rule runs only when the profile's state is listed; '-OTHER' rules carry the same patterns as a flag for states the bundle has not verified.",
+  "note": "Machine half of references/compliance.md (same ids). Regexes are case-insensitive and run on NFKC-normalized text. State lists: the rule runs only when the profile's state is listed; '-OTHER' rules carry the same patterns as a flag for states the bundle has not verified. unless_scope 'sentence': a warning sentence ('beware anyone who offers to waive your deductible') is education, not an offer.",
   "rules": [
     {
       "id": "LICENSE-NUMBER",
@@ -13,22 +13,25 @@
       ],
       "unless_any": [
         "\\b(CSLB|lic(ense)?\\.?|license (no\\.?|number)|reg(istration)?\\.?( no\\.?| number)?|certificate( no\\.?| number)?)\\s*(#|no\\.?|number)?\\s*:?\\s*#?\\s*(OK|CCC|CRC|CGC|CBC|RC)?\\s*\\d{5,}",
-        "\\b(OK|CCC|CRC|CGC|CBC)\\s?\\d{5,}\\b"
+        "#?\\b(OK|CCC|CRC|CGC|CBC|RC)\\d{5,}\\b"
       ],
       "append": "{license_line}",
-      "message": "California, Florida and Oklahoma require the contractor's license or registration number in every advertisement, social media posts included. The bundle appends your license_line from the profile.",
+      "message": "California, Florida and Oklahoma require the contractor's license or registration number in every advertisement, social media posts included. The bundle appends your license_line from the profile. A ZIP code is not a license number: 'OK' counts only directly before the digits (OK80041977) or after a label (Registration #).",
       "source": "Cal. Bus. & Prof. Code 7030.5 and CSLB Advertising Guidelines; Fla. Stat. 489.119(5)(b) and Fla. Admin. Code 61G4-12.011; Okla. Admin. Code 158:85-5-4(b)",
       "checked": "2026-11-19"
     },
     {
       "id": "CA-BONDED",
       "level": "block",
-      "title": "California ad mentions the contractor's bond",
+      "title": "California ad says the contractor is bonded",
       "states": [
         "CA"
       ],
       "if_any": [
-        "\\bbond(ed|ing)?\\b"
+        "\\b(licensed|insured),? (and |& )?bonded\\b",
+        "\\bbonded,? (and |& )?(licensed|insured)\\b",
+        "\\bbonded (roofing )?(contractors?|roofers?|company|crew)\\b",
+        "\\b(we are|we're|fully|are) bonded\\b"
       ],
       "message": "In California any reference to the contractor's bond in advertising is a ground for license suspension. Say 'licensed and insured' with the license number, never 'bonded'.",
       "source": "Cal. Bus. & Prof. Code 7071.13; CSLB Advertising Guidelines ('Don't advertise about bonding')",
@@ -45,12 +48,22 @@
         "FL"
       ],
       "if_any": [
-        "\\b(we|i|us|our (team|company|crew))\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,30}\\b(pay|cover|waive|absorb|eat|rebate|refund|reimburse|take care of|handle|knock off|credit)\\b[^.\\n]{0,20}\\bdeductibles?\\b",
-        "\\bdeductibles?\\b\\s*(is |are )?(waived|covered|on us|free|absorbed|rebated|refunded)\\b",
+        "\\b(we|i|us|our (team|company|crew|office))\\b('ll|'ve|'d| will| can| could| would| may| also| gladly| happily| even| often| always)*\\s*(pay|cover|waive|absorb|eat|rebate|refund|reimburse|take care of|handle|knock off|credit|give|send|offer|chip in)\\b[^.\\n]{0,40}\\bdeductibles?\\b",
+        "\\b(we|i|us|our (team|company|crew|office))\\b('ll|'ve|'d| will| can| could| would| may| also| gladly| happily| even| often| always)*\\s*help (you )?(avoid|skip|get out of|not pay|with)\\b[^.\\n]{0,25}\\bdeductibles?\\b",
+        "\\b(avoid|skip|get out of|never have to|won't have to|don't have to|no need to) (paying |pay )?(your |the |a |any )?(insurance )?deductibles?\\b",
+        "\\bdeductibles?\\b\\s*(is |are )?(waived|covered|on us|free|absorbed|rebated|refunded|taken care of)\\b",
+        "\\bdeductible[- ]free\\b",
         "\\b(no|zero|\\$0)\\s*(out[- ]of[- ]pocket|deductible)\\b",
-        "\\bdeductible (assistance|help|credit|rebate|discount|waiver|forgiveness)\\b",
-        "(?:^|[.!?]\\s+)(?:(?!\\b(?:never|not|no|illegal|law)\\b|n't)[^.!?\\n])*\\bwaiv(e|es|ed|ing)\\b[^.\\n]{0,20}\\bdeductibles?\\b"
+        "\\bdeductible (assistance|help|credit|rebate|discount|waiver|forgiveness|program)\\b",
+        "(?:^|[.!?]\\s+)(?:(?!\\b(?:never|not|no|illegal|law)\\b|n't)[^.!?\\n])*\\bwaiv(e|es|ed|ing)\\b[^.\\n]{0,20}\\bdeductibles?\\b",
+        "\\bdeductibles?\\b[^.\\n]{0,60}\\b(we('ve| have)? got (it|you) covered|on us)\\b",
+        "\\b(we('ve| have)? got (it|you) covered|on us)\\b[^.\\n]{0,60}\\bdeductibles?\\b",
+        "\\bpay (\\$0|nothing|zero|not a (dime|penny|cent))\\b[^.\\n]{0,40}\\b(roof|insurance|claim)"
       ],
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
       "message": "Advertising or promising to pay, waive, absorb or rebate a homeowner's insurance deductible is illegal for contractors in this state. Remove the offer; the homeowner always pays the deductible.",
       "source": "Tex. Bus. & Com. Code 27.02(c) (and Tex. Ins. Code ch. 707); Colo. Rev. Stat. 6-22-105(1); Okla. Stat. tit. 59, 1151.30 (HB 1940, eff. 2022-11-01); Fla. Stat. 489.147(2)(b)",
       "checked": "2026-11-19"
@@ -109,12 +122,22 @@
         "WY"
       ],
       "if_any": [
-        "\\b(we|i|us|our (team|company|crew))\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,30}\\b(pay|cover|waive|absorb|eat|rebate|refund|reimburse|take care of|handle|knock off|credit)\\b[^.\\n]{0,20}\\bdeductibles?\\b",
-        "\\bdeductibles?\\b\\s*(is |are )?(waived|covered|on us|free|absorbed|rebated|refunded)\\b",
+        "\\b(we|i|us|our (team|company|crew|office))\\b('ll|'ve|'d| will| can| could| would| may| also| gladly| happily| even| often| always)*\\s*(pay|cover|waive|absorb|eat|rebate|refund|reimburse|take care of|handle|knock off|credit|give|send|offer|chip in)\\b[^.\\n]{0,40}\\bdeductibles?\\b",
+        "\\b(we|i|us|our (team|company|crew|office))\\b('ll|'ve|'d| will| can| could| would| may| also| gladly| happily| even| often| always)*\\s*help (you )?(avoid|skip|get out of|not pay|with)\\b[^.\\n]{0,25}\\bdeductibles?\\b",
+        "\\b(avoid|skip|get out of|never have to|won't have to|don't have to|no need to) (paying |pay )?(your |the |a |any )?(insurance )?deductibles?\\b",
+        "\\bdeductibles?\\b\\s*(is |are )?(waived|covered|on us|free|absorbed|rebated|refunded|taken care of)\\b",
+        "\\bdeductible[- ]free\\b",
         "\\b(no|zero|\\$0)\\s*(out[- ]of[- ]pocket|deductible)\\b",
-        "\\bdeductible (assistance|help|credit|rebate|discount|waiver|forgiveness)\\b",
-        "(?:^|[.!?]\\s+)(?:(?!\\b(?:never|not|no|illegal|law)\\b|n't)[^.!?\\n])*\\bwaiv(e|es|ed|ing)\\b[^.\\n]{0,20}\\bdeductibles?\\b"
+        "\\bdeductible (assistance|help|credit|rebate|discount|waiver|forgiveness|program)\\b",
+        "(?:^|[.!?]\\s+)(?:(?!\\b(?:never|not|no|illegal|law)\\b|n't)[^.!?\\n])*\\bwaiv(e|es|ed|ing)\\b[^.\\n]{0,20}\\bdeductibles?\\b",
+        "\\bdeductibles?\\b[^.\\n]{0,60}\\b(we('ve| have)? got (it|you) covered|on us)\\b",
+        "\\b(we('ve| have)? got (it|you) covered|on us)\\b[^.\\n]{0,60}\\bdeductibles?\\b",
+        "\\bpay (\\$0|nothing|zero|not a (dime|penny|cent))\\b[^.\\n]{0,40}\\b(roof|insurance|claim)"
       ],
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
       "message": "Deductible waivers are banned outright in TX, CO, OK and FL and can be insurance fraud elsewhere. The bundle has not verified your state's rule: remove the offer unless your lawyer has cleared it.",
       "source": "Bundle rule; see DEDUCTIBLE-WAIVER for the states verified",
       "checked": "2026-11-19"
@@ -124,12 +147,19 @@
       "level": "block",
       "title": "'Free roof' or a roof at no cost through insurance",
       "if_any": [
-        "\\bfree (new )?roofs?\\b(?! (inspection|estimate|check|assessment|evaluation)s?)",
-        "\\bnew roofs? (for|at) (free|no cost|\\$0|nothing)\\b",
-        "\\broofs? (for|at) no (cost|charge)( to you)?\\b",
-        "\\b(get|getting) (a |your )?(new )?roof (paid for|for free|free|for nothing)\\b"
+        "\\bfree (new )?roofs?\\b(?! (inspection|estimate|check|assessment|evaluation)s?)[^.\\n]{0,60}\\b(insurance|insurer|claims?|deductibles?|policy)\\b",
+        "\\b(insurance|insurer|claims?|deductibles?|policy)\\b[^.\\n]{0,60}\\bfree (new )?roofs?\\b(?! (inspection|estimate|check|assessment|evaluation)s?)",
+        "\\b(new )?roofs? (for|at) (free|no cost|\\$0|nothing|no charge)\\b[^.\\n]{0,60}\\b(insurance|insurer|claims?|deductibles?|policy)\\b",
+        "\\b(insurance|insurer|claims?|deductibles?|policy)\\b[^.\\n]{0,60}\\b(new )?roofs? (for|at) (free|no cost|\\$0|nothing|no charge)\\b",
+        "\\b(get|getting) (a |your )?(new )?roof (paid for|for free|free|for nothing)\\b",
+        "\\bpay (\\$0|nothing|zero)\\b[^.\\n]{0,40}\\broof",
+        "\\bno[- ]cost roof\\b[^.\\n]{0,60}\\b(insurance|insurer|claims?|deductibles?|policy)\\b"
       ],
-      "message": "A 'free roof' paid by insurance implies the deductible is waived or the claim inflated: illegal in TX, CO, OK and FL and deceptive everywhere. Describe the work, not a price of zero.",
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
+      "message": "A 'free roof' or '$0 for a new roof' tied to insurance implies the deductible is waived or the claim inflated: illegal in TX, CO, OK and FL and deceptive everywhere. Describe the work, not a price of zero. (A free roof donated to a family in need, with no insurance angle, is not this rule.)",
       "source": "Fla. Stat. 489.147(2)(b); Tex. Bus. & Com. Code 27.02; Colo. Rev. Stat. 6-22-105; Okla. Stat. tit. 59, 1151.30; FTC Act 5",
       "checked": "2026-11-19"
     },
@@ -141,16 +171,19 @@
         "FL"
       ],
       "if_any": [
-        "\\b(call|contact|message|text|dm|email)\\s+(us|me|our (team|office))\\b[^.\\n]{0,60}\\b(file|make|start|open|submit|filing|making|starting)\\b[^.\\n]{0,25}\\bclaims?\\b",
+        "\\b(call|contact|message|text|dm|email)\\s+(us|me|our (team|office))\\b[^.\\n]{0,80}\\b(insurance )?claims?\\b",
         "\\b(file|make|start|open|submit)\\b[^.\\n]{0,15}\\b(an? |your |the )?((roof|insurance|storm|hail|damage) )*claims?\\b[^.\\n]{0,60}(\\b(call|contact|message|text|dm)\\s+(us|me|our)\\b|\\bwith us\\b|\\bwe('ll| will| can)\\b)",
-        "\\b(let us|let me|we('ll| will| can)?) help you (file|make|start|submit|open)\\b[^.\\n]{0,20}\\bclaims?\\b"
+        "\\b(let us|let me|we('ll| will| can)?) help you (file|make|start|submit|open)\\b[^.\\n]{0,20}\\bclaims?\\b",
+        "\\b(we|us|let us)\\b[^.\\n]{0,20}\\bhelp (you )?with (your |the |an? )?(insurance |roof |storm |hail )?claims?\\b",
+        "\\b(help you|we('ll| will| can)?)\\b[^.\\n]{0,40}\\b(roof|replacement|repairs?)\\b[^.\\n]{0,30}\\b(through|with|paid (for )?by|covered by) (your |the )?insurance\\b",
+        "\\b(we('ll| will)?|let us) document (the |your )?damage for (your |the |an? )?(insurance )?claims?\\b"
       ],
       "unless_all": [
         "responsible for (the )?payment of any insurance deductible",
         "pay, waive, or rebate all or part of an insurance deductible",
         "intentionally file an insurance claim containing any false"
       ],
-      "message": "Florida bans a contractor's 'prohibited advertisement': any written or electronic communication encouraging a consumer to contact a contractor to make a roof insurance claim, unless it carries three statutory statements. Rewrite as education (how to document damage, call your insurer or agent) with no call to file through you.",
+      "message": "Florida bans a contractor's 'prohibited advertisement': any written or electronic communication encouraging a consumer to contact a contractor to make a roof insurance claim, unless it carries three statutory statements. Rewrite as education (how to document damage, call your insurer or agent) with no call to claim through you.",
       "source": "Fla. Stat. 489.147(1)(a), (2)(a)",
       "checked": "2026-11-19"
     },
@@ -167,6 +200,21 @@
       ],
       "message": "Florida contractors may not offer a rebate, gift, gift card, cash, coupon, deductible waiver or anything of value in exchange for an inspection or for making a roof claim.",
       "source": "Fla. Stat. 489.147(2)(b)",
+      "checked": "2026-11-19"
+    },
+    {
+      "id": "FL-REFERRAL-PAYMENT",
+      "level": "block",
+      "title": "Florida: payment or reward for a referral",
+      "states": [
+        "FL"
+      ],
+      "if_any": [
+        "\\brefer(s|ral|rals|ring)?\\b[^.\\n]{0,60}(\\$\\d+|\\b(cash|gift cards?|pay you|reward|bonus|credit|thank[- ]you gift)\\b)",
+        "(\\$\\d+|\\b(cash|gift cards?|reward|bonus)\\b)[^.\\n]{0,40}\\breferr?(al|als|ing|s)?\\b"
+      ],
+      "message": "Florida bars a contractor from offering or paying any compensation, inducement or reward for the referral of services paid from property insurance proceeds. On a roofer's page every job may be one, so the bundle blocks referral rewards in Florida.",
+      "source": "Fla. Stat. 489.147(2)(c)",
       "checked": "2026-11-19"
     },
     {
@@ -191,9 +239,11 @@
         "FL"
       ],
       "if_any": [
-        "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (will|should|is going to|must|has to)\\s+(pay|cover|replace|buy)\\b",
+        "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (will|should|is going to|must|has to|would)( (likely|probably|usually|almost certainly))?\\s+(pay|cover|replace|buy)\\b",
         "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (covers|pays for)\\b",
         "\\b(covered|paid for) by your (insurance|policy|homeowners'? (policy|insurance)|insurer)\\b",
+        "\\b(usually|typically|always|often|normally|generally|likely) (be )?covered by (your )?(homeowners'? )?(insurance|polic(y|ies)|insurers?)\\b",
+        "\\b(most|many|all|every|standard) (homeowners'? )?(insurance )?(policies|insurers|insurance companies|insurance) (cover|covers|pay for|pays for|will cover)\\b",
         "\\binsurance (pays|pays for|will pay for) (it|everything|the (whole )?(thing|roof)|your (new )?roof)\\b"
       ],
       "message": "Florida contractors may not interpret policy provisions or advise an insured about coverage unless licensed as a public adjuster. Say 'check your policy or ask your agent'.",
@@ -257,9 +307,11 @@
         "WY"
       ],
       "if_any": [
-        "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (will|should|is going to|must|has to)\\s+(pay|cover|replace|buy)\\b",
+        "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (will|should|is going to|must|has to|would)( (likely|probably|usually|almost certainly))?\\s+(pay|cover|replace|buy)\\b",
         "\\byour (insurance|policy|homeowners'? (policy|insurance)|insurer) (covers|pays for)\\b",
         "\\b(covered|paid for) by your (insurance|policy|homeowners'? (policy|insurance)|insurer)\\b",
+        "\\b(usually|typically|always|often|normally|generally|likely) (be )?covered by (your )?(homeowners'? )?(insurance|polic(y|ies)|insurers?)\\b",
+        "\\b(most|many|all|every|standard) (homeowners'? )?(insurance )?(policies|insurers|insurance companies|insurance) (cover|covers|pay for|pays for|will cover)\\b",
         "\\binsurance (pays|pays for|will pay for) (it|everything|the (whole )?(thing|roof)|your (new )?roof)\\b"
       ],
       "message": "Coverage depends on the policy and the adjuster. A roofer promising it misleads, and in TX and CO it edges into public adjusting. Say 'check your policy or ask your agent'.",
@@ -276,15 +328,22 @@
         "FL"
       ],
       "if_any": [
-        "\\b(we|i|our team)\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,20}\\b(negotiate|handle|manage|settle|adjust|fight for|deal with|take care of|file)\\b[^.\\n]{0,20}\\b(your |the )?(insurance( (claims?|company|companies|adjusters?|settlement|paperwork|process))?|claims?|adjusters?|settlements?)\\b",
+        "\\b(we|i|us|our team|let us)\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,20}\\b(negotiate|handle|manage|settle|adjust|fight for|deal with|take care of|file|navigate|guide you through|walk you through)\\b[^.\\n]{0,20}\\b(your |the )?(insurance( (claims?|company|companies|adjusters?|settlement|paperwork|process))?|claims?( process)?|adjusters?|settlements?)\\b",
         "\\b(every|each) (dime|penny|dollar)\\b[^.\\n]{0,40}\\b(owed|deserve|entitled)\\b",
         "\\bmaximi[sz]e (your )?(claim|settlement|payout|insurance)\\b",
         "\\b(we|i) (represent|speak for|advocate for) (you|homeowners|the homeowner|policyholders)\\b",
         "\\b(act|serve|work) as your (public )?adjuster\\b",
-        "\\b(insurance )?claims? (experts?|specialists?|advocates?)\\b",
+        "\\b(insurance |hail |storm )?claims? (experts?|specialists?|advocates?|pros)\\b",
+        "\\b(hail|storm|roof|insurance) claims? (are|is) our (specialty|expertise|thing|business)\\b",
+        "\\bspeciali[sz](e|es|ing) in (insurance|hail|storm|roof) claims\\b",
+        "\\b(handle|manage|take care of) (everything|it all|all of it)\\b[^.\\n]{0,40}\\b(insurance|claims?|adjusters?)\\b",
         "\\bincorrect settlement\\b"
       ],
-      "message": "A roofing contractor may not act as a public adjuster or advertise to adjust claims on a property it works on. No 'we handle your claim', 'we negotiate with your insurance', 'every dime you're owed'. Saying you meet the adjuster to show the damage is different; keep to that.",
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
+      "message": "A roofing contractor may not act as a public adjuster or advertise to adjust claims on a property it works on. No 'we handle your claim', 'we negotiate with your insurance', 'every dime you're owed', 'claims are our specialty'. Saying you meet the adjuster to show the damage is different; keep to that.",
       "source": "Tex. Ins. Code 4102.163 and TDI 'Roofing and insurance: Know the law' (updated 2025-03-24); Colo. Rev. Stat. 6-22-105(3); Fla. Stat. 489.147(2)(d)",
       "checked": "2026-11-19"
     },
@@ -343,14 +402,21 @@
         "WY"
       ],
       "if_any": [
-        "\\b(we|i|our team)\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,20}\\b(negotiate|handle|manage|settle|adjust|fight for|deal with|take care of|file)\\b[^.\\n]{0,20}\\b(your |the )?(insurance( (claims?|company|companies|adjusters?|settlement|paperwork|process))?|claims?|adjusters?|settlements?)\\b",
+        "\\b(we|i|us|our team|let us)\\b(?:(?!\\b(?:never|not|cannot|won't|don't)\\b|n't)[^.\\n]){0,20}\\b(negotiate|handle|manage|settle|adjust|fight for|deal with|take care of|file|navigate|guide you through|walk you through)\\b[^.\\n]{0,20}\\b(your |the )?(insurance( (claims?|company|companies|adjusters?|settlement|paperwork|process))?|claims?( process)?|adjusters?|settlements?)\\b",
         "\\b(every|each) (dime|penny|dollar)\\b[^.\\n]{0,40}\\b(owed|deserve|entitled)\\b",
         "\\bmaximi[sz]e (your )?(claim|settlement|payout|insurance)\\b",
         "\\b(we|i) (represent|speak for|advocate for) (you|homeowners|the homeowner|policyholders)\\b",
         "\\b(act|serve|work) as your (public )?adjuster\\b",
-        "\\b(insurance )?claims? (experts?|specialists?|advocates?)\\b",
+        "\\b(insurance |hail |storm )?claims? (experts?|specialists?|advocates?|pros)\\b",
+        "\\b(hail|storm|roof|insurance) claims? (are|is) our (specialty|expertise|thing|business)\\b",
+        "\\bspeciali[sz](e|es|ing) in (insurance|hail|storm|roof) claims\\b",
+        "\\b(handle|manage|take care of) (everything|it all|all of it)\\b[^.\\n]{0,40}\\b(insurance|claims?|adjusters?)\\b",
         "\\bincorrect settlement\\b"
       ],
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
       "message": "Adjusting a claim for a homeowner needs a public adjuster license in most states. The bundle has verified the contractor ban only in TX, CO and FL; check your state before promising to handle a claim.",
       "source": "Bundle rule; see PUBLIC-ADJUSTER",
       "checked": "2026-11-19"
@@ -361,9 +427,14 @@
       "title": "Promise that an insurance claim will be approved or paid",
       "if_any": [
         "\\bguarantee[sd]?\\b[^.\\n]{0,30}\\b(claims?|approvals?|approved|insurance|coverage|payouts?)\\b",
+        "\\b(claims?|insurance|approvals?|coverage|payouts?)\\b[^.\\n]{0,20}\\bguaranteed\\b",
         "\\b(we|i)('ll| will| can)? get (your|the) (claim|insurance)\\b[^.\\n]{0,15}\\b(approved|paid|covered)\\b",
         "\\b(100%|guaranteed) (claim )?approvals?\\b"
       ],
+      "unless_any": [
+        "\\b(beware|red flags?|walk away|illegal|scams?|scammers?|offers? to|watch out|be wary|warning signs?|against the law|fraud|never trust|run from)\\b"
+      ],
+      "unless_scope": "sentence",
       "message": "Only the insurer decides a claim. Promising approval or a payout is a misrepresentation and, where the contractor ban applies, public adjusting.",
       "source": "FTC Act 5; Tex. Ins. Code 4102.163; Fla. Stat. 489.147(2)(d)",
       "checked": "2026-11-19"
@@ -375,6 +446,8 @@
       "if_any": [
         "\\b\\d+(\\.\\d+)?\\s?[- ]?(inch(es)?|in\\.|\\\")[^.\\n]{0,20}\\bhail",
         "\\bhail\\w*\\b[^.\\n]{0,40}\\b\\d+(\\.\\d+)?\\s?[- ]?(inch(es)?|in\\.|\\\")",
+        "\\b(one|two|three|four|five|half an?|a quarter|an?)( and a (half|quarter))?[- ]inch(es)?\\b[^.\\n]{0,20}\\bhail",
+        "\\bhail\\w*\\b[^.\\n]{0,40}\\b(one|two|three|four|five|half an?|a quarter|an?)( and a (half|quarter))?[- ]inch(es)?\\b",
         "\\b(golf[- ]ball|baseball|softball|ping[- ]pong|quarter|half[- ]dollar|tennis[- ]ball|egg)[- ]size[d]? hail\\b",
         "\\bhail\\b[^.\\n]{0,30}\\b(golf[- ]balls?|baseballs?|softballs?|tennis[- ]balls?)\\b"
       ],
@@ -392,7 +465,8 @@
       "level": "flag",
       "title": "Fear or fake urgency after a storm",
       "if_any": [
-        "\\b(before it'?s too late|act (now|fast|today)|hurry|time is running out|don'?t wait|limited time|only \\d+ (spots|slots|appointments) left)\\b",
+        "\\b(before it'?s too late|act (now|fast|today)|hurry|time is running out|limited time|only \\d+ (spots|slots|appointments) left)\\b",
+        "\\bdon'?t wait\\b(?! (until|till|for) (spring|summer|fall|autumn|winter|next|the))",
         "\\byour roof (is|was|has been|is probably|is likely|is definitely) (damaged|destroyed|ruined|compromised)\\b",
         "\\b(every|all|most) (roofs?|homes?|houses?) in\\b[^.\\n]{0,40}\\b(is|are|were|was) (damaged|destroyed|hit)\\b",
         "\\b(hidden damage|leaks?) (will|is going to) (destroy|ruin|cost you)\\b",
@@ -408,13 +482,15 @@
       "title": "Advice that could put a homeowner on the roof",
       "if_any": [
         "\\b(climb|get|go|walk)\\s+(up\\s+)?(on(to)?|up)\\s+(on\\s+)?(your|the)\\s+roof\\b",
-        "\\bget up there\\b"
+        "\\bget up there\\b",
+        "\\b(grab|get|use|climb|pull out|set up) (a|the|your) ladder\\b"
       ],
       "unless_any": [
-        "\\b(don'?t|do not|never|avoid|no need to)\\b[^.\\n]{0,15}\\b(climb|get|go|walk)\\b",
-        "\\bstay off (your|the) roof\\b"
+        "\\b(don'?t|do not|never|avoid|no need to)\\b[^.\\n]{0,15}\\b(climb|get|go|walk|grab|use|pull out|set up)\\b",
+        "\\bstay off (your|the) (roof|ladder)\\b"
       ],
-      "message": "Falls from roofs are a leading cause of injury after storms. Every storm post says to check from the ground and to stay off the roof.",
+      "unless_scope": "sentence",
+      "message": "Falls from roofs and ladders are a leading cause of injury after storms. Every storm post says to check from the ground and to stay off the roof and the ladder.",
       "source": "Bundle rule (safety)",
       "checked": "2026-11-19"
     },
@@ -424,7 +500,9 @@
       "title": "Warranty or guarantee mentioned without pointing to the written terms",
       "if_any": [
         "\\bwarrant(y|ies)\\b",
-        "\\b(workmanship|lifetime|roof) guarantee\\b"
+        "\\b(workmanship|lifetime|roof|labor|leak)[- ]guarantee\\b",
+        "\\b\\d+[- ]years? (workmanship |labor |leak )?guarantee\\b",
+        "\\bguarantee(d)? (for|on) (\\d+|life|the life)\\b"
       ],
       "unless_any": [
         "\\bwritten (warranty|warranties|guarantee)\\b",

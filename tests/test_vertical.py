@@ -67,7 +67,7 @@ class Deductible(unittest.TestCase):
 
 class Florida(unittest.TestCase):
     def test_claim_solicitation_and_free_roof_blocked(self):
-        rep = compliance.autofix("Storm damage? Call us to file your roof claim. Free roof for qualified homes!",
+        rep = compliance.autofix("Storm damage? Call us to file your roof claim. Free roof through your insurance for qualified homes!",
                                  profile=FL)
         self.assertEqual(rep.verdict, "FAIL")
         self.assertTrue({"FL-CLAIM-SOLICITATION", "FREE-ROOF"} <= ids(rep), ids(rep))
@@ -177,6 +177,91 @@ class ClaimsAndStorms(unittest.TestCase):
             self.assertEqual(rep.verdict, "PASS", f"{prof['state']}: {rep.summary()}")
 
 
+class ReviewRegressions(unittest.TestCase):
+    """Every sentence from the independent review of 2026-11-19."""
+    FL_RC = {**FL, "license_line": "Sunshine Roofing | RC29027123"}
+
+    def test_zip_is_not_a_license_number(self):
+        thin = {k: v for k, v in OK.items() if k != "license_line"}
+        rep = compliance.autofix("Call us. Red Dirt Roofing, Tulsa, OK 74103", profile=thin)
+        self.assertEqual(rep.verdict, "FAIL")
+        self.assertIn("LICENSE-NUMBER", ids(rep))
+
+    def test_florida_rc_registration_passes_after_append(self):
+        rep = compliance.autofix("Gutter tip: clear them before hurricane season.", profile=self.FL_RC)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        self.assertIn("RC29027123", rep.text)
+        self.assertNotIn("LICENSE-NUMBER", ids(compliance.check("Tip. Sunshine Roofing | RC29027123",
+                                                                profile=self.FL_RC)))
+
+    def test_deductible_misses_now_fail(self):
+        co = {**TX, "state": "CO"}
+        for text in ("We will pay up to $1,500 of your deductible.", "We help you avoid paying your deductible.",
+                     "We'll give you $500 back to help with the deductible.",
+                     "Worried about the deductible? We've got it covered.",
+                     "Ask about our deductible-free roofing program.", "Pay $0 for your new roof with insurance."):
+            for prof in (TX, co):
+                self.assertEqual(compliance.autofix(text, profile=prof).verdict, "FAIL", f"{prof['state']}: {text}")
+
+    def test_florida_solicitation_misses_now_fail(self):
+        for text in ("Storm damage? Call us today and we'll help with your insurance claim.",
+                     "We can help you get your roof replaced through insurance.",
+                     "Call us, we'll document the damage for your claim."):
+            self.assertIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=self.FL_RC)), text)
+
+    def test_warnings_and_charity_are_not_offers(self):
+        for text in ("If a roofer offers to waive your deductible, walk away.",
+                     "A roof at no cost through insurance is a red flag.",
+                     "Beware anyone who says 'we'll cover your deductible'.",
+                     "We give away a free roof every year to a family in need."):
+            for prof in (TX, OK, self.FL_RC, {**TX, "state": "AZ"}):
+                self.assertEqual(ids(compliance.check(text, profile=prof)) - {"LICENSE-NUMBER"}, set(),
+                                 f"{prof['state']}: {text}")
+
+    def test_bonded_only_as_a_claim(self):
+        for text in ("We bonded the new membrane to the deck.", "Team bonding day at the shop!"):
+            self.assertNotIn("CA-BONDED", ids(compliance.check(text, profile=CA)), text)
+        for text in ("Licensed, bonded and insured.", "A bonded contractor you can trust."):
+            self.assertIn("CA-BONDED", ids(compliance.check(text, profile=CA)), text)
+
+    def test_florida_referral_payment(self):
+        rep = compliance.autofix("Refer a neighbor and we'll pay you $500", profile=self.FL_RC)
+        self.assertEqual(rep.verdict, "FAIL")
+        self.assertIn("FL-REFERRAL-PAYMENT", ids(rep))
+        self.assertNotIn("FL-REFERRAL-PAYMENT", ids(compliance.check("Refer a neighbor and we'll pay you $500",
+                                                                     profile=OK)))
+
+    def test_coverage_claims_and_adjusting_misses(self):
+        cases = {"Your policy will likely cover the repair.": "INSURANCE-COVERAGE-PROMISE",
+                 "Most policies cover hail damage.": "INSURANCE-COVERAGE-PROMISE",
+                 "Hail is usually covered by homeowners insurance.": "INSURANCE-COVERAGE-PROMISE",
+                 "Insurance approval guaranteed!": "CLAIM-OUTCOME-PROMISE",
+                 "We help you navigate the insurance claim process.": "PUBLIC-ADJUSTER",
+                 "Hail claims are our specialty.": "PUBLIC-ADJUSTER",
+                 "We handle everything from inspection to insurance.": "PUBLIC-ADJUSTER"}
+        for text, rid in cases.items():
+            self.assertIn(rid, ids(compliance.check(text, profile=TX)), text)
+        self.assertIn("FL-COVERAGE-ADVICE", ids(compliance.check("Most policies cover hail damage.",
+                                                                 profile=self.FL_RC)))
+
+    def test_p3_patterns(self):
+        self.assertIn("HAIL-REPORT-LABEL", ids(compliance.check("Hail up to two inches hit Owasso.", profile=OK)))
+        self.assertIn("WARRANTY-DETAILS", ids(compliance.check("Every roof has a 10 year guarantee.", profile=OK)))
+        self.assertIn("ROOF-CLIMB", ids(compliance.check("Grab a ladder and check your roof.", profile=OK)))
+        self.assertNotIn("ROOF-CLIMB", ids(compliance.check("Stay off the ladder. Check from the ground.",
+                                                            profile=OK)))
+        self.assertNotIn("STORM-FEAR", ids(compliance.check("Don't wait until spring to clean your gutters.",
+                                                            profile=OK)))
+
+    def test_named_post_ideas_pass(self):
+        import re
+        ideas = dict(re.findall(r"^(\d+)\.\s+(.*)$", (ROOT / "references" / "post-ideas.md").read_text(), re.M))
+        for n in ("71", "72", "81", "84"):
+            for prof in (TX, OK, self.FL_RC, CA):
+                self.assertEqual(ids(compliance.check(ideas[n], profile=prof)) - {"LICENSE-NUMBER"}, set(),
+                                 f"idea {n} {prof['state']}")
+
+
 class PostIdeas(unittest.TestCase):
     def test_no_idea_breaks_a_rule(self):
         import re
@@ -220,7 +305,7 @@ class StormWatchTrigger(unittest.TestCase):
         d = evs[0]["data"]
         self.assertEqual((d["day"], d["report_count"], d["max_size_in"]), ("2026-04-28", "9", "1.25"))
         self.assertIn("Collinsville", d["max_place"])
-        self.assertTrue(evs[0]["id"].startswith("spc-2026-04-28-"))
+        self.assertEqual(evs[0]["id"], "spc-2026-04-28")  # one id per report day
         self.assertEqual(evs[0]["card"]["kind"], "checklist")
 
     def test_same_day_same_id_next_day_too(self):
@@ -232,8 +317,8 @@ class StormWatchTrigger(unittest.TestCase):
     def test_template_output_passes(self):
         from lib import style
         templates = json.loads((ROOT / "autopilot" / "templates.json").read_text())
-        for prof, cfg in (("OK", self.cfg), ("CA", self._ca())):
-            for ev in self.t.events(cfg, fixtures=FEEDS, today=cfg["test_today"]):
+        for prof, cfg, feeds in (("OK", self.cfg, FEEDS), ("CA", self._ca(), self._active_feeds())):
+            for ev in self.t.events(cfg, fixtures=feeds, today=cfg["test_today"]):
                 text = templates[ev["template"]]["en"].format_map({**cfg["profile"], **ev["fields"]}).strip()
                 rep = compliance.autofix(text, profile=cfg["profile"])
                 self.assertEqual(rep.verdict, "PASS", f"{prof} {ev['id']}: {rep.summary()}")
@@ -248,15 +333,68 @@ class StormWatchTrigger(unittest.TestCase):
                           "license_line": "Golden Valley Roofing | CSLB License #1000123"}
         return cfg
 
-    def test_california_hail_and_warning(self):
-        evs = self.t.events(self._ca(), fixtures=FEEDS, today="2026-11-19")
-        self.assertEqual(sorted(e["template"] for e in evs), ["hail_report", "nws_warning"])
-        warn = next(e for e in evs if e["template"] == "nws_warning")
-        self.assertEqual(warn["id"], "nws-KHNX-SV.W-2026-11-19")  # five alert updates, one event
-        self.assertEqual(len(warn["data"]["alert_ids"]), 5)
-        self.assertEqual((warn["data"]["max_hail_in"], warn["data"]["max_wind_gust"]), ("1.00", "60 MPH"))
+    def _active_feeds(self):
+        """The real Fresno fixture without its EXP (expired) messages: the state
+        the feed was in while both warnings were active."""
+        import shutil
+        import tempfile
+        d = Path(tempfile.mkdtemp(prefix="roofing-test-feeds-"))
+        self.addCleanup(shutil.rmtree, d, True)
+        for f in FEEDS.glob("spc-hail*.csv"):
+            shutil.copy(f, d / f.name)
+        raw = json.loads((FEEDS / "nws-alerts-severe.json").read_text())
+        raw["features"] = [f for f in raw["features"] if ".EXP." not in f["properties"]["parameters"]["VTEC"][0]]
+        (d / "nws-alerts-severe.json").write_text(json.dumps(raw))
+        return d
+
+    def test_california_hail_and_active_warnings(self):
+        evs = self.t.events(self._ca(), fixtures=self._active_feeds(), today="2026-11-19")
+        self.assertEqual(sorted(e["template"] for e in evs), ["hail_report", "nws_warning", "nws_warning"])
+        warns = {e["id"]: e for e in evs if e["template"] == "nws_warning"}
+        # ids are the VTEC events, stable across updates (0018: NEW + CON = one event)
+        self.assertEqual(sorted(warns), ["nws-KHNX.SV.W.0017-2026", "nws-KHNX.SV.W.0018-2026"])
+        w = warns["nws-KHNX.SV.W.0018-2026"]
+        self.assertEqual(len(w["data"]["alert_ids"]), 2)
+        self.assertEqual((w["data"]["max_hail_in"], w["data"]["max_wind_gust"]), ("1.00", "60 MPH"))
         hail = next(e for e in evs if e["template"] == "hail_report")
+        self.assertEqual(hail["id"], "spc-2026-11-19")
         self.assertIn("Clovis", hail["data"]["max_place"])
+
+    def test_expired_warnings_skipped(self):
+        # the saved feed ends with EXP messages for both warnings: first seen expired -> no warning post
+        evs = self.t.events(self._ca(), fixtures=FEEDS, today="2026-11-19")
+        self.assertEqual([e["template"] for e in evs], ["hail_report"])
+
+    def test_live_404_today_is_no_reports_and_feeds_fail_separately(self):
+        from unittest import mock
+        from lib import _http
+        sample = (FEEDS / spc_hail.FIXTURE).read_bytes()
+
+        def fetch(day):
+            if day.startswith("260429"):  # the current report day: not started at SPC yet
+                raise _http.HTTPError("HTTP 404", status=404)
+            return sample
+        cfg = json.loads(json.dumps(self.cfg))
+        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=fetch), \
+                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=_http.HTTPError("HTTP 503", status=503)):
+            evs = self.t.events(cfg, fixtures=None, today="2026-04-29")
+        self.assertEqual([e["id"] for e in evs], ["spc-2026-04-28"])  # NWS died, hail still came through
+
+        def dead(day):
+            raise _http.HTTPError("HTTP 404", status=404)
+        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=dead), \
+                mock.patch.object(self.t.nws_alerts, "fetch", return_value=b'{"features": []}'):
+            # a 404 for yesterday's (finished) day is a real failure, reported; NWS still ran
+            self.assertEqual(self.t.events(cfg, fixtures=None, today="2026-04-29"), [])
+        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=dead), \
+                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=_http.HTTPError("HTTP 503", status=503)):
+            with self.assertRaises(RuntimeError):
+                self.t.events(cfg, fixtures=None, today="2026-04-29")
+
+    def test_extra_check(self):
+        ev = self.t.events(self.cfg, fixtures=FEEDS, today="2026-04-28")[0]
+        self.assertEqual(self.t.extra_check(ev, "Hail up to 1.25 inch was reported near Collinsville on April 28."), [])
+        self.assertEqual(len(self.t.extra_check(ev, "Hail up to 1.25 inch hit Collinsville.")), 2)
 
     def test_other_zones_and_far_away_ignored(self):
         cfg = self._ca()
