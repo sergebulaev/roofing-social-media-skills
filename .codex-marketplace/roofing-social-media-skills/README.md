@@ -29,9 +29,10 @@ social media post ideas included: 100+ of them.
   within your radius from NOAA (sizes as reported, labeled preliminary), how
   to check from the ground, storm-chaser warning signs, your license line, a
   checklist card, drafts in Publora.
-- "Check this post: Storm damage? We'll cover your deductible!" -> FAIL: a
-  deductible waiver offer is illegal in TX, CO, OK and FL; the fix rewrites
-  it; your license line added.
+- "Check this post: Storm damage? We'll cover your deductible!" -> FAIL in
+  every state: a deductible waiver offer is illegal by statute in TX, CO, OK
+  and FL and can be insurance fraud anywhere; the fix rewrites it; your
+  license line added.
 - "Plan May" -> hail season posts, two Storm Watch slots, gutter and attic
   education, a crew spotlight, a hiring post.
 - "Turn my notes on metal vs shingle roofs into an Instagram carousel" ->
@@ -98,8 +99,8 @@ per account a month.
 ## Rules it checks
 
 - Contractor license or registration number in ads: California (B&P 7030.5), Florida (489.119(5)(b)), Oklahoma (OAC 158:85-5-4).
-- No deductible waiver, rebate or "free roof": Texas (B&C Code 27.02), Colorado (C.R.S. 6-22-105), Oklahoma (59 O.S. 1151.30), Florida (489.147).
-- Florida 489.147: no roof insurance claim solicitation, no gifts for inspections or claims, no coverage advice.
+- No deductible waiver, rebate or "free roof", in every state: Texas (B&C Code 27.02), Colorado (C.R.S. 6-22-105), Oklahoma (59 O.S. 1151.30), Florida (489.147); elsewhere insurance fraud risk (the statute varies by state).
+- Florida 489.147: no roof insurance claim solicitation or payout talk of any kind, no gifts for inspections or claims, no coverage advice.
 - No acting or advertising as a public adjuster: Texas (Ins. Code 4102.163), Colorado, Florida.
 - California: no mention of bonding in ads (B&P 7071.13).
 - Storm posts: hail sizes labeled as preliminary reports, no fear or fake urgency, never "climb on your roof".
@@ -108,7 +109,7 @@ per account a month.
 
 The rules are the bundle's reading of public sources, each with its source
 and the date it was checked (`references/compliance.md`, verified
-2026-11-19, reviewed quarterly). **Not legal advice; you are responsible
+2026-11-19, scope updated 2026-11-23, reviewed quarterly). **Not legal advice; you are responsible
 for your posts.**
 
 ## Autopilot: posts while you work

@@ -68,6 +68,7 @@ Full rules: `../../references/memory.md`.
    evergreen safety or education post.
 5. **Evergreen.** Fill the rest from `../../references/post-ideas.md`, matched
    to the business's pillars and to what the owner said they want more of.
+   For a Florida business skip ideas marked "(not for Florida: 489.147)".
 6. **Balance.** Mix pillars across the month (see cadence). No two
    promotional posts in a row. At least one post per week that is pure help.
 7. **Compliance pre-check.** For each idea, note the rule it will need
@@ -128,8 +129,9 @@ Write answers into `profile.md` and `voice.md`; anything skipped stays
 - A calendar of "national days" that have nothing to do with the business.
 - A "storm special" or a promotion timed to a storm: it reads as storm
   chasing and invites the deductible and claim rules.
-- Insurance-claim posts that do more than educate (in FL they are a
-  prohibited advertisement).
+- Insurance-claim posts that do more than educate. In FL skip claim topics
+  entirely (no claim or payout wording passes there; ideas marked "not for
+  Florida" are left out of a Florida plan).
 - Filling every day: two strong posts beat five filler posts.
 - "Post about storms" without saying which source fills it.
 

@@ -69,7 +69,9 @@ End with: `learned: ...`.
    the format from the goal. Insurance topics are education only: how claims
    work in general, what to photograph, to call the insurer or agent. The
    roofer never offers to file, handle or negotiate a claim, never says what a
-   policy covers, never touches the deductible.
+   policy covers, never touches the deductible (in any state). In Florida
+   there is no claim or payout wording at all: what to check after a storm,
+   from the ground, and "call us for an inspection" is the whole post.
 2. **Facts.** Every number, date, name and claim comes from the source data
    fetched or given now, or from `facts.md`. Nothing to quote: leave it out or
    ask. Never round a number from a source.
@@ -111,12 +113,18 @@ End with: `learned: ...`.
   the license or registration number in every ad, social posts included. The
   writer appends the owner's `license_line`; elsewhere it adds the line when
   the profile has one.
-- **No deductible waiver or rebate** (Texas Bus. & Com. Code 27.02,
-  Colorado C.R.S. 6-22-105, Oklahoma 59 O.S. 1151.30, Florida 489.147):
-  "we'll cover your deductible" is blocked, and so is "free roof" anywhere.
-- **Florida 489.147**: no post that urges people to contact you to file a
-  roof insurance claim, no gift or discount for an inspection or a claim, no
-  advice on what a policy covers.
+- **No deductible waiver or rebate, in every state** (statutes in Texas
+  Bus. & Com. Code 27.02, Colorado C.R.S. 6-22-105, Oklahoma 59 O.S.
+  1151.30, Florida 489.147; elsewhere insurance fraud risk, the statute
+  varies by state): "we'll cover your deductible", "deductible assistance",
+  "no out-of-pocket", "we'll work with your deductible", a credit equal to
+  the deductible are blocked, with or without a state in the profile, and
+  so is "free roof" anywhere.
+- **Florida 489.147**: no claim or payout wording at all (filing or starting
+  a claim, "your insurance may cover it", "paid by insurance", "insurance
+  payout", warnings included), no gift or discount for an inspection or a
+  claim, no advice on what a policy covers. A storm checklist with "call us
+  for an inspection" passes.
 - **No public adjusting** (Texas Ins. Code 4102.163, Colorado
   C.R.S. 6-22-105(3), Florida 489.147(2)(d)): no "we handle your claim",
   "we negotiate with your insurance", "every dime you're owed".

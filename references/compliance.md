@@ -5,7 +5,9 @@ example and the fix. Machine half: `compliance-rules.json` (same ids), run by
 `scripts/check_post.py` and the autopilot. Rules every vertical shares (FTC
 reviews and endorsements, music, placeholders): `compliance-common.md`.
 
-Verified 2026-11-19 against the sources named (statute text read on the
+Verified 2026-11-19 against the sources named (scope of DEDUCTIBLE-WAIVER and
+FL-CLAIM-SOLICITATION widened 2026-11-23 by bundle decision, 489.147 text
+re-read that day) (statute text read on the
 state legislature site or a mirror of it, agency pages read directly);
 reviewed quarterly. **Not legal advice.** State rules change, cities add
 their own, and this bundle checks words, not your business. When a rule
@@ -34,20 +36,20 @@ Contents
 | flag | a person must decide | keeps it, shows it, the owner decides |
 
 State rules run only when `state` in `profile.md` is one of the rule's
-states. Without a state, only the rules for every state run, and the writer
-asks for the state first.
+states. Without a state, only the rules for every state run (DEDUCTIBLE-WAIVER
+among them), and the writer asks for the state first.
 
 ## State rules at a glance
 
 | State | What changes | Rule ids |
 |---|---|---|
 | CA | CSLB license number in every ad; no mention of the bond | LICENSE-NUMBER, CA-BONDED |
-| FL | license number in every ad; no deductible offer; no post urging a roof insurance claim through you; no gift or discount for an inspection or a claim; no referral reward; no coverage advice; no public adjusting | LICENSE-NUMBER, DEDUCTIBLE-WAIVER, FL-CLAIM-SOLICITATION, FL-INSPECTION-INCENTIVE, FL-REFERRAL-PAYMENT, FL-FREE-INSPECTION, FL-COVERAGE-ADVICE, PUBLIC-ADJUSTER |
+| FL | license number in every ad; no deductible offer; no claim or insurance-payout wording at all; no gift or discount for an inspection or a claim; no referral reward; no coverage advice; no public adjusting | LICENSE-NUMBER, DEDUCTIBLE-WAIVER, FL-CLAIM-SOLICITATION, FL-INSPECTION-INCENTIVE, FL-REFERRAL-PAYMENT, FL-FREE-INSPECTION, FL-COVERAGE-ADVICE, PUBLIC-ADJUSTER |
 | OK | roofing registration number (with "OK" before it) in every ad; no deductible offer | LICENSE-NUMBER, DEDUCTIBLE-WAIVER |
 | TX | no deductible offer; no public adjusting or advertising to adjust claims | DEDUCTIBLE-WAIVER, PUBLIC-ADJUSTER |
 | CO | no deductible offer; no claiming to be or acting as a public adjuster | DEDUCTIBLE-WAIVER, PUBLIC-ADJUSTER |
-| All others | the same patterns as flags (DEDUCTIBLE-WAIVER-OTHER, PUBLIC-ADJUSTER-OTHER, INSURANCE-COVERAGE-PROMISE); the license line added when the profile has one | not verified state by state |
-| Every state | FREE-ROOF, CLAIM-OUTCOME-PROMISE, HAIL-REPORT-LABEL, STORM-FEAR, ROOF-CLIMB, WARRANTY-DETAILS | bundle rules with federal sources |
+| All others | public adjusting and coverage promises as flags (PUBLIC-ADJUSTER-OTHER, INSURANCE-COVERAGE-PROMISE); the license line added when the profile has one | not verified state by state |
+| Every state, and no state | DEDUCTIBLE-WAIVER (block), FREE-ROOF, CLAIM-OUTCOME-PROMISE, HAIL-REPORT-LABEL, STORM-FEAR, ROOF-CLIMB, WARRANTY-DETAILS | bundle rules with federal sources |
 
 ## License or registration number in ads
 
@@ -105,9 +107,18 @@ in plain words ("Don't advertise about bonding").
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| DEDUCTIBLE-WAIVER | block | TX, CO, OK, FL: no ad or promise to pay, waive, absorb or rebate the insurance deductible | "Hail damage? We'll cover your deductible!" | drop the offer; if the topic matters, "Texas law says the homeowner pays the deductible. We follow it." |
-| DEDUCTIBLE-WAIVER-OTHER | flag | Same patterns in the other states | "We'll pay your deductible" (AZ) | remove unless your lawyer cleared it |
+| DEDUCTIBLE-WAIVER | block | Every state, also with no state in the profile: no ad or promise to pay, waive, absorb, credit, match or rebate the insurance deductible | "Hail damage? We'll cover your deductible!", "We'll work with your deductible", "Ask about deductible assistance", "No out-of-pocket on your new roof", "A rebate equal to your deductible" | drop the offer; if the topic matters, "The homeowner pays the deductible. We follow the law." |
 | FREE-ROOF | block | Every state: no "free roof", "new roof at no cost", "roof for nothing" | "Get a free roof through your insurance!" | describe the work and the inspection, never a price of zero |
+
+Scope: until 2026-11-23 the block ran in TX, CO, OK and FL only, with the
+same patterns as a flag (DEDUCTIBLE-WAIVER-OTHER) elsewhere. By bundle
+decision of 2026-11-23 the block runs in every state and when the profile has
+no state; DEDUCTIBLE-WAIVER-OTHER is retired. In the four states below the
+finding cites the statute; elsewhere the reason is insurance fraud risk (a
+contractor who waives or rebates the deductible and bills the insurer the
+full price misstates the loss), and the specific statute varies by state and
+is **not verified** by this bundle. No statute is cited for a state the bundle
+has not read.
 
 Sources, read 2026-11-19:
 - **Texas**, Bus. & Com. Code 27.02(c): a seller commits an offense if it
@@ -138,7 +149,10 @@ Sources, read 2026-11-19:
 Caught as offers: "We will pay up to $1,500 of your deductible", "We help you
 avoid paying your deductible", "We'll give you $500 back to help with the
 deductible", "deductible? We've got it covered", "deductible-free roofing
-program", "Pay $0 for your new roof with insurance".
+program", "Pay $0 for your new roof with insurance", "We'll work with your
+deductible", "We match your deductible", "a credit matching your
+deductible", "Pay nothing out of pocket". The bundle is English only, so no
+Spanish patterns.
 
 Not offers, and not flagged: a sentence that states the law ("We never pay or
 waive a deductible") or warns ("If a roofer offers to waive your deductible,
@@ -148,20 +162,23 @@ words (beware, red flag, walk away, illegal, scam, offers to, watch out,
 fraud...) in the same sentence only. "Free roof" is blocked in every state
 when it comes with insurance, claim or deductible wording: through insurance
 it implies a waived deductible or an inflated claim (illegal in the four
-states, deceptive elsewhere, FTC Act §5). A free roof donated to a family in
+states, deceptive elsewhere, FTC Act §5). In Florida such a warning is still
+blocked by FL-CLAIM-SOLICITATION, which allows no payout wording at all. A free roof donated to a family in
 need, with no insurance angle, passes.
 
 ## Florida 489.147: claim solicitation, incentives, coverage advice
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| FL-CLAIM-SOLICITATION | block | No post that encourages people to contact you to make a roof insurance claim | "Storm damage? Call us to file your roof claim.", "Call us today and we'll help with your insurance claim.", "We can help you get your roof replaced through insurance.", "Call us, we'll document the damage for your claim." | education: "After a storm: take dated photos from the ground and call your insurer or agent with questions about your policy." |
+| FL-CLAIM-SOLICITATION | block | No post that points people to an insurance claim or an insurance payout: filing, making or starting a claim, "your insurance may pay", "paid by insurance", "free roof through insurance", "we handle your claim", "insurance payout"; warnings included | "Storm damage? Call us to file your roof claim.", "Before you file a claim, read your policy.", "Your insurance may cover it.", "Get a new roof paid by insurance.", "Maximize your insurance payout.", "A roof at no cost through insurance is a red flag." | "After a storm, check for missing shingles, dented vents and granules in your gutters, from the ground. Call us for an inspection." |
 | FL-INSPECTION-INCENTIVE | block | No rebate, gift, gift card, cash, coupon or anything of value for an inspection or a claim | "$100 gift card with every roof inspection" | drop the gift |
 | FL-FREE-INSPECTION | flag | "Free inspection" offers | "Free roof inspections all week" | owner decides; never tie it to a claim or a gift |
 | FL-COVERAGE-ADVICE | block | No advice on what a policy covers | "Your insurance will pay for the new roof.", "Most policies cover hail damage." | "Coverage depends on your policy; your agent can tell you." |
 | FL-REFERRAL-PAYMENT | block | No payment, gift or reward for a referral | "Refer a neighbor and we'll pay you $500" | "Thank you to everyone who sends neighbors our way" (no reward) |
 
-Fla. Stat. 489.147 (2026 text, flsenate.gov, read 2026-11-19):
+Fla. Stat. 489.147 (flsenate.gov, read 2026-11-19 and again 2026-11-23;
+history s. 1, ch. 2021-77; s. 5, ch. 2022-268; s. 2, ch. 2024-139; s. 9,
+ch. 2025-40):
 - (1)(a) "Prohibited advertisement" means "any written or electronic
   communication by a contractor which encourages, instructs, or induces a
   consumer to contact a contractor or public adjuster for the purpose of
@@ -194,10 +211,20 @@ definition in 2022 (the statutory-notice exception above), and the case was
 then dismissed as moot, per press reports (Capitolist, Law.com; the
 dismissal order itself was not read). The current text is in force.
 
-The three statutory statements switch FL-CLAIM-SOLICITATION off (the rule
-recognizes their wording), because with them the post is not a "prohibited
-advertisement" by definition. The bundle never adds them by itself: the
-writer rewrites to education, which is safer and reads better.
+Bundle decision 2026-11-23: in Florida any post that mentions filing,
+making or starting an insurance claim, or what insurance may pay, is blocked.
+The statute's three statements would take a claim-urging post out of the
+"prohibited advertisement" definition, but the bundle no longer relies on
+that exception (until 2026-11-23 the rule recognized their wording and
+stepped aside) and never adds them by itself. Warnings ("a free roof through
+insurance is a red flag") are blocked in Florida too: the rule cannot tell a
+warning from a pitch reliably, and the safe Florida storm post needs neither.
+What passes: what to check after a storm, from the ground (missing shingles,
+dented vents, granules in gutters, water stains, dated photos), storm-chaser
+signs without claim words, and "call us for an inspection" or "call your
+insurer or agent with questions about your policy". Post idea 69 is marked
+"not for Florida" for this reason; the Storm Watch templates pass in Florida
+(tests).
 
 ## Public adjusting and claim promises
 

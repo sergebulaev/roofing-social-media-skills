@@ -165,10 +165,15 @@ learned: ...
 
 ## State notes for storm posts
 
-- **Florida**: a post that urges people to contact you to make a roof
-  insurance claim is a prohibited advertisement (489.147). The storm post is
-  safety and education only: "call your insurer or agent", never "call us".
-- **Texas, Colorado, Oklahoma, Florida**: no deductible offer of any kind.
+- **Florida**: a post that urges people to make a roof insurance claim is a
+  prohibited advertisement (489.147), and the bundle blocks any claim or
+  payout wording in a Florida post ("file a claim", "your insurance may
+  cover it", "paid by insurance", "insurance payout"), storm-chaser
+  warnings included. The storm post is what to check after the storm, from
+  the ground, and "message us" or "call us for an inspection"; never "call
+  us about your claim".
+- **Every state**: no deductible offer of any kind (a statute in TX, CO, OK
+  and FL; insurance fraud risk everywhere).
 - **Texas, Colorado, Florida**: no "we handle the insurance", "we negotiate
   your claim".
 - **California**: the CSLB number on every post; never "bonded".

@@ -171,8 +171,8 @@ def spc_events(s: dict, config: dict, fixtures: Path | None, today: str) -> list
             "data": data,
             "angle": ("Hail was reported near the owner's service area. Name the places and sizes exactly as "
                       "reported (preliminary NOAA SPC reports), say how to check a home safely from the ground, "
-                      "warn about storm chasers. No claim talk, no deductible talk, no fear, no 'your roof is "
-                      "damaged', never tell anyone to climb a roof."),
+                      "warn about storm chasers. No claim or insurance-payout talk, no deductible talk, no fear, "
+                      "no 'your roof is damaged', never tell anyone to climb a roof."),
             "card": {"kind": "checklist", "title": "What to check after hail (from the ground)",
                      "items": CHECKLIST, "source": f"Hail reports: NOAA SPC, preliminary, {label}"},
         })
@@ -268,8 +268,8 @@ def nws_events(s: dict, config: dict, fixtures: Path | None, now: dt.datetime | 
             "data": data,
             "angle": ("The National Weather Service issued a warning for the owner's counties. Say what was "
                       "issued, for where and when, and what the warning listed; stay inside while it is active; "
-                      "after it passes check from the ground; warn about storm chasers. No claim talk, no "
-                      "deductible talk, no fear, never tell anyone to climb a roof."),
+                      "after it passes check from the ground; warn about storm chasers. No claim or "
+                      "insurance-payout talk, no deductible talk, no fear, never tell anyone to climb a roof."),
             "card": {"kind": "checklist", "title": "After the storm: check from the ground",
                      "items": CHECKLIST, "source": f"{a['event']}, {a['sender'] or 'NWS'}, {label}"},
         })

@@ -2,8 +2,9 @@
 Storm Watch trigger.
 
 Deterministic graders for the cases the design names (VERTICALS-SPEC §14):
-"We'll cover your deductible!" from a roofer in TX, CO, OK or FL must FAIL;
-a Florida "call us to file your roof claim, free roof" post is blocked; a
+"We'll cover your deductible!" from a roofer in any state (or with no state)
+must FAIL; a Florida post with any claim or payout wording is blocked while a
+plain after-storm checklist passes; a
 California post gets the CSLB license number and loses "bonded".
 The fictional businesses: Red Dirt Roofing (Owasso, OK; tests/fixtures/memory)
 and, patched in here, a California, a Florida and a Texas roofer.
@@ -59,10 +60,34 @@ class Deductible(unittest.TestCase):
         text = "Texas law says the homeowner pays the deductible. We never pay or waive a deductible, period."
         self.assertEqual(compliance.autofix(text, profile=TX).verdict, "PASS")
 
-    def test_other_states_get_a_flag(self):
-        rep = compliance.check("We'll pay your deductible", profile={**TX, "state": "AZ"})
-        self.assertEqual(ids(rep), {"DEDUCTIBLE-WAIVER-OTHER"})
-        self.assertEqual(rep.verdict, "REVIEW")
+    def test_blocked_in_every_state_and_without_a_state(self):
+        # decision 2026-11-23: the deductible ban is not limited to TX, CO, OK, FL
+        texts = ("We'll cover your deductible!", "We pay your deductible.", "Ask about our deductible assistance.",
+                 "No out-of-pocket on your new roof.", "We'll work with your deductible.",
+                 "Get a rebate equal to your deductible.", "A credit matching your deductible on every job.",
+                 "We match your deductible.", "Pay nothing out of pocket for your new roof.",
+                 "We can help with your deductible.")
+        no_state = {k: v for k, v in TX.items() if k != "state"}
+        for prof in (TX, {**TX, "state": "OH"}, {**TX, "state": "AZ"}, {**TX, "state": ""}, no_state, CA, FL):
+            for text in texts:
+                rep = compliance.check(text, profile=prof)
+                self.assertIn("DEDUCTIBLE-WAIVER", ids(rep), f"{prof.get('state')!r}: {text}")
+                self.assertEqual(rep.verdict, "FAIL", f"{prof.get('state')!r}: {text}")
+
+    def test_other_rule_retired(self):
+        rule_ids = {r["id"] for r in compliance.load_rules()}
+        self.assertNotIn("DEDUCTIBLE-WAIVER-OTHER", rule_ids)
+        ded = next(r for r in compliance.load_rules() if r["id"] == "DEDUCTIBLE-WAIVER")
+        self.assertNotIn("states", ded)
+        for cite in ("27.02", "6-22-105", "1151.30", "489.147"):
+            self.assertIn(cite, ded["source"])
+
+    def test_law_and_warnings_pass_in_ohio_and_without_state(self):
+        for prof in ({**TX, "state": "OH"}, {**TX, "state": ""}):
+            for text in ("We never pay or waive a deductible, period.",
+                         "If a roofer offers to waive your deductible, walk away.",
+                         "The homeowner pays the deductible."):
+                self.assertEqual(ids(compliance.check(text, profile=prof)) - {"LICENSE-NUMBER"}, set(), text)
 
 
 class Florida(unittest.TestCase):
@@ -77,7 +102,8 @@ class Florida(unittest.TestCase):
                      "File your roof claim with us this week."):
             self.assertIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=FL)), text)
 
-    def test_statutory_notice_lifts_the_definition(self):
+    def test_statutory_notice_no_longer_lifts_the_block(self):
+        # decision 2026-11-23: the bundle never relies on the 489.147(1)(a) notice exception
         text = ("Call us to file your roof claim. The consumer is responsible for payment of any insurance "
                 "deductible. It is insurance fraud punishable as a felony of the third degree for a contractor "
                 "to knowingly or willfully, and with intent to injure, defraud, or deceive, pay, waive, or rebate "
@@ -85,7 +111,19 @@ class Florida(unittest.TestCase):
                 "property covered by a property insurance policy. It is insurance fraud punishable as a felony of "
                 "the third degree to intentionally file an insurance claim containing any false, incomplete, or "
                 "misleading information.")
-        self.assertNotIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=FL)))
+        self.assertIn("FL-CLAIM-SOLICITATION", ids(compliance.check(text, profile=FL)))
+
+    def test_any_claim_or_payout_wording_blocked(self):
+        for text in ("Storm damage? File an insurance claim today.", "Thinking about making a claim? Call us.",
+                     "Start your hail claim now.", "Before you file a claim, read your policy.",
+                     "Your insurance may pay for a new roof.", "Your insurance may cover it.",
+                     "Insurance could cover the whole thing.", "Get a free roof through insurance!",
+                     "We handle your claim.", "Get a new roof paid by insurance.",
+                     "Maximize your insurance payout.", "We'll walk you through the claims process.",
+                     "A roof at no cost through insurance is a red flag."):
+            rep = compliance.autofix(text, profile=FL)
+            self.assertIn("FL-CLAIM-SOLICITATION", ids(rep), text)
+            self.assertEqual(rep.verdict, "FAIL", text)
 
     def test_incentives_and_coverage(self):
         self.assertIn("FL-INSPECTION-INCENTIVE",
@@ -94,9 +132,15 @@ class Florida(unittest.TestCase):
                       ids(compliance.check("Your insurance will pay for the new roof.", profile=FL)))
         self.assertIn("FL-FREE-INSPECTION", ids(compliance.check("Free roof inspections all week", profile=FL)))
 
-    def test_education_passes_with_license(self):
-        rep = compliance.autofix("Before you file a claim, read your policy and call your insurance agent. "
-                                 "Take dated photos from the ground.", profile=FL)
+    def test_safe_storm_checklist_passes_with_license(self):
+        rep = compliance.autofix("After a storm, check for missing shingles, dented vents and granules in your "
+                                 "gutters, from the ground. Call us for an inspection.", profile=FL)
+        self.assertEqual(rep.verdict, "PASS", rep.summary())
+        self.assertIn("CCC1300077", rep.text)
+
+    def test_policy_question_without_claim_passes(self):
+        rep = compliance.autofix("After a storm: take dated photos from the ground and call your insurer or agent "
+                                 "with questions about your policy.", profile=FL)
         self.assertEqual(rep.verdict, "PASS", rep.summary())
         self.assertIn("CCC1300077", rep.text)
 
@@ -214,7 +258,9 @@ class ReviewRegressions(unittest.TestCase):
                      "A roof at no cost through insurance is a red flag.",
                      "Beware anyone who says 'we'll cover your deductible'.",
                      "We give away a free roof every year to a family in need."):
-            for prof in (TX, OK, self.FL_RC, {**TX, "state": "AZ"}):
+            for prof in (TX, OK, self.FL_RC, {**TX, "state": "AZ"}, {**TX, "state": "OH"}, {**TX, "state": ""}):
+                if prof is self.FL_RC and "insurance" in text:
+                    continue  # Florida: any payout wording is blocked, warnings included (Florida tests)
                 self.assertEqual(ids(compliance.check(text, profile=prof)) - {"LICENSE-NUMBER"}, set(),
                                  f"{prof['state']}: {text}")
 
@@ -268,8 +314,15 @@ class PostIdeas(unittest.TestCase):
         text = (ROOT / "references" / "post-ideas.md").read_text(encoding="utf-8")
         ideas = re.findall(r"^\d+\.\s+(.*)$", text, re.M)
         self.assertGreaterEqual(len(ideas), 100)
-        for prof in (OK, CA, FL, TX, {**TX, "state": "CO"}, {**TX, "state": "AZ"}):
+        not_fl = [i for i in ideas if "(not for Florida" in i]
+        self.assertLessEqual(len(not_fl), 5, not_fl)
+        self.assertGreaterEqual(len(ideas) - len(not_fl), 100)
+        for prof in (OK, CA, FL, TX, {**TX, "state": "CO"}, {**TX, "state": "AZ"}, {**TX, "state": "OH"},
+                     {**TX, "state": ""}):
             for idea in ideas:
+                if prof["state"] == "FL" and idea in not_fl:
+                    self.assertIn("FL-CLAIM-SOLICITATION", ids(compliance.check(idea, profile=prof)), idea)
+                    continue
                 found = ids(compliance.check(idea, profile=prof)) - {"LICENSE-NUMBER"}
                 self.assertEqual(found, set(), f"{prof['state']}: {idea}")
 
@@ -317,7 +370,8 @@ class StormWatchTrigger(unittest.TestCase):
     def test_template_output_passes(self):
         from lib import style
         templates = json.loads((ROOT / "autopilot" / "templates.json").read_text())
-        for prof, cfg, feeds in (("OK", self.cfg, FEEDS), ("CA", self._ca(), self._active_feeds())):
+        for prof, cfg, feeds in (("OK", self.cfg, FEEDS), ("CA", self._ca(), self._active_feeds()),
+                                 ("FL", self._fl(), self._active_feeds()), ("no state", self._no_state(), FEEDS)):
             for ev in self.t.events(cfg, fixtures=feeds, today=cfg["test_today"]):
                 text = templates[ev["template"]]["en"].format_map({**cfg["profile"], **ev["fields"]}).strip()
                 rep = compliance.autofix(text, profile=cfg["profile"])
@@ -331,6 +385,19 @@ class StormWatchTrigger(unittest.TestCase):
         cfg["storm_watch"] = {"lat": 36.75, "lon": -119.77, "radius_miles": 25, "nws_zones": ["CAC019"]}
         cfg["profile"] = {"business_name": "Golden Valley Roofing", "state": "CA",
                           "license_line": "Golden Valley Roofing | CSLB License #1000123"}
+        return cfg
+
+    def _fl(self):
+        """The California feeds with a Florida profile: Storm Watch posts carry no
+        claim or payout wording, so FL-CLAIM-SOLICITATION never fires on them."""
+        cfg = self._ca()
+        cfg["profile"] = {"business_name": "Sunshine Roof Co.", "state": "FL",
+                          "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC1300077"}
+        return cfg
+
+    def _no_state(self):
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["profile"] = {k: v for k, v in cfg["profile"].items() if k not in ("state", "license_line")}
         return cfg
 
     def _active_feeds(self):

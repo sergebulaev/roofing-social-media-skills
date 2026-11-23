@@ -4,7 +4,8 @@ Ideas for roofing contractors, grouped by pillar, each with a first line you
 can adapt. None offers a deductible deal, a free roof, a gift for an
 inspection, claim handling or coverage advice, and none tells anyone to climb
 a roof, so none breaks a rule as written; the writer still checks every post
-and adds your license line. Hail sizes, dates and places come from the
+and adds your license line. In Florida any claim or payout wording is
+blocked, so ideas marked "(not for Florida: 489.147)" are skipped there. Hail sizes, dates and places come from the
 source named in the idea, fetched the day you post.
 
 Contents
@@ -94,9 +95,9 @@ Contents
 
 ## Insurance and storm chasers, education only (69-84)
 
-69. How a homeowner's claim works in general: you, your insurer, the adjuster. "Your agent can tell you what your policy says."
+69. How a homeowner's claim works in general: you, your insurer, the adjuster. "Your agent can tell you what your policy says." (not for Florida: 489.147)
 70. What to photograph and write down after a storm, for your own records.
-71. Why the homeowner always pays the deductible (in TX, CO, OK and FL it's the law).
+71. Why the homeowner always pays the deductible (in TX, CO, OK and FL a statute says so; anywhere, a waived deductible can be insurance fraud).
 72. Storm chaser warning signs: out-of-state plates, pressure to sign today, cash up front.
 73. Ask any roofer for their license or registration number and look it up. (state lookup)
 74. "We're local": our shop address and how long we've been here. (`facts.md`)
@@ -106,10 +107,10 @@ Contents
 78. Your adjuster and your roofer: who does what (the roofer shows the roof; the insurer decides).
 79. Roof age and your policy: questions to ask your agent at renewal.
 80. Wind vs hail damage: what each looks like from the ground.
-81. Why an offer of a no-cost roof through insurance is a red flag.
+81. Why a "no-cost roof" offer from a door knocker is a red flag.
 82. Keep receipts for emergency repairs and tarps.
 83. Consumer complaint lines in your state: where to report a scam. (state attorney general)
-84. What we will never do: waive deductibles, handle your claim, or rush you. Said plainly.
+84. What we will never do: waive or pay a deductible, promise what your insurer decides, or rush you. Said plainly.
 
 ## Jobs and people (85-104)
 
