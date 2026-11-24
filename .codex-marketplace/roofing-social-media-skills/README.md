@@ -54,10 +54,10 @@ This bundle writes your own organic posts: storm safety posts, jobs with homeown
 ### What the picture looks like
 
 <p align="center">
-  <img src="assets/examples/hail-checklist-card.jpg" alt="Roofing social media post card, after hail: check from the ground. Dents on gutters, vents and the AC unit; shingle granules at downspouts; cracked siding and screens; dark spots or missing shingles, use binoculars; stay off the roof, call a licensed roofer" width="420" />
+  <img src="assets/examples/hail-checklist-card.jpg" alt="Roofing social media post card: what to check after hail, from the ground. Dents on gutters, downspouts, vents and the AC unit; shingle granules at the bottom of downspouts; cracked window screens, siding or fence boards; water stains on ceilings or in the attic; dated photos. Hail reports: NOAA SPC, preliminary, Apr 28, 2026" width="420" />
 </p>
 
-An after-hail checklist card as Storm Watch makes it, for the fictional roofer in the tests (the license number is a placeholder). The card is typeset, not drawn by a model; the post carries the reported hail sizes and your license line.
+An after-hail checklist card as Storm Watch makes it, for the fictional roofer in the tests, with the hail report source as its footer. The card is typeset, not drawn by a model; the post carries the reported hail sizes and your license line.
 
 ## The 3 skills
 

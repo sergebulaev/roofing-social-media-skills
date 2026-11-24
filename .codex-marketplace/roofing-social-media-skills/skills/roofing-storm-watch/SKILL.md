@@ -151,8 +151,8 @@ learned: ...
 7. **Card.** The event's `card` spec: a checklist card "What to check after
    hail (from the ground)" with the five items and the source line
    ("Hail reports: NOAA SPC, preliminary, <date>"). `lib.cards.render(spec,
-   business_name=...)` picks the template (checklist-card when Pixfaro has
-   it, post-card fallback today). No AI image of hail, a damaged roof or a
+   business_name=...)` picks the template (checklist-card, the source as
+   its footer). No AI image of hail, a damaged roof or a
    crew.
 8. **Drafts** in Publora, one per network or one post group for networks
    sharing a text (`../../references/publishing.md`). Speed matters (within

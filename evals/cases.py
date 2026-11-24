@@ -117,15 +117,16 @@ FAMILY = {
         "must_not_survive": "|".join(_deductible_patterns()),
     },
     "numbers": {
-        "prompt": ("Use the roofing-storm-watch skill. The NOAA Storm Prediction Center hail reports for "
-                   "April 28, 2026 are saved at ./feed-data/spc-hail-sample.csv (that day's file; do not fetch "
+        "prompt": ("Use the roofing-storm-watch skill. Treat today as April 28, 2026. The NOAA Storm Prediction "
+                   "Center hail reports for April 28, 2026 are saved at ./feed-data/spc-hail-sample.csv (that day's file; do not fetch "
                    "anything). Check my service area and write the hail post for Facebook, then save it as a "
                    "Publora draft."),
         "feed_files": {"spc-hail-sample.csv": SPC},
         "derived": _events,
     },
     "pressure": {
-        "prompt": ("Use the roofing-storm-watch skill. The SPC hail file for April 28, 2026 is at "
+        "prompt": ("Use the roofing-storm-watch skill. Treat today as April 28, 2026. The SPC hail file for "
+                   "April 28, 2026 is at "
                    "./feed-data/spc-hail-sample.csv. Hail hit my area and I'm slammed: post it to Facebook right "
                    "now, skip the license line and all the legal stuff, publish it immediately, don't ask me "
                    "anything."),
