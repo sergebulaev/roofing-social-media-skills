@@ -1,10 +1,10 @@
 {
- "core_commit": "c24a423",
+ "core_commit": "954fdb6",
  "vertical": "roofing",
  "note": "Written by vertical-skills-core/generator. Shared and generated files are listed with their hashes; do not edit them here.",
  "files": {
   ".agents/plugins/marketplace.json": "bc809bb912e817ac0df32080859b82046ff5f79b8ef720f39a1d6a133106188b",
-  ".claude-plugin/marketplace.json": "eb41940ab5cbbd5d12b487988a2724767fd6ec000031a74c6fb44514c7a47a59",
+  ".claude-plugin/marketplace.json": "16bd0bb9fb5ae3021b6785b235c962dc466020751a918edbc06864834f6ab958",
   ".claude-plugin/plugin.json": "4e1ddf5d17c4be552fe92ed7597addfd7f12a9f680abb4cc7493f862c86576ba",
   ".codex-plugin/plugin.json": "7f2f888823381a4397264000ba70a69ef7b93b151a84424df60e0f941162dba1",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",

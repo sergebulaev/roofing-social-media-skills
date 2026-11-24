@@ -5,7 +5,7 @@
     "url": "https://github.com/sergebulaev"
   },
   "metadata": {
-    "description": "Claude skills for roofing social media: post ideas from NOAA hail reports and NWS storm warnings, contractor license and storm-chaser rule check, images and scheduling. Claude Code, Codex, Claude."
+    "description": "Claude skills for roofing social media posts: storm posts from NOAA hail reports and NWS warnings, license and storm-claim check (FL 489.147, no deductible offers), checklist cards, drafts in Publora. Social media marketing for roofing contractors in Claude Code, Codex, Claude."
   },
   "plugins": [
     {
