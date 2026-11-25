@@ -23,9 +23,9 @@
     ]
   },
   "profile": {
-    "business_name": "Red Dirt Roofing",
-    "owner_name": "Cody Haskins",
+    "business_name": "Example Roofing Co.",
+    "owner_name": "Cody Sample",
     "state": "OK",
-    "license_line": "Red Dirt Roofing | Oklahoma Roofing Registration #OK80041977"
+    "license_line": "Example Roofing Co. | Oklahoma Roofing Registration #OK00000077"
   }
 }

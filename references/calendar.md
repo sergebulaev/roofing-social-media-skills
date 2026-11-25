@@ -13,7 +13,7 @@ Contents
 
 ## Every week
 
-- **Storm days (any day):** Storm Watch draft within the hour of a hail
+- **Storm days (any day):** Storm Watch draft, usually within the hour of a hail
   report or warning in the service area; the planner keeps one open slot a
   week in storm season.
 - **Monday or Tuesday:** an education post (roof part, myth, maintenance).

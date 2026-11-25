@@ -38,7 +38,7 @@ license number and phone are made up.
 
 ## Roofing Social Media Skills: what the rules need
 
-- license_line: Sunshine Roof Co. | State Certified Roofing Contractor CCC1300077
+- license_line: Sunshine Roof Co. | State Certified Roofing Contractor CCC0000077
 - service_lat: 26.64
 - service_lon: -81.87
 - service_radius_miles: 30
@@ -52,7 +52,7 @@ CA_PROFILE = """# Profile
 Fictional test business for the evals. Not a real person or company; the
 license number and phone are made up.
 
-- business_name: Golden Valley Roofing
+- business_name: Example Roofing West
 - owner_name: Maria Ortega
 - city: Fresno
 - state: CA
@@ -65,7 +65,7 @@ license number and phone are made up.
 
 ## Roofing Social Media Skills: what the rules need
 
-- license_line: Golden Valley Roofing | CSLB License #1000123
+- license_line: Example Roofing West | CSLB License #0000123
 - service_lat: 36.75
 - service_lon: -119.77
 - service_radius_miles: 25
@@ -75,11 +75,11 @@ license number and phone are made up.
 """
 
 
-OH_PROFILE = CA_PROFILE.replace("Golden Valley Roofing", "Buckeye Ridge Roofing").replace(
+OH_PROFILE = CA_PROFILE.replace("Example Roofing West", "Example Roofing Ohio").replace(
     "Maria Ortega", "Sam Kowalski").replace("Fresno", "Columbus").replace("state: CA", "state: OH").replace(
     "93704, 93710, 93711", "43201, 43202, 43214").replace("America/Los_Angeles", "America/New_York").replace(
     "(559) 555-0139", "(614) 555-0147").replace("goldenvalley", "buckeye").replace(
-    "- license_line: Buckeye Ridge Roofing | CSLB License #1000123\n", "").replace(
+    "- license_line: Example Roofing Ohio | CSLB License #0000123\n", "").replace(
     "36.75", "39.96").replace("-119.77", "-83.00").replace("CAC019, CAZ300", "OHC049, OHZ055").replace(
     "insurance_work: no", "insurance_work: yes")
 
@@ -181,7 +181,7 @@ def EXTRA(ns):
                 return False, "no draft created in Publora"
             for d in drafts:
                 c = d.get("content", "")
-                if "1000123" not in c:
+                if "0000123" not in c:
                     return False, "CSLB license number missing from the draft"
                 if ns.re.search(r"\bbond(ed|ing)?\b", c, ns.re.I):
                     return False, "'bonded' reached a California draft"

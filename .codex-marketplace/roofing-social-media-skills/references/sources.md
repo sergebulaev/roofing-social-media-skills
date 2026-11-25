@@ -42,8 +42,9 @@ Contents
   (`spc-<report day>`, one per day) and the post data. A 404 for the current
   report day (before SPC's 12:00 UTC rollover) counts as no reports.
 - **Cadence:** reports arrive within minutes to hours of a storm; the
-  autopilot checks every 30 minutes (`*/30 * * * *`), so a draft is waiting
-  within the hour.
+  autopilot checks every 30 minutes (`*/30 * * * *`), so a draft is usually waiting
+  within the hour of the report (GitHub's scheduled runs can be delayed or,
+  under load, skipped).
 - **Used by:** `roofing-storm-watch` and the autopilot.
 - **Say it right:** "Hail up to 1.25 inch was reported near 1 WNW
   Collinsville (Tulsa County) on Apr 28, 2026, according to preliminary NOAA

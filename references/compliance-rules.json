@@ -16,7 +16,7 @@
         "#?\\b(OK|CCC|CRC|CGC|CBC|RC)\\d{5,}\\b"
       ],
       "append": "{license_line}",
-      "message": "California, Florida and Oklahoma require the contractor's license or registration number in every advertisement, social media posts included. The bundle appends your license_line from the profile. A ZIP code is not a license number: 'OK' counts only directly before the digits (OK80041977) or after a label (Registration #).",
+      "message": "California, Florida and Oklahoma require the contractor's license or registration number in every advertisement, social media posts included. The bundle appends your license_line from the profile. A ZIP code is not a license number: 'OK' counts only directly before the digits (OK00000077) or after a label (Registration #).",
       "source": "Cal. Bus. & Prof. Code 7030.5 and CSLB Advertising Guidelines; Fla. Stat. 489.119(5)(b) and Fla. Admin. Code 61G4-12.011; Okla. Admin. Code 158:85-5-4(b)",
       "checked": "2026-11-19"
     },

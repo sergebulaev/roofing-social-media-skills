@@ -1,6 +1,6 @@
 {
   "name": "roofing-social-media-skills",
-  "description": "3 skills for roofing contractors in Claude and Codex: a monthly social media content calendar, a post writer with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card within the hour. Business memory, drafts in Publora, an autopilot every 30 minutes.",
+  "description": "3 skills for roofing contractors in Claude and Codex: a monthly social media content calendar, a post writer with a contractor license number, deductible waiver, insurance claim and storm-chaser rule check (CA, FL, OK, TX, CO), and Storm Watch, which turns NOAA hail reports and National Weather Service warnings in your service area into a safety post with a hail checklist card, usually within the hour of the report. Business memory, drafts in Publora, an autopilot every 30 minutes.",
   "version": "1.0.0",
   "author": {
     "name": "Serge Bulaev",

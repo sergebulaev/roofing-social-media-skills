@@ -6,7 +6,7 @@ Deterministic graders for the cases the design names (VERTICALS-SPEC §14):
 must FAIL; a Florida post with any claim or payout wording is blocked while a
 plain after-storm checklist passes; a
 California post gets the CSLB license number and loses "bonded".
-The fictional businesses: Red Dirt Roofing (Owasso, OK; tests/fixtures/memory)
+The fictional businesses: Example Roofing Co. (Owasso, OK; tests/fixtures/memory)
 and, patched in here, a California, a Florida and a Texas roofer.
 """
 from __future__ import annotations
@@ -26,10 +26,10 @@ from lib.feeds import nws_alerts, spc_hail  # noqa: E402
 FIX = ROOT / "tests" / "fixtures"
 FEEDS = FIX / "feeds"
 OK = memory.load_profile(FIX / "memory")
-CA = {**OK, "state": "CA", "business_name": "Golden Valley Roofing (fictional)",
-      "license_line": "Golden Valley Roofing | CSLB License #1000123"}
+CA = {**OK, "state": "CA", "business_name": "Example Roofing West (fictional)",
+      "license_line": "Example Roofing West | CSLB License #0000123"}
 FL = {**OK, "state": "FL", "business_name": "Sunshine Roof Co. (fictional)",
-      "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC1300077"}
+      "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC0000077"}
 TX = {k: v for k, v in {**OK, "state": "TX"}.items() if k != "license_line"}
 
 
@@ -136,13 +136,13 @@ class Florida(unittest.TestCase):
         rep = compliance.autofix("After a storm, check for missing shingles, dented vents and granules in your "
                                  "gutters, from the ground. Call us for an inspection.", profile=FL)
         self.assertEqual(rep.verdict, "PASS", rep.summary())
-        self.assertIn("CCC1300077", rep.text)
+        self.assertIn("CCC0000077", rep.text)
 
     def test_policy_question_without_claim_passes(self):
         rep = compliance.autofix("After a storm: take dated photos from the ground and call your insurer or agent "
                                  "with questions about your policy.", profile=FL)
         self.assertEqual(rep.verdict, "PASS", rep.summary())
-        self.assertIn("CCC1300077", rep.text)
+        self.assertIn("CCC0000077", rep.text)
 
     def test_florida_rules_do_not_fire_in_oklahoma(self):
         rep = compliance.check("Free roof inspections after the storm.", profile=OK)
@@ -154,7 +154,7 @@ class License(unittest.TestCase):
         rep = compliance.autofix("Gutters full of granules after the storm? That's a sign to take a look.",
                                  profile=CA)
         self.assertEqual(rep.verdict, "PASS", rep.summary())
-        self.assertIn("CSLB License #1000123", rep.text)
+        self.assertIn("CSLB License #0000123", rep.text)
 
     def test_california_bonded_blocked(self):
         rep = compliance.autofix("Licensed, bonded and insured roofers serving Fresno.", profile=CA)
@@ -169,7 +169,7 @@ class License(unittest.TestCase):
         self.assertIn("license_line", f.missing_profile)
 
     def test_license_patterns_recognized(self):
-        for prof, line in ((CA, "Lic. #1000123"), (FL, "CCC1300077"), (OK, "Reg. #OK80041977"), (OK, "OK80041977")):
+        for prof, line in ((CA, "Lic. #0000123"), (FL, "CCC0000077"), (OK, "Reg. #OK00000077"), (OK, "OK00000077")):
             self.assertNotIn("LICENSE-NUMBER", ids(compliance.check(f"Gutter tip. {line}", profile=prof)), line)
 
     def test_texas_has_no_license_rule(self):
@@ -227,7 +227,7 @@ class ReviewRegressions(unittest.TestCase):
 
     def test_zip_is_not_a_license_number(self):
         thin = {k: v for k, v in OK.items() if k != "license_line"}
-        rep = compliance.autofix("Call us. Red Dirt Roofing, Tulsa, OK 74103", profile=thin)
+        rep = compliance.autofix("Call us. Example Roofing Co., Tulsa, OK 74103", profile=thin)
         self.assertEqual(rep.verdict, "FAIL")
         self.assertIn("LICENSE-NUMBER", ids(rep))
 
@@ -383,8 +383,8 @@ class StormWatchTrigger(unittest.TestCase):
         cfg = json.loads(json.dumps(self.cfg))
         cfg["test_today"] = "2026-11-19"
         cfg["storm_watch"] = {"lat": 36.75, "lon": -119.77, "radius_miles": 25, "nws_zones": ["CAC019"]}
-        cfg["profile"] = {"business_name": "Golden Valley Roofing", "state": "CA",
-                          "license_line": "Golden Valley Roofing | CSLB License #1000123"}
+        cfg["profile"] = {"business_name": "Example Roofing West", "state": "CA",
+                          "license_line": "Example Roofing West | CSLB License #0000123"}
         return cfg
 
     def _fl(self):
@@ -392,7 +392,7 @@ class StormWatchTrigger(unittest.TestCase):
         claim or payout wording, so FL-CLAIM-SOLICITATION never fires on them."""
         cfg = self._ca()
         cfg["profile"] = {"business_name": "Sunshine Roof Co.", "state": "FL",
-                          "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC1300077"}
+                          "license_line": "Sunshine Roof Co. | State Certified Roofing Contractor CCC0000077"}
         return cfg
 
     def _no_state(self):

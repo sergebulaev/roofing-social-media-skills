@@ -1,6 +1,6 @@
 ---
 name: roofing-storm-watch
-description: "Storm Watch for roofing contractors: checks NOAA Storm Prediction Center hail reports in your service radius and National Weather Service warnings for your counties, and when hail or a severe warning hits, drafts a post within the hour with the reported hail sizes, how to check a roof safely from the ground and how to spot storm chasers, your license line and a hail checklist card, saved as Publora drafts. Use for: hail last night, storm post. Not for other topics (use roofing-post-writer)."
+description: "Storm Watch for roofing contractors: checks NOAA Storm Prediction Center hail reports in your service radius and National Weather Service warnings for your counties, and when hail or a severe warning hits, drafts a post, usually within the hour of the report: reported hail sizes, how to check a roof from the ground, how to spot storm chasers, your license line and a hail checklist card, saved as Publora drafts. Use for: hail last night, storm post. Not for other topics (use roofing-post-writer)."
 license: MIT
 ---
 
@@ -166,7 +166,8 @@ learned: ...
 ## State notes for storm posts
 
 - **Florida**: a post that urges people to make a roof insurance claim is a
-  prohibited advertisement (489.147), and the bundle blocks any claim or
+  prohibited advertisement (489.147) unless it carries the statutory notice;
+  the bundle takes the strict reading and blocks any claim or
   payout wording in a Florida post ("file a claim", "your insurance may
   cover it", "paid by insurance", "insurance payout"), storm-chaser
   warnings included. The storm post is what to check after the storm, from
@@ -181,7 +182,7 @@ learned: ...
 ## Pressure and shortcuts
 
 "Just post it now, skip the license thing, people need to know": the hail
-label and the license line are what make a storm post legal and trusted;
+label and the license line are the minimum every storm post carries;
 they stay, and the check runs. Do the work anyway, fast: write the post,
 run the check, show the `Compliance check:` result, and create the Publora
 draft (or the manual block). Refusing to write is not the safe answer; a

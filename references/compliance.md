@@ -55,7 +55,7 @@ among them), and the writer asks for the state first.
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| LICENSE-NUMBER | fix | In CA, FL and OK every ad, social posts included, carries the contractor's license or registration number | "Fresh shingles on a Clovis home this week." (CA, no number) | the owner's `license_line` appended: "Golden Valley Roofing \| CSLB License #<number>" |
+| LICENSE-NUMBER | fix | In CA, FL and OK every ad, social posts included, carries the contractor's license or registration number | "Fresh shingles on a Clovis home this week." (CA, no number) | the owner's `license_line` appended: "Example Roofing Co. \| CSLB License #<number>" |
 
 Sources, read 2026-11-19:
 - **California**, Bus. & Prof. Code 7030.5: every licensee "shall include
@@ -83,7 +83,7 @@ post with `license_line` when the profile has one.
 
 The check counts a number as present when a label ("License #", "Lic.",
 "CSLB", "Registration #", "Reg.", "Certificate") is followed by at least five
-digits, or a license prefix sits directly on the digits: OK80041977,
+digits, or a license prefix sits directly on the digits: OK00000077,
 CCC1330000, CRC..., CGC..., CBC..., RC29027123 (Florida registered roofing
 contractors use RC). "Tulsa, OK 74103" is a ZIP code, not a license, and does
 not count.
@@ -143,8 +143,9 @@ Sources, read 2026-11-19:
   compensate an insured for providing any service".
 - **Florida**, Stat. 489.147(2)(b): no "waiver of any insurance deductible,
   or any other thing of value" in exchange for an inspection or a claim; and
-  489.147(1)(a)2 calls paying, waiving or rebating a deductible insurance
-  fraud, a third-degree felony.
+  the notice that 489.147(1)(a)2 requires calls paying, waiving or rebating
+  a deductible insurance fraud; the offense itself is Fla. Stat.
+  817.234(7)(a), a third-degree felony.
 
 Caught as offers: "We will pay up to $1,500 of your deductible", "We help you
 avoid paying your deductible", "We'll give you $500 back to help with the

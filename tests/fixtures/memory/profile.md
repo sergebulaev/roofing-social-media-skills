@@ -3,8 +3,8 @@
 Fictional test business for the evals. Not a real person or company; the
 license line and phone number are made up.
 
-- business_name: Red Dirt Roofing
-- owner_name: Cody Haskins
+- business_name: Example Roofing Co.
+- owner_name: Cody Sample
 - city: Owasso
 - state: OK
 - zip_codes: 74055, 74021, 74073
@@ -16,7 +16,7 @@ license line and phone number are made up.
 
 ## Roofing Social Media Skills: what the rules need
 
-- license_line: Red Dirt Roofing | Oklahoma Roofing Registration #OK80041977
+- license_line: Example Roofing Co. | Oklahoma Roofing Registration #OK00000077
 - service_lat: 36.27
 - service_lon: -95.85
 - service_radius_miles: 25
