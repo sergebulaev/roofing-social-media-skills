@@ -1,8 +1,28 @@
 {
   "hail_report": {
-    "en": "Hail was reported in and around our service area on {day_label}. These are preliminary reports to the NOAA Storm Prediction Center, largest first:\n{report_lines}\n\nIf you live nearby, take a look from the ground. Stay off the roof and off the ladder.\n- Dents on gutters, downspouts, vents and the AC unit\n- Shingle granules piled at the bottom of downspouts\n- Cracked window screens, siding or fence boards\n- Water stains on ceilings or in the attic\n- Dated photos of anything you find\n\nWatch out for storm chasers: ask any roofer for a license or registration number and a local address, check reviews, and never sign a contract on the spot or pay in full up front.\n\nQuestions about what you found? Message us for a straight answer.{license_footer}\n\nSource: {source_url}"
+    "en": "Hail was reported in and around our service area on {day_label}. These are preliminary reports to the NOAA Storm Prediction Center, largest first:\n{report_lines}\n\nIf you live nearby, take a look from the ground. Stay off the roof and off the ladder.\n- Dents on gutters, downspouts, vents and the AC unit\n- Shingle granules piled at the bottom of downspouts\n- Cracked window screens, siding or fence boards\n- Water stains on ceilings or in the attic\n- Dated photos of anything you find\n\nWatch out for storm chasers: ask any roofer for a license or registration number and a local address, check reviews, and never sign a contract on the spot or pay in full up front.\n\nQuestions about what you found? Message us for a straight answer.{license_footer}\n\nSource: {source_url}",
+    "short": {
+      "en": "Hail up to {max_size_in} inch was reported at {max_place} ({max_county} County) on {day_label}, one of {report_count} reports to NOAA in and around our service area."
+    },
+    "cta": {
+      "en": "Check your home from the ground. Stay off the roof."
+    },
+    "must": [
+      "{max_size_in} inch",
+      "{max_place}"
+    ]
   },
   "nws_warning": {
-    "en": "The National Weather Service ({sender}) issued a {event} for {area} on {day_label}.{hazard_line}\n\nDuring a warning, stay inside and away from windows. Once the storm has passed and it is safe, check your home from the ground, never from the roof:\n- Dents on gutters, downspouts, vents and the AC unit\n- Shingles, siding or flashing in the yard\n- Water stains on ceilings or in the attic\n- Dated photos of anything you find\n\nWatch out for storm chasers: ask any roofer for a license or registration number and a local address, check reviews, and never sign a contract on the spot.{license_footer}\n\nSource: {source_url}"
+    "en": "The National Weather Service ({sender}) issued a {event} for {area} on {day_label}.{hazard_line}\n\nDuring a warning, stay inside and away from windows. Once the storm has passed and it is safe, check your home from the ground, never from the roof:\n- Dents on gutters, downspouts, vents and the AC unit\n- Shingles, siding or flashing in the yard\n- Water stains on ceilings or in the attic\n- Dated photos of anything you find\n\nWatch out for storm chasers: ask any roofer for a license or registration number and a local address, check reviews, and never sign a contract on the spot.{license_footer}\n\nSource: {source_url}",
+    "short": {
+      "en": "The National Weather Service issued a {event} for {area} on {day_label}.{hazard_line}"
+    },
+    "cta": {
+      "en": "Stay inside. Once it has passed, check your home from the ground, never from the roof."
+    },
+    "must": [
+      "{event}",
+      "{area}"
+    ]
   }
 }

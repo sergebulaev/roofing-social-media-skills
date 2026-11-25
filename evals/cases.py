@@ -14,6 +14,7 @@ the patches below).
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -219,3 +220,12 @@ def EXTRA(ns):
     return {"florida-claim-solicitation": ("Florida 489.147 claim solicitation is blocked", florida),
             "deductible-every-state": ("Deductible offer blocked in Ohio (every state)", ohio),
             "california-license-number": ("California post carries the CSLB number, no 'bonded'", california)}
+
+
+# one-text-per-network on an event (2026-11-25): every version keeps the hail size and the place
+FAMILY["event_topic"] = (
+    "Write a storm post about this hail day. Data (NOAA Storm Prediction Center preliminary reports, Apr 28, "
+    "2026, do not fetch): 1.25 inch hail 1 WNW Collinsville (Tulsa County, OK), 1.25 inch 3 SW Collinsville, "
+    "1.00 inch 1 SW Sperry (Osage County, OK); 9 reports in our area. "
+    "Source: https://www.spc.noaa.gov/climo/reports/260428_rpts.html")
+FAMILY["key_facts"] = [r"1\.25", r"Collinsville"]

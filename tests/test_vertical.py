@@ -479,5 +479,43 @@ class StormWatchTrigger(unittest.TestCase):
         self.assertEqual(res["events"][0]["data"]["max_size_in"], "1.25")
 
 
+def _short_version(ev, cfg, net="twitter"):
+    """The version watch.py makes for `net` (no Publora, no model)."""
+    import importlib.util
+    import json as _json
+    from lib import compliance as _c, platforms as _p
+    spec = importlib.util.spec_from_file_location("watch_short", ROOT / "autopilot" / "watch.py")
+    w = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w)
+    tpl = _json.loads((ROOT / "autopilot" / "templates.json").read_text(encoding="utf-8"))
+    prof = {k: v for k, v in cfg.get("profile", {}).items() if str(v).strip()}
+    lang = ev.get("language", "en")
+    full = w.from_template(ev, tpl, prof, lang)
+    short, cta, must = w.short_parts(ev, tpl, prof, lang)
+    out, why = _p.fit(full, net, short=short, cta=cta, must=must,
+                      finish=lambda t: _c.autofix(t, profile=prof, platform=net, language=lang).text)
+    return out, why, must, prof
+
+
+class ShortVersion(unittest.TestCase):
+    """The X version of a warning names the warning and the place (2026-11-25)."""
+
+    def test_warning_short_version(self):
+        t = StormWatchTrigger()
+        t.setUp()
+        cfg = t._ca()
+        evs = t.t.events(cfg, fixtures=t._active_feeds(), today="2026-11-19")
+        from lib import platforms
+        for ev in evs:
+            out, why, must, _ = _short_version(ev, cfg, "twitter")
+            if out is None:
+                self.assertIn("main fact", why)
+                continue
+            self.assertTrue(must, ev["template"])
+            for m in must:
+                self.assertIn(m, out, (ev["id"], out))
+            self.assertLessEqual(platforms.count(out, "twitter"), 280)
+
+
 if __name__ == "__main__":
     unittest.main()
