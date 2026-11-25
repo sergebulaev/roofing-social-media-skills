@@ -135,12 +135,18 @@ Sources, read 2026-11-19:
 - **Colorado**, C.R.S. 6-22-105(1): a roofing contractor paid from a
   property insurance policy "shall not advertise or promise to pay, waive,
   or rebate all or part of any insurance deductible".
-- **Oklahoma**, 59 O.S. 1151.30 (HB 1940, 2022, effective 2022-11-01; the
-  enrolled bill says it is codified there "unless there is created a
-  duplication in numbering"): a residential or commercial roofing contractor
-  "shall not, as an inducement ... advertise or promise to pay, directly or
-  indirectly, all or part of any applicable insurance deductible or offer to
-  compensate an insured for providing any service".
+- **Oklahoma**, 59 O.S. 1151.30(A) (created by HB 1940, 2022, effective
+  2022-11-01; amended by HB 1257, 2025, effective 2025-11-01, which moved the
+  text to subsection A unchanged and added a complaint procedure in B-D;
+  enrolled bills read on oklegislature.gov 2026-11-24): a residential or
+  commercial roofing contractor "shall not, as an inducement ... advertise
+  or promise to pay, directly or indirectly, all or part of any applicable
+  insurance deductible or offer to compensate an insured for providing any
+  service". Any person may file a verified complaint with the registrar; it
+  goes to the Insurance Department, the Attorney General and the district
+  attorney (1151.30(B)-(C)). That HB 1257 became law without the Governor's
+  signature (May 2025, Laws 2025, c. 367) is from bill trackers, not the
+  official session-law list.
 - **Florida**, Stat. 489.147(2)(b): no "waiver of any insurance deductible,
   or any other thing of value" in exchange for an inspection or a claim; and
   the notice that 489.147(1)(a)2 requires calls paying, waiving or rebating

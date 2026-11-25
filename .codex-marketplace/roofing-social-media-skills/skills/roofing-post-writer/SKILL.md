@@ -120,7 +120,7 @@ End with: `learned: ...`.
   the profile has one.
 - **No deductible waiver or rebate, in every state** (statutes in Texas
   Bus. & Com. Code 27.02, Colorado C.R.S. 6-22-105, Oklahoma 59 O.S.
-  1151.30, Florida 489.147; elsewhere insurance fraud risk, the statute
+  1151.30(A), Florida 489.147; elsewhere insurance fraud risk, the statute
   varies by state): "we'll cover your deductible", "deductible assistance",
   "no out-of-pocket", "we'll work with your deductible", a credit equal to
   the deductible are blocked, with or without a state in the profile, and

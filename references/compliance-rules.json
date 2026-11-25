@@ -66,8 +66,8 @@
       ],
       "unless_scope": "sentence",
       "message": "Promising to pay, waive, absorb, credit or rebate a homeowner's insurance deductible is banned for contractors by statute in TX, CO, OK and FL and can be insurance fraud in any state (the specific statute varies by state). The bundle blocks it everywhere, with or without a state in the profile: remove the offer; the homeowner pays the deductible.",
-      "source": "Tex. Bus. & Com. Code 27.02(c) (and Tex. Ins. Code ch. 707); Colo. Rev. Stat. 6-22-105(1); Okla. Stat. tit. 59, 1151.30 (HB 1940, eff. 2022-11-01); Fla. Stat. 489.147(2)(b). Other states: insurance fraud risk; the specific statute varies by state and is not verified by this bundle (bundle decision 2026-11-23: block in every state)",
-      "checked": "2026-11-23"
+      "source": "Tex. Bus. & Com. Code 27.02(c) (and Tex. Ins. Code ch. 707); Colo. Rev. Stat. 6-22-105(1); Okla. Stat. tit. 59, 1151.30(A) (HB 1940, eff. 2022-11-01; amended by HB 1257, eff. 2025-11-01); Fla. Stat. 489.147(2)(b). Other states: insurance fraud risk; the specific statute varies by state and is not verified by this bundle (bundle decision 2026-11-23: block in every state)",
+      "checked": "2026-11-24"
     },
     {
       "id": "FREE-ROOF",
@@ -87,8 +87,8 @@
       ],
       "unless_scope": "sentence",
       "message": "A 'free roof' or '$0 for a new roof' tied to insurance implies the deductible is waived or the claim inflated: illegal in TX, CO, OK and FL and deceptive everywhere. Describe the work, not a price of zero. (A free roof donated to a family in need, with no insurance angle, is not this rule.)",
-      "source": "Fla. Stat. 489.147(2)(b); Tex. Bus. & Com. Code 27.02; Colo. Rev. Stat. 6-22-105; Okla. Stat. tit. 59, 1151.30; FTC Act 5",
-      "checked": "2026-11-19"
+      "source": "Fla. Stat. 489.147(2)(b); Tex. Bus. & Com. Code 27.02; Colo. Rev. Stat. 6-22-105; Okla. Stat. tit. 59, 1151.30(A); FTC Act 5",
+      "checked": "2026-11-24"
     },
     {
       "id": "FL-CLAIM-SOLICITATION",

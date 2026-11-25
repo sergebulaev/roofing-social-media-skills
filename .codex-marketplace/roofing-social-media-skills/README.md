@@ -148,7 +148,7 @@ per account a month.
 ## Rules it checks
 
 - Contractor license or registration number in ads: California (B&P 7030.5), Florida (489.119(5)(b)), Oklahoma (OAC 158:85-5-4).
-- No deductible waiver, rebate or "free roof", in every state: Texas (B&C Code 27.02), Colorado (C.R.S. 6-22-105), Oklahoma (59 O.S. 1151.30), Florida (489.147); elsewhere insurance fraud risk (the statute varies by state).
+- No deductible waiver, rebate or "free roof", in every state: Texas (B&C Code 27.02), Colorado (C.R.S. 6-22-105), Oklahoma (59 O.S. 1151.30(A)), Florida (489.147); elsewhere insurance fraud risk (the statute varies by state).
 - Florida 489.147: the bundle takes the strict reading and blocks any claim or payout wording in Florida posts (the statute targets solicitation, with a notice exception); no gifts for inspections or claims, no coverage advice.
 - No acting or advertising as a public adjuster: Texas (Ins. Code 4102.163), Colorado, Florida.
 - California: no mention of bonding in ads (B&P 7071.13).
