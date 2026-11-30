@@ -77,7 +77,7 @@ An after-hail checklist card as Storm Watch makes it, for the fictional roofer i
 
 ### What should roofing contractors and roofers post on social media?
 
-Posts that start from data your clients care about: a storm, hail or a severe weather warning in your service area (NOAA hail reports, NWS warnings). Add storms and safety, how roofs work, maintenance by season, insurance and storm chasers, education only. The skill has 120 post ideas and a calendar for the year.
+Posts that start from data your clients care about: a storm, hail or a severe weather warning in your service area (NOAA hail reports, NWS warnings). Add storms and safety, how roofs work, maintenance by season, insurance and storm chasers, education only. The skill has 161 post ideas and a calendar for the year.
 
 ### What rules apply to roofing contractor social media posts?
 
@@ -190,16 +190,16 @@ ideas, lessons, consent. Plain markdown. Keep it private.
 
 **Dates and data in December:** Snow load and ice dams (north); holiday lights without damaging shingles; year-end thank-you to crews (names with consent).
 
-- Hail size names explained: quarter, half dollar, golf ball, as NOAA reports list them. (SPC)
-- After the storm: how to photograph what you see, with the date, from the ground.
 - "One year ago today": a storm from the NOAA Storm Events Database for your county. (NCEI)
-- Lightning and roofing crews: why we stop work when thunder is heard.
 - Architectural vs three-tab shingles, without prices.
-- Metal roofs: standing seam vs exposed fastener, what each is good for.
-- Why shingle granules matter and what it means when they wash off.
-- Gutters sized right: what too small looks like in a storm.
-- Permits: why your city wants one for a re-roof and what inspection looks like.
+- Roof pitch and why steep roofs take longer.
+- Winter: snow on the roof, when to worry and who to call.
 - Holiday lights: clips that don't tear shingles.
+- Before you sell: what a buyer's inspector looks at on the roof.
+- December: snow on the roof: when it's normal, when it's heavy, and who to call.
+- December: year-end thank-you to the crew, names and years with each person's okay (consent).
+- December: the year in hail reports for our county, from the NOAA SPC archive. (SPC)
+- December: shortest days of the year: how daylight and cold decide which days we install.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->

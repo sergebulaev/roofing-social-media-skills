@@ -1,4 +1,4 @@
-# Roofing social media post ideas (120)
+# Roofing social media post ideas (161)
 
 Ideas for roofing contractors, grouped by pillar, each with a first line you
 can adapt. None offers a deductible deal, a free roof, a gift for an
@@ -15,6 +15,7 @@ Contents
 - Insurance and storm chasers, education only (69-84)
 - Jobs and people (85-104)
 - Proof and process (105-120)
+- Month by month (121-161)
 
 ## Storms and safety (1-25)
 
@@ -153,3 +154,47 @@ Contents
 118. A repair we talked a homeowner out of because they didn't need it (consent).
 119. The inspection report: what you get after we look (sample with no address).
 120. "Questions after a storm? Message us for a straight answer."
+
+## Month by month (121-161)
+
+121. January: new year roof check from the ground, five things to look at after the holidays.
+122. January: NOAA's yearly U.S. climate report comes out; what last year looked like in our state. (NCEI)
+123. January: frozen gutters and icicles over the door, and why we don't chip them off.
+124. February: a "love your home" list for Valentine's week, three roof checks from the yard.
+125. February: how to read a roofing estimate line by line, before the spring calendar fills.
+126. February: wind season starts in the Plains; what lifted or missing shingles look like from the ground.
+127. February: severe weather awareness weeks start in some states; share your state's date and drills. (state emergency office)
+128. March: daylight saving time begins on the second Sunday; our hours and crew start times.
+129. March: spring hail season opens in the southern Plains; what a Storm Watch post from us will look like.
+130. March: gutters cleared before the first spring storms, shown on this week's job (consent).
+131. April: before the peak hail months, a plain list of the questions to ask any roofer at the door.
+132. April: tax refund season and roof plans: why we never quote a rate or payment in a post.
+133. April: Earth Day: where the old shingles from a tear-off go, from your own hauler.
+134. May: National Hurricane Preparedness Week (NWS) for followers with family on the Gulf and Atlantic coasts.
+135. May: Building Safety Month (ICC): why the permit and the city inspection protect the homeowner.
+136. May: Memorial Day weekend: office hours and who answers the phone if storms roll through. (holidays file)
+137. May: peak hail and tornado weeks in the Plains: why we keep a slot open for Storm Watch posts.
+138. June: National Safety Month (NSC): the fall protection our crew wears on every roof.
+139. June: National Roofing Week (NRCA): a thank-you to the trade and the people on our crew.
+140. June: heat on the job: early starts, water and shade breaks, and why we stop when it's too hot. (OSHA heat)
+141. July: Fourth of July fireworks: dry leaves in gutters and why a clean gutter matters this week.
+142. July: what we saw on our own jobs this spring, told from the work orders (no addresses).
+143. July: why shingles soften on the hottest afternoons and crews start at sunrise.
+144. August: back-to-school week: how we schedule work near schools and bus routes.
+145. August: gutter guards before the leaves fall: screen, micro-mesh and reverse curve, what each does.
+146. August: the busiest hurricane weeks are close: a yard tie-down list for coastal followers. (NHC)
+147. September: National Preparedness Month (ready.gov): a family plan for a storm night at home.
+148. September: Labor Day: thank the crew by name, with each person's okay (consent).
+149. September: fall inspection season starts: what our ground-level and attic look includes.
+150. October: Fire Prevention Week (NFPA): chimney flashing, spark arresters and clear gutters.
+151. October: Halloween decorations on gutters and eaves: what holds without nails or staples.
+152. October: shorter days: why crews start and finish earlier and jobs may take an extra day.
+153. October: leaves in the valleys: why the roof's valleys clog first and what that does to water.
+154. November: Veterans Day: veterans on our crew or in our town, with their okay (consent).
+155. November: Thanksgiving week office hours and how to reach us over the long weekend. (holidays file)
+156. November: the month in storm reports for our state, as NOAA SPC listed them. (SPC)
+157. November: the Atlantic hurricane season closes on the 30th; what coastal followers can put away. (NHC)
+158. December: snow on the roof: when it's normal, when it's heavy, and who to call.
+159. December: year-end thank-you to the crew, names and years with each person's okay (consent).
+160. December: the year in hail reports for our county, from the NOAA SPC archive. (SPC)
+161. December: shortest days of the year: how daylight and cold decide which days we install.
