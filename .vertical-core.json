@@ -1,12 +1,12 @@
 {
- "core_commit": "e5d6fc5",
+ "core_commit": "b65abd5",
  "vertical": "roofing",
  "note": "Shared and generated files, maintained upstream by the maintainer, with their hashes. To change one, open an issue or a pull request here (CONTRIBUTING.md).",
  "files": {
   ".agents/plugins/marketplace.json": "bc809bb912e817ac0df32080859b82046ff5f79b8ef720f39a1d6a133106188b",
-  ".claude-plugin/marketplace.json": "c08137828fd3e5f1fe1e9d77685818ef96c5f6374900a3d31f429c96d2a52cc8",
-  ".claude-plugin/plugin.json": "0433b7b28329d6e525bf1c8924646da5634fa5a4ae588ea32a78208f4ec3a9d4",
-  ".codex-plugin/plugin.json": "1f372605d340e77aa74847227494805d1993d4d2d2f8d4244a3d81a19f8f2da7",
+  ".claude-plugin/marketplace.json": "1ec12e1f78f7d8230f9ce457be108afea3d2095f234b90e694925cbc3512d52f",
+  ".claude-plugin/plugin.json": "2fd9c2396e7daab869f7cbde14242a2e24b66db027e075c4f254a6e312dc0f29",
+  ".codex-plugin/plugin.json": "2232d550f9c40845aadf5e6cbff711cc633b737072aeb9380c3269e3f75a82b8",
   ".codexignore": "ceee04d122e062f1d83815397faedccbda792c44cf2ae84eb60092edbcc7fa2a",
   ".env.example": "0d0b473689273d05b028b441469855ebdacc6c3baabc54bd6fa90c0dedcd748e",
   ".github/ISSUE_TEMPLATE/config.yml": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a",
