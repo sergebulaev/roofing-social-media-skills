@@ -36,7 +36,7 @@ This bundle writes your own organic posts: storm safety posts, jobs with homeown
 <!-- seo:end -->
 
 <!-- family:start (maintained upstream, regenerated from the bundle data) -->
-> **One of a family.** [Social Media Skills for Professionals](https://github.com/sergebulaev/social-media-skills-for-professionals) has one bundle per profession: [mortgage loan officers](https://github.com/sergebulaev/mortgage-social-media-skills).
+> **One of a family.** [Social Media Skills for Professionals](https://github.com/sergebulaev/social-media-skills-for-professionals) has one bundle per profession: [dentists](https://github.com/sergebulaev/dental-social-media-skills) · [mortgage loan officers](https://github.com/sergebulaev/mortgage-social-media-skills).
 >
 > Skills for one network instead of one profession: [LinkedIn](https://github.com/sergebulaev/linkedin-skills) · [X](https://github.com/sergebulaev/x-skills) · [Instagram](https://github.com/sergebulaev/instagram-skills) · [YouTube](https://github.com/sergebulaev/youtube-skills) · [TikTok](https://github.com/sergebulaev/tiktok-skills) · [Threads](https://github.com/sergebulaev/threads-skills) · [Facebook](https://github.com/sergebulaev/facebook-skills).
 <!-- family:end -->
