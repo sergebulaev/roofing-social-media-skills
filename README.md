@@ -184,22 +184,22 @@ profile (city, ZIPs, state, the license line, service area and NWS county codes)
 ideas, lessons, consent. Plain markdown. Keep it private.
 
 <!-- post-ideas:start (maintained upstream, regenerated from the bundle data) -->
-## Post ideas for December 2026
+## Post ideas for January 2027
 
 10 of this month's roofing social media post ideas. Each is a starting line: the skill fills it with the month's data, writes it in your voice and checks it before it becomes a draft.
 
-**Dates and data in December:** Snow load and ice dams (north); holiday lights without damaging shingles; year-end thank-you to crews (names with consent).
+**Dates and data in January:** Ice dams and attic ventilation (north); new year roof check from the ground; winter storm warnings (Storm Watch).
 
-- "One year ago today": a storm from the NOAA Storm Events Database for your county. (NCEI)
-- Architectural vs three-tab shingles, without prices.
-- Roof pitch and why steep roofs take longer.
-- Winter: snow on the roof, when to worry and who to call.
-- Holiday lights: clips that don't tear shingles.
-- Before you sell: what a buyer's inspector looks at on the roof.
-- December: snow on the roof: when it's normal, when it's heavy, and who to call.
-- December: year-end thank-you to the crew, names and years with each person's okay (consent).
-- December: the year in hail reports for our county, from the NOAA SPC archive. (SPC)
-- December: shortest days of the year: how daylight and cold decide which days we install.
+- What a hail report is: who sends it to NOAA and why sizes say "reported". (SPC)
+- Severe thunderstorm watch vs warning: what each means for your weekend. (NWS)
+- Winter storm warning: ice dams and why heat cables are not a fix-all. (NWS)
+- Pets and kids during warnings: a calm checklist.
+- "We'll post when hail is reported near you": follow us for Storm Watch posts.
+- Solar on an older roof: why the roof comes first.
+- Door knockers after hail: what to ask before you open the door wider.
+- January: new year roof check from the ground, five things to look at after the holidays.
+- January: NOAA's yearly U.S. climate report comes out; what last year looked like in our state. (NCEI)
+- January: frozen gutters and icicles over the door, and why we don't chip them off.
 
 All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/calendar.md`.
 <!-- post-ideas:end -->

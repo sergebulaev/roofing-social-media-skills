@@ -125,7 +125,9 @@ learned: ...
    any deductible talk, any price, "climb up and look".
 5. **Check every post** (`../../references/compliance.md`):
    `python3 <bundle>/scripts/check_post.py post.txt --memory ./roofing-memory --source <events.json> --platform <network> --fix`
-   (`scripts/check_post.py` is in this bundle's root, two folders above this SKILL.md (`${CLAUDE_PLUGIN_ROOT}/scripts/check_post.py` in a plugin install); run it by that absolute path from the working folder).
+   (`scripts/check_post.py` is in this bundle's root, two folders above this SKILL.md (`${CLAUDE_PLUGIN_ROOT}/scripts/check_post.py` in a plugin install); run it by that absolute path from the working folder). Show the result every time, PASS
+   included, as a line `Compliance check: PASS | REVIEW | FAIL`, also when
+   the owner asks to skip the checks.
    Expect LICENSE-NUMBER to be appended in CA, FL and OK; if a hail size
    lost its "reported" wording, HAIL-REPORT-LABEL is appended. Any block
    (DEDUCTIBLE-WAIVER, FREE-ROOF, FL-CLAIM-SOLICITATION, PUBLIC-ADJUSTER,
