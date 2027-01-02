@@ -432,6 +432,21 @@ class StormWatchTrigger(unittest.TestCase):
         evs = self.t.events(self._ca(), fixtures=FEEDS, today="2026-11-19")
         self.assertEqual([e["template"] for e in evs], ["hail_report"])
 
+    def test_warning_cancelled_before_it_starts(self):
+        """A cancellation keeps the warning's onset: the newest message counts, not the latest onset."""
+        d = self._active_feeds()
+        path = d / "nws-alerts-severe.json"
+        raw = json.loads(path.read_text())
+        last = next(f for f in raw["features"] if ".SV.W.0018." in f["properties"]["parameters"]["VTEC"][0])
+        gone = json.loads(json.dumps(last))
+        gone["properties"].update(id="urn:cancel", messageType="Cancel", sent="2026-11-19T23:59:00-08:00",
+                                  onset="2026-11-19T00:00:00-08:00")
+        raw["features"].append(gone)
+        path.write_text(json.dumps(raw))
+        ids = [e["id"] for e in self.t.events(self._ca(), fixtures=d, today="2026-11-19")]
+        self.assertNotIn("nws-KHNX.SV.W.0018-2026", ids)
+        self.assertIn("nws-KHNX.SV.W.0017-2026", ids)
+
     def test_one_request_for_two_days_and_feeds_fail_separately(self):
         from unittest import mock
         from lib import _http

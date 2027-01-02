@@ -68,6 +68,12 @@ class ComplianceEngine(unittest.TestCase):
             ids = [f.rule_id for f in compliance.check(t, rules=self.rules).findings]
             self.assertNotIn("FTC-REVIEW-INCENTIVE", ids, t)
 
+    def test_data_credit_is_not_a_paid_partner(self):
+        credit = "Data courtesy of NDMC, via https://droughtmonitor.unl.edu."
+        for t, flagged in ((credit, False), ("New mower courtesy of Acme. " + credit, True)):
+            ids = [f.rule_id for f in compliance.check(t, rules=self.rules).findings]
+            self.assertEqual("FTC-UNDISCLOSED-PAID" in ids, flagged, t)
+
     def test_unless_profile_skips_rule(self):
         rule = {"id": "X-FEE", "level": "flag", "title": "t", "message": "m", "source": "s",
                 "if_any": ["\\$\\d"], "unless_profile": {"service_charge": ["", "none"]}}
@@ -115,6 +121,8 @@ class Provenance(unittest.TestCase):
         self.assertEqual(provenance.unsupported_numbers("Refer a friend, get a $50 Amazon card", [{}]), ["$50"])
         self.assertEqual(provenance.unsupported_numbers("We use 40 amalgam-free kits", [{}]), ["40"])
         self.assertEqual(provenance.unsupported_numbers("Open until 6 pm on December 24", [{}]), [])
+        self.assertEqual(provenance.unsupported_numbers("Your 1099s are out, and a 1099-NEC or 1120-S too", [{}]), [])
+        self.assertEqual(provenance.unsupported_numbers("We filed 1099 returns", [{}]), ["1099"])
         self.assertEqual(provenance.unsupported_numbers("Psalm 119:105 and Psalm 23:1-3", [{}]), [])
 
     def test_dates_counts_years_free(self):
@@ -359,6 +367,15 @@ class Memory(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = memory.init(Path(d) / "m")
             self.assertNotIn("business_name", memory.load_profile(root))
+
+
+class ConsentExample(unittest.TestCase):
+    def test_example_in_a_comment_is_not_a_consent(self):
+        text = (ROOT / "memory.example" / "consent.md").read_text(encoding="utf-8")
+        self.assertIn("## C-001", text)
+        self.assertEqual(memory.parse_entries(text), [])
+        real = text + "\n## C-002\n- asset: a.jpg\n- agreed: yes\n"
+        self.assertEqual([e["id"] for e in memory.parse_entries(real)], ["C-002"])
 
 
 class Autopilot(unittest.TestCase):

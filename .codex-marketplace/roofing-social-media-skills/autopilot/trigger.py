@@ -180,9 +180,9 @@ def _key(alert: dict) -> str:
 
 
 def _ended(items: list, now: dt.datetime | None) -> bool:
-    """The newest message says the warning expired or was cancelled, or (live) its end time passed."""
+    """The newest message says the warning expired, was cancelled or was replaced by another, or (live) its end time passed."""
     last = items[-1]
-    if last.get("message_type") == "Cancel" or _vtec(last).get("action") in ("EXP", "CAN"):
+    if last.get("message_type") == "Cancel" or _vtec(last).get("action") in ("EXP", "CAN", "UPG"):
         return True
     if now and last.get("ends"):
         try:
@@ -206,7 +206,7 @@ def nws_events(s: dict, config: dict, fixtures: Path | None, now: dt.datetime | 
             groups.setdefault(_key(a), []).append(a)
     out = []
     for key, items in sorted(groups.items()):
-        items.sort(key=lambda x: x.get("onset") or "")
+        items.sort(key=lambda x: dt.datetime.fromisoformat(x["sent"]))  # NWS puts `sent` on every message
         if _ended(items, now):
             continue  # first seen after it ended: a warning post would be stale
         a = items[0]

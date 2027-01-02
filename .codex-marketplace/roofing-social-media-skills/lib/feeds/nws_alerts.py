@@ -36,6 +36,7 @@ def parse(raw: bytes, events=None) -> list[dict]:
                     "headline": p.get("headline"), "area": p.get("areaDesc"),
                     "zones": p.get("geocode", {}).get("UGC", []), "same": p.get("geocode", {}).get("SAME", []),
                     "onset": p.get("onset") or p.get("effective"), "ends": p.get("ends") or p.get("expires"),
+                    "sent": p.get("sent"), "description": (p.get("description") or "")[:800],
                     "sender": p.get("senderName"), "instruction": (p.get("instruction") or "")[:500],
                     "link": p.get("@id") or p.get("id"),
                     # NWS reissues a warning under a new id at every update; the
