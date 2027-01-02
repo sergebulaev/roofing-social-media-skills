@@ -1,4 +1,4 @@
-"""Roofing vertical tests: compliance graders, the SPC and NWS parsers, the
+"""Roofing vertical tests: compliance graders, the storm report and NWS parsers, the
 Storm Watch trigger.
 
 Deterministic graders for the cases the design names (VERTICALS-SPEC §14):
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from lib import compliance, memory, provenance  # noqa: E402
-from lib.feeds import nws_alerts, spc_hail  # noqa: E402
+from lib.feeds import nws_alerts, storm_reports  # noqa: E402
 
 FIX = ROOT / "tests" / "fixtures"
 FEEDS = FIX / "feeds"
@@ -328,17 +328,17 @@ class PostIdeas(unittest.TestCase):
 
 
 class Parsers(unittest.TestCase):
-    def test_spc_sample(self):
-        rows = spc_hail.parse((FEEDS / spc_hail.FIXTURE).read_bytes())
-        self.assertEqual(len(rows), 262)
-        self.assertEqual(spc_hail.check_raw((FEEDS / spc_hail.FIXTURE).read_bytes()), [])
-        near = spc_hail.near(rows, 36.27, -95.85, 25, 1.0)
+    def test_hail_sample(self):
+        rows = storm_reports.parse((FEEDS / storm_reports.FIXTURE).read_bytes())
+        self.assertEqual(len(rows), 305)  # 306 sent, one of them twice
+        self.assertEqual(storm_reports.check_raw((FEEDS / storm_reports.FIXTURE).read_bytes()), [])
+        near = storm_reports.near(rows, 36.27, -95.85, 25, 1.0)
         self.assertEqual(len(near), 9)
         self.assertEqual(max(float(r["size_in"]) for r in near), 1.25)
 
     def test_threshold(self):
-        rows = spc_hail.parse((FEEDS / spc_hail.FIXTURE).read_bytes())
-        self.assertEqual(spc_hail.near(rows, 36.27, -95.85, 25, 1.5), [])
+        rows = storm_reports.parse((FEEDS / storm_reports.FIXTURE).read_bytes())
+        self.assertEqual(storm_reports.near(rows, 36.27, -95.85, 25, 1.5), [])
 
     def test_nws_severe(self):
         alerts = nws_alerts.parse((FEEDS / "nws-alerts-severe.json").read_bytes(),
@@ -358,7 +358,7 @@ class StormWatchTrigger(unittest.TestCase):
         d = evs[0]["data"]
         self.assertEqual((d["day"], d["report_count"], d["max_size_in"]), ("2026-04-28", "9", "1.25"))
         self.assertIn("Collinsville", d["max_place"])
-        self.assertEqual(evs[0]["id"], "spc-2026-04-28")  # one id per report day
+        self.assertEqual(evs[0]["id"], "hail-2026-04-28")  # one id per report day
         self.assertEqual(evs[0]["card"]["kind"], "checklist")
 
     def test_same_day_same_id_next_day_too(self):
@@ -407,7 +407,7 @@ class StormWatchTrigger(unittest.TestCase):
         import tempfile
         d = Path(tempfile.mkdtemp(prefix="roofing-test-feeds-"))
         self.addCleanup(shutil.rmtree, d, True)
-        for f in FEEDS.glob("spc-hail*.csv"):
+        for f in FEEDS.glob("storm-reports*.csv"):
             shutil.copy(f, d / f.name)
         raw = json.loads((FEEDS / "nws-alerts-severe.json").read_text())
         raw["features"] = [f for f in raw["features"] if ".EXP." not in f["properties"]["parameters"]["VTEC"][0]]
@@ -424,7 +424,7 @@ class StormWatchTrigger(unittest.TestCase):
         self.assertEqual(len(w["data"]["alert_ids"]), 2)
         self.assertEqual((w["data"]["max_hail_in"], w["data"]["max_wind_gust"]), ("1.00", "60 MPH"))
         hail = next(e for e in evs if e["template"] == "hail_report")
-        self.assertEqual(hail["id"], "spc-2026-11-19")
+        self.assertEqual(hail["id"], "hail-2026-11-19")
         self.assertIn("Clovis", hail["data"]["max_place"])
 
     def test_expired_warnings_skipped(self):
@@ -432,29 +432,22 @@ class StormWatchTrigger(unittest.TestCase):
         evs = self.t.events(self._ca(), fixtures=FEEDS, today="2026-11-19")
         self.assertEqual([e["template"] for e in evs], ["hail_report"])
 
-    def test_live_404_today_is_no_reports_and_feeds_fail_separately(self):
+    def test_one_request_for_two_days_and_feeds_fail_separately(self):
         from unittest import mock
         from lib import _http
-        sample = (FEEDS / spc_hail.FIXTURE).read_bytes()
-
-        def fetch(day):
-            if day.startswith("260429"):  # the current report day: not started at SPC yet
-                raise _http.HTTPError("HTTP 404", status=404)
-            return sample
+        sample = (FEEDS / storm_reports.FIXTURE).read_bytes()
         cfg = json.loads(json.dumps(self.cfg))
-        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=fetch), \
-                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=_http.HTTPError("HTTP 503", status=503)):
+        down = _http.HTTPError("HTTP 503", status=503)
+        with mock.patch.object(self.t.storm_reports, "fetch", return_value=sample) as fetch, \
+                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=down):
             evs = self.t.events(cfg, fixtures=None, today="2026-04-29")
-        self.assertEqual([e["id"] for e in evs], ["spc-2026-04-28"])  # NWS died, hail still came through
-
-        def dead(day):
-            raise _http.HTTPError("HTTP 404", status=404)
-        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=dead), \
+        fetch.assert_called_once_with("2026-04-28", "2026-04-29")
+        self.assertEqual([e["id"] for e in evs], ["hail-2026-04-28"])  # NWS died, hail still came through
+        with mock.patch.object(self.t.storm_reports, "fetch", side_effect=down), \
                 mock.patch.object(self.t.nws_alerts, "fetch", return_value=b'{"features": []}'):
-            # a 404 for yesterday's (finished) day is a real failure, reported; NWS still ran
             self.assertEqual(self.t.events(cfg, fixtures=None, today="2026-04-29"), [])
-        with mock.patch.object(self.t.spc_hail, "fetch", side_effect=dead), \
-                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=_http.HTTPError("HTTP 503", status=503)):
+        with mock.patch.object(self.t.storm_reports, "fetch", return_value=b"<html>busy</html>"), \
+                mock.patch.object(self.t.nws_alerts, "fetch", side_effect=down):
             with self.assertRaises(RuntimeError):
                 self.t.events(cfg, fixtures=None, today="2026-04-29")
 
@@ -471,7 +464,7 @@ class StormWatchTrigger(unittest.TestCase):
     def test_cli(self):
         import subprocess
         out = subprocess.run([sys.executable, str(ROOT / "autopilot" / "trigger.py"), "--memory",
-                              str(FIX / "memory"), "--spc-file", str(FEEDS / spc_hail.FIXTURE),
+                              str(FIX / "memory"), "--reports-file", str(FEEDS / storm_reports.FIXTURE),
                               "--today", "2026-04-28"], capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         res = json.loads(out.stdout)

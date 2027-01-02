@@ -1,0 +1,307 @@
+VALID,VALID2,LAT,LON,MAG,WFO,TYPECODE,TYPETEXT,CITY,COUNTY,STATE,SOURCE,REMARK,UGC,UGCNAME,QUALIFIER
+202604281411,2026/04/28 14:11,33.78,-97.73,0.75,FWD,H,HAIL,Nocona,Montague,TX,Emergency Mngr,Penny sized hail reported at Nocona General Hospital.,TXC337,Montague,M
+202604281429,2026/04/28 14:29,33.88,-97.43,1.0,OUN,H,HAIL,Leon,Love,OK,Emergency Mngr,,OKC085,Love,E
+202604281443,2026/04/28 14:43,36.21,-94.80,1.75,TSA,H,HAIL,1 N Kansas,Delaware,OK,Public,Photo of mostly subsevere hail with one larger hailstone reportedly around a golf ball.,OKC041,Delaware,E
+202604281500,2026/04/28 15:00,35.28,-97.18,1.0,OUN,H,HAIL,3 WNW Pink,Cleveland,OK,Emergency Mngr,,OKC027,Cleveland,E
+202604281507,2026/04/28 15:07,36.19,-94.54,1.0,TSA,H,HAIL,Siloam Springs,Benton,AR,Public,Report from mPING: Quarter (1.00 in.) Time estimated from radar.,ARC007,Benton,E
+202604281508,2026/04/28 15:08,36.18,-94.51,0.75,TSA,H,HAIL,2 E Siloam Springs,Benton,AR,Public,Report from mPING: Dime (0.75 in.).,ARC007,Benton,E
+202604281508,2026/04/28 15:08,33.74,-88.41,1.0,MEG,H,HAIL,2 E New Hamilton,Monroe,MS,Broadcast Media,Quarter-sized hail in the Hamilton community.,MSC095,Monroe,E
+202604281508,2026/04/28 15:08,35.30,-97.21,1.0,OUN,H,HAIL,1 S Stella,Cleveland,OK,NWS Employee,,OKC027,Cleveland,E
+202604281516,2026/04/28 15:16,35.39,-97.05,1.0,OUN,H,HAIL,Dale,Pottawatomie,OK,Emergency Mngr,,OKC125,Pottawatomie,M
+202604281518,2026/04/28 15:18,35.38,-97.06,1.5,OUN,H,HAIL,1 SW Dale,Pottawatomie,OK,Broadcast Media,,OKC125,Pottawatomie,E
+202604281519,2026/04/28 15:19,36.33,-94.46,0.88,TSA,H,HAIL,Decatur,Benton,AR,Fire Dept/Rescue,Time estimated by radar.,ARC007,Benton,E
+202604281519,2026/04/28 15:19,35.39,-97.06,1.0,OUN,H,HAIL,1 W Dale,Pottawatomie,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC125,Pottawatomie,E
+202604281524,2026/04/28 15:24,35.45,-96.98,1.0,OUN,H,HAIL,4 W Aydelotte,Pottawatomie,OK,Emergency Mngr,,OKC125,Pottawatomie,E
+202604281525,2026/04/28 15:25,36.26,-94.35,1.75,TSA,H,HAIL,Highfill,Benton,AR,Public,Photo shared by broadcast media. Time estimated via radar.,ARC007,Benton,E
+202604281528,2026/04/28 15:28,33.76,-88.11,1.0,BMX,H,HAIL,Vernon,Lamar,AL,Broadcast Media,Quarter size hail in Vernon.,ALC075,Lamar,M
+202604281530,2026/04/28 15:30,36.27,-94.19,0.88,TSA,H,HAIL,2 E Cave Springs,Benton,AR,Public,,ARC007,Benton,E
+202604281530,2026/04/28 15:30,36.29,-94.23,2.0,TSA,H,HAIL,2 N Cave Springs,Benton,AR,Public,,ARC007,Benton,M
+202604281531,2026/04/28 15:31,33.75,-88.11,1.0,BMX,H,HAIL,Vernon,Lamar,AL,Public,Numerous photos of quarter size hail across Vernon. Time estimated from radar.,ALC075,Lamar,E
+202604281532,2026/04/28 15:32,36.21,-94.22,0.75,TSA,H,HAIL,1 NE Elm Springs,Benton,AR,Public,,ARC007,Benton,E
+202604281532,2026/04/28 15:32,36.55,-94.31,1.0,SGF,H,HAIL,5 SE Pineville,McDonald,MO,Emergency Mngr,,MOC119,McDonald,E
+202604281533,2026/04/28 15:33,36.21,-94.22,1.0,TSA,H,HAIL,1 NE Elm Springs,Benton,AR,Public,Report from mPING: Quarter (1.00 in.).,ARC007,Benton,E
+202604281533,2026/04/28 15:33,36.18,-94.22,2.75,TSA,H,HAIL,3 NE Tontitown,Washington,AR,Public,,ARC143,Washington,E
+202604281534,2026/04/28 15:34,36.55,-94.27,0.88,SGF,H,HAIL,7 SW Powell,McDonald,MO,Emergency Mngr,,MOC119,McDonald,E
+202604281534,2026/04/28 15:34,36.24,-94.23,1.0,TSA,H,HAIL,2 S Cave Springs,Benton,AR,Public,Report from mPING: Quarter (1.00 in.).,ARC007,Benton,E
+202604281539,2026/04/28 15:39,36.31,-94.10,0.75,TSA,H,HAIL,2 SE Rogers,Benton,AR,Public,Report from mPING: Dime (0.75 in.).,ARC007,Benton,E
+202604281540,2026/04/28 15:40,35.98,-94.32,0.88,TSA,H,HAIL,Prairie Grove,Washington,AR,Trained Spotter,,ARC143,Washington,E
+202604281540,2026/04/28 15:40,36.26,-94.23,3.0,TSA,H,HAIL,Cave Springs,Benton,AR,Public,Photo of hail next to a tape measure sent via social media. Time estimated by radar.,ARC007,Benton,M
+202604281542,2026/04/28 15:42,36.25,-94.17,1.5,TSA,H,HAIL,2 W Lowell,Benton,AR,Public,,ARC007,Benton,E
+202604281543,2026/04/28 15:43,36.24,-94.23,1.75,TSA,H,HAIL,2 S Cave Springs,Benton,AR,Public,,ARC007,Benton,E
+202604281544,2026/04/28 15:44,36.24,-94.23,2.0,TSA,H,HAIL,2 S Cave Springs,Benton,AR,Public,,ARC007,Benton,E
+202604281546,2026/04/28 15:46,36.21,-94.22,2.25,TSA,H,HAIL,1 NE Elm Springs,Benton,AR,Public,,ARC007,Benton,E
+202604281547,2026/04/28 15:47,36.27,-94.15,1.0,TSA,H,HAIL,1 NW Lowell,Benton,AR,Public,Report from mPING: Quarter (1.00 in.).,ARC007,Benton,E
+202604281550,2026/04/28 15:50,36.25,-94.17,2.0,TSA,H,HAIL,2 W Lowell,Benton,AR,Public,Report from mPING: Hen Egg (2.00 in.).,ARC007,Benton,E
+202604281551,2026/04/28 15:51,34.03,-88.17,0.88,BMX,H,HAIL,Detroit,Lamar,AL,Broadcast Media,Nickel size hail in Detroit.,ALC075,Lamar,E
+202604281552,2026/04/28 15:52,36.67,-93.94,1.0,SGF,H,HAIL,Exeter,Barry,MO,Amateur Radio,,MOC009,Barry,E
+202604281552,2026/04/28 15:52,36.71,-94.05,2.0,SGF,H,HAIL,2 WNW Ridgley,Barry,MO,Public,,MOC009,Barry,E
+202604281552,2026/04/28 15:52,36.75,-94.09,2.0,SGF,H,HAIL,Rocky Comfort,McDonald,MO,Emergency Mngr,,MOC119,McDonald,E
+202604281558,2026/04/28 15:58,36.79,-93.99,2.5,SGF,H,HAIL,4 ENE Wheaton,Barry,MO,Fire Dept/Rescue,Between Wheaton and Purdy.,MOC009,Barry,E
+202604281600,2026/04/28 16:00,32.94,-85.95,0.7,BMX,H,HAIL,Alexander City,Tallapoosa,AL,Public,Dime size hail in Alexander City.,ALC123,Tallapoosa,E
+202604281603,2026/04/28 16:03,36.73,-93.83,1.0,SGF,H,HAIL,4 NE Cassville,Barry,MO,Public,Report from mPING - Quarter (1.00 in.).,MOC009,Barry,E
+202604281607,2026/04/28 16:07,36.82,-93.92,2.0,SGF,H,HAIL,Purdy,Barry,MO,Public,Numerous reports of 2in hail in Purdy.,MOC009,Barry,E
+202604281610,2026/04/28 16:10,36.10,-93.99,2.5,TSA,H,HAIL,Goshen,Washington,AR,Public,Photo relayed by broadcast media. Hail pictured next to a tape measure. Time estimated by radar.,ARC143,Washington,M
+202604281611,2026/04/28 16:11,36.88,-93.85,3.0,SGF,H,HAIL,3 WSW Pleasant Ridge,Barry,MO,Public,,MOC009,Barry,E
+202604281614,2026/04/28 16:14,36.05,-94.08,1.5,TSA,H,HAIL,4 E Fayetteville,Washington,AR,Public,,ARC143,Washington,E
+202604281617,2026/04/28 16:17,34.08,-87.90,1.0,BMX,H,HAIL,2 WNW Pea Ridge,Marion,AL,Fire Dept/Rescue,At least quarter size hail covering roads in Pea Ridge_ near County Road 42 and County Road 37.,ALC093,Marion,E
+202604281621,2026/04/28 16:21,34.12,-87.84,1.0,BMX,H,HAIL,Pearces Mill,Marion,AL,Public,Social media reports of quarter size hail near Pearces Mill. Time estimated from radar.,ALC093,Marion,E
+202604281622,2026/04/28 16:22,36.97,-93.72,2.75,SGF,H,HAIL,Aurora,Lawrence,MO,Fire Dept/Rescue,Numerous reports of 2-3 inch size hail in Aurora.,MOC109,Lawrence,E
+202604281624,2026/04/28 16:24,36.93,-93.74,2.75,SGF,H,HAIL,3 S Aurora,Lawrence,MO,Public,windshields_ car dents_ damage to roof.,MOC109,Lawrence,E
+202604281624,2026/04/28 16:24,36.98,-93.72,4.0,SGF,H,HAIL,1 NW Aurora,Lawrence,MO,Public,hail between a baseball and a softball.,MOC109,Lawrence,E
+202604281627,2026/04/28 16:27,36.12,-93.80,1.5,TSA,H,HAIL,4 ESE Hindsville,Madison,AR,Public,Off highway 412 between Hindsville and Huntsville. Size estimated from photo on social media.,ARC087,Madison,M
+202604281628,2026/04/28 16:28,37.00,-93.64,1.75,SGF,H,HAIL,Marionville,Lawrence,MO,911 Call Center,,MOC109,Lawrence,E
+202604281635,2026/04/28 16:35,37.07,-93.55,1.75,SGF,H,HAIL,Billings,Christian,MO,Emergency Mngr,,MOC043,Christian,E
+202604281635,2026/04/28 16:35,37.07,-93.52,2.0,SGF,H,HAIL,2 E Billings,Christian,MO,NWS Employee,,MOC043,Christian,E
+202604281635,2026/04/28 16:35,37.06,-93.55,2.75,SGF,H,HAIL,Billings,Christian,MO,Fire Dept/Rescue,,MOC043,Christian,E
+202604281638,2026/04/28 16:38,37.11,-93.47,2.0,SGF,H,HAIL,1 SE Republic,Greene,MO,Public,Report from mPING Hen Egg 2.00 in.,MOC077,Greene,E
+202604281640,2026/04/28 16:40,37.06,-93.35,1.75,SGF,H,HAIL,3 WNW Nixa,Christian,MO,Public,,MOC043,Christian,E
+202604281640,2026/04/28 16:40,37.26,-93.34,2.5,SGF,H,HAIL,4 SSW Glidewell,Greene,MO,Amateur Radio,Spotter reports vehicle and house damaged. Roof damage and all guttering torn off by tennis ball size hail.,MOC077,Greene,E
+202604281640,2026/04/28 16:40,37.13,-93.47,3.25,SGF,H,HAIL,1 NE Republic,Greene,MO,NWS Employee,Largest hail stone measured by off duty employee was 3.25 inches.,MOC077,Greene,M
+202604281643,2026/04/28 16:43,37.13,-93.46,2.25,SGF,H,HAIL,1 NE Republic,Greene,MO,Public,Report from mPING bigger than Hen Eggs 2.25in.,MOC077,Greene,E
+202604281643,2026/04/28 16:43,37.21,-93.44,4.75,SGF,H,HAIL,5 SE Bois d'Arc,Greene,MO,Broadcast Media,Delayed report of 4.75 inch hail in western Springfield from the storm Tuesday morning. Time estimated by radar.,MOC077,Greene,M
+202604281644,2026/04/28 16:44,37.12,-93.60,3.0,SGF,H,HAIL,4 NW Billings,Greene,MO,Public,Report from mPING Tea Cup 3.00 in.,MOC077,Greene,E
+202604281645,2026/04/28 16:45,37.17,-93.35,1.75,SGF,H,HAIL,4 N Battlefield,Greene,MO,Public,Report from mPING Golf Ball 1.75 inches.,MOC077,Greene,E
+202604281645,2026/04/28 16:45,37.25,-93.29,2.5,SGF,H,HAIL,4 N Springfield,Greene,MO,Amateur Radio,Minor tree and roof damage from the hail.,MOC077,Greene,E
+202604281645,2026/04/28 16:45,37.21,-93.35,2.5,SGF,H,HAIL,4 WNW Springfield,Greene,MO,Amateur Radio,,MOC077,Greene,E
+202604281645,2026/04/28 16:45,37.17,-93.42,2.75,SGF,H,HAIL,4 NE Republic,Greene,MO,Public,Report from mPING Baseball 2.75 in.,MOC077,Greene,E
+202604281645,2026/04/28 16:45,37.24,-93.40,2.75,SGF,H,HAIL,5 SSE Willard,Greene,MO,NWS Employee,Lots of baseball sized hail for around 2-3 minutes at the NWS Springfield office.,MOC077,Greene,M
+202604281645,2026/04/28 16:45,37.24,-93.37,3.0,SGF,H,HAIL,5 SW Glidewell,Greene,MO,Public,Broken car windows_ dents_ damaged tree limbs. Damage to siding.,MOC077,Greene,M
+202604281645,2026/04/28 16:45,37.24,-93.40,4.0,SGF,H,HAIL,5 SSE Willard,Greene,MO,NWS Employee,Corrects previous hail report from 5 SSE Willard. 30 minutes after the hail fell_ a 4 inch hailstone was retrieved from the melting remnants in the parking lot. Lots of baseball sized hail for around 2-3 minutes at the NWS Springfield office.,MOC077,Greene,M
+202604281645,2026/04/28 16:45,37.24,-93.40,4.0,SGF,H,HAIL,5 SSE Willard,Greene,MO,Official NWS Obs,Corrects previous hail report from 5 SSE Willard. 30 minutes after the hail fell_ a 4 inch hailstone was retrieved from the melting remnants in the parking lot. Lots of baseball sized hail for around 2-3 minutes at the NWS Springfield office.,MOC077,Greene,M
+202604281646,2026/04/28 16:46,37.20,-93.39,2.5,SGF,H,HAIL,6 N Battlefield,Greene,MO,Public,Report from mPING Tennis Ball 2.50 in.,MOC077,Greene,E
+202604281647,2026/04/28 16:47,37.20,-93.28,1.0,SGF,H,HAIL,Springfield,Greene,MO,Public,Report from mPING Quarter 1.00 inch.,MOC077,Greene,E
+202604281647,2026/04/28 16:47,37.21,-93.34,2.25,SGF,H,HAIL,3 W Springfield,Greene,MO,Public,Report from mPING hail larger than Hen Egg.,MOC077,Greene,E
+202604281649,2026/04/28 16:49,37.24,-93.41,1.75,SGF,H,HAIL,4 S Willard,Greene,MO,Public,Report from mPING Golf Ball 1.75 in.,MOC077,Greene,E
+202604281649,2026/04/28 16:49,37.22,-93.29,2.0,SGF,H,HAIL,2 N Springfield,Greene,MO,Public,Report from mPING Hen Egg 2.00 in.,MOC077,Greene,E
+202604281649,2026/04/28 16:49,37.21,-93.34,2.5,SGF,H,HAIL,3 W Springfield,Greene,MO,Public,Report from mPING Tennis Ball 2.50 in.,MOC077,Greene,E
+202604281649,2026/04/28 16:49,37.22,-93.28,2.75,SGF,H,HAIL,1 NNE Springfield,Greene,MO,County Official,Hail at OTC.,MOC077,Greene,E
+202604281650,2026/04/28 16:50,37.25,-93.31,3.5,SGF,H,HAIL,4 SSE Glidewell,Greene,MO,Public,Delayed report.,MOC077,Greene,E
+202604281650,2026/04/28 16:50,37.25,-93.31,4.0,SGF,H,HAIL,4 SSE Glidewell,Greene,MO,Broadcast Media,Significant hail damage at the Dickerson Park Zoo. One animal was killed and another injured.,MOC077,Greene,E
+202604281651,2026/04/28 16:51,37.40,-94.72,1.0,SGF,H,HAIL,1 SSW Pittsburg,Crawford,KS,Fire Dept/Rescue,Quarter size hail report with photo.,KSC037,Crawford,M
+202604281651,2026/04/28 16:51,37.20,-93.28,1.75,SGF,H,HAIL,Springfield,Greene,MO,Public,Report from mPING Golf Ball 1.75 inches.,MOC077,Greene,E
+202604281651,2026/04/28 16:51,37.24,-93.37,2.75,SGF,H,HAIL,5 SSW Glidewell,Greene,MO,Amateur Radio,,MOC077,Greene,E
+202604281654,2026/04/28 16:54,37.20,-93.36,1.75,SGF,H,HAIL,4 W Springfield,Greene,MO,Public,Report from mPING Golf Ball 1.75 inches.,MOC077,Greene,E
+202604281654,2026/04/28 16:54,37.25,-93.25,2.75,SGF,H,HAIL,4 NNE Springfield,Greene,MO,Amateur Radio,,MOC077,Greene,M
+202604281655,2026/04/28 16:55,37.31,-93.34,1.75,SGF,H,HAIL,1 NW Glidewell,Greene,MO,Public,Report from mPING Golf Ball 1.75 inches.,MOC077,Greene,E
+202604281656,2026/04/28 16:56,36.01,-93.45,1.0,TSA,H,HAIL,3 W Stoverville,Madison,AR,Public,,ARC087,Madison,E
+202604281658,2026/04/28 16:58,37.20,-93.28,1.0,SGF,H,HAIL,Springfield,Greene,MO,Public,Report from mPING: Quarter (1.00 in.).,MOC077,Greene,E
+202604281700,2026/04/28 17:00,35.86,-95.29,0.75,TSA,H,HAIL,2 E Okay,Wagoner,OK,Public,,OKC145,Wagoner,E
+202604281700,2026/04/28 17:00,37.31,-93.17,1.5,SGF,H,HAIL,3 SW Bassville,Greene,MO,Public,,MOC077,Greene,M
+202604281700,2026/04/28 17:00,37.12,-93.45,2.0,SGF,H,HAIL,2 E Republic,Greene,MO,Public,Report from mPING Hen Egg 2.00 in.,MOC077,Greene,E
+202604281700,2026/04/28 17:00,37.22,-93.32,2.5,SGF,H,HAIL,2 NW Springfield,Greene,MO,Public,,MOC077,Greene,M
+202604281701,2026/04/28 17:01,37.24,-93.21,1.75,SGF,H,HAIL,5 NE Springfield,Greene,MO,Public,Report from mPING Golf Ball 1.75 inches.,MOC077,Greene,E
+202604281704,2026/04/28 17:04,37.39,-93.15,1.75,SGF,H,HAIL,Fair Grove,Greene,MO,Public,At least golf ball sized hail in Fair Grove. Numerous windows broken at the high school.,MOC077,Greene,M
+202604281704,2026/04/28 17:04,37.40,-93.15,2.0,SGF,H,HAIL,1 N Fair Grove,Greene,MO,Public,1.5 to 2.25 inch fell.,MOC077,Greene,E
+202604281706,2026/04/28 17:06,37.12,-93.49,3.25,SGF,H,HAIL,1 W Republic,Greene,MO,Public,Report from mPING 3.25 in Hail.,MOC077,Greene,E
+202604281709,2026/04/28 17:09,37.45,-93.18,1.0,SGF,H,HAIL,4 W Olive,Polk,MO,Public,,MOC167,Polk,M
+202604281709,2026/04/28 17:09,37.45,-93.14,1.75,SGF,H,HAIL,2 WSW Olive,Dallas,MO,Amateur Radio,,MOC059,Dallas,E
+202604281710,2026/04/28 17:10,37.43,-92.97,1.0,SGF,H,HAIL,3 E Elkland,Webster,MO,Public,,MOC225,Webster,E
+202604281710,2026/04/28 17:10,37.49,-93.15,1.25,SGF,H,HAIL,3 NW Olive,Dallas,MO,Public,Report from mPING Half Dollar 1.25 in.,MOC059,Dallas,E
+202604281710,2026/04/28 17:10,37.26,-93.29,2.0,SGF,H,HAIL,3 SE Glidewell,Greene,MO,Public,Report from mPING Hen Egg 2.00 in.,MOC077,Greene,E
+202604281710,2026/04/28 17:10,37.43,-93.08,2.0,SGF,H,HAIL,3 WSW Elkland,Dallas,MO,911 Call Center,Hail occurred on Long Horn road.,MOC059,Dallas,M
+202604281711,2026/04/28 17:11,37.44,-93.03,1.0,SGF,H,HAIL,Elkland,Webster,MO,911 Call Center,Quarter sized hail reports from fire relayed from 911 call center.,MOC225,Webster,M
+202604281711,2026/04/28 17:11,36.73,-95.95,1.0,TSA,H,HAIL,2 SE Bartlesville,Washington,OK,Public,,OKC147,Washington,E
+202604281711,2026/04/28 17:11,37.46,-93.02,2.0,SGF,H,HAIL,2 NNE Elkland,Webster,MO,Emergency Mngr,Several reports of 1.75 to 2 inch hail in northwest Webster county.,MOC225,Webster,E
+202604281715,2026/04/28 17:15,37.48,-93.00,1.5,SGF,H,HAIL,2 SSE Charity,Webster,MO,Public,,MOC225,Webster,E
+202604281718,2026/04/28 17:18,37.27,-93.27,2.5,SGF,H,HAIL,4 SE Glidewell,Greene,MO,Public,Report from mPING Tennis Ball 2.50 in.,MOC077,Greene,E
+202604281722,2026/04/28 17:22,38.58,-93.70,1.0,EAX,H,HAIL,Leeton,Johnson,MO,Emergency Mngr,Quarter-sized hail observed in Leeton.,MOC101,Johnson,M
+202604281724,2026/04/28 17:24,36.01,-93.19,2.0,LZK,H,HAIL,Jasper,Newton,AR,Public,Hen Egg size hail at the School in Jasper.,ARC101,Newton,E
+202604281727,2026/04/28 17:27,36.72,-95.94,1.0,TSA,H,HAIL,3 SE Bartlesville,Washington,OK,Public,,OKC147,Washington,E
+202604281728,2026/04/28 17:28,37.11,-92.48,2.0,SGF,H,HAIL,4 W Norwood,Wright,MO,Park/Forest Srvc,USFS reports 2 inch hail 1.8 mi NNW Macomb.,MOC229,Wright,M
+202604281729,2026/04/28 17:29,36.71,-96.06,1.0,TSA,H,HAIL,4 E Okesa,Osage,OK,Public,,OKC113,Osage,E
+202604281729,2026/04/28 17:29,37.65,-93.90,1.75,SGF,H,HAIL,2 SE Wagoner,Cedar,MO,Public,Golf ball sized hail reported with photo.,MOC039,Cedar,M
+202604281730,2026/04/28 17:30,36.80,-95.92,1.25,TSA,H,HAIL,1 E Dewey,Washington,OK,Public,,OKC147,Washington,E
+202604281730,2026/04/28 17:30,37.74,-92.86,1.5,SGF,H,HAIL,1 NNW Bennett Springs,Dallas,MO,Emergency Mngr,Emergency manager reported ping pong size hail with photos at Sand Spring Resort.,MOC059,Dallas,M
+202604281733,2026/04/28 17:33,37.11,-92.42,1.75,SGF,H,HAIL,Norwood,Wright,MO,Emergency Mngr,,MOC229,Wright,E
+202604281734,2026/04/28 17:34,36.01,-93.06,2.0,LZK,H,HAIL,1 WSW Hasty,Newton,AR,Public,2 inch size hail.,ARC101,Newton,M
+202604281735,2026/04/28 17:35,37.68,-92.67,1.5,SGF,H,HAIL,Lebanon,Laclede,MO,Emergency Mngr,Up to ping ball size hail damaged 15 city vehicles including breaking wind shields.,MOC105,Laclede,E
+202604281736,2026/04/28 17:36,36.72,-95.96,1.25,TSA,H,HAIL,2 SE Bartlesville,Washington,OK,Public,,OKC147,Washington,E
+202604281736,2026/04/28 17:36,37.78,-92.86,3.0,SGF,H,HAIL,4 N Bennett Springs,Laclede,MO,Emergency Mngr,,MOC105,Laclede,E
+202604281737,2026/04/28 17:37,37.25,-93.27,2.0,SGF,H,HAIL,4 N Springfield,Greene,MO,Public,,MOC077,Greene,E
+202604281738,2026/04/28 17:38,37.83,-92.75,2.0,SGF,H,HAIL,Eldridge,Laclede,MO,Emergency Mngr,Vehicles damaged along with sky lights broken. Up to 2 inch hail estimated.,MOC105,Laclede,E
+202604281745,2026/04/28 17:45,37.81,-92.52,1.0,SGF,H,HAIL,Stoutland,Camden,MO,Public,,MOC029,Camden,E
+202604281752,2026/04/28 17:52,37.97,-92.59,1.75,SGF,H,HAIL,Montreal,Camden,MO,Public,,MOC029,Camden,E
+202604281754,2026/04/28 17:54,37.04,-95.67,1.25,ICT,H,HAIL,2 W Coffeyville,Montgomery,KS,Law Enforcement,Time estimated by radar.,KSC125,Montgomery,E
+202604281759,2026/04/28 17:59,37.03,-95.62,0.88,ICT,H,HAIL,Coffeyville,Montgomery,KS,Broadcast Media,Dime to nickel size hail reported in downtown Coffeyville.,KSC125,Montgomery,E
+202604281805,2026/04/28 18:05,37.15,-94.43,1.0,SGF,H,HAIL,1 E Carterville,Jasper,MO,Public,Report from mPING Quarter 1.00 inch.,MOC097,Jasper,E
+202604281815,2026/04/28 18:15,37.35,-94.81,1.0,SGF,H,HAIL,Cherokee,Crawford,KS,Public,,KSC037,Crawford,E
+202604281817,2026/04/28 18:17,37.18,-93.31,1.0,SGF,H,HAIL,1 SW Springfield,Greene,MO,Broadcast Media,,MOC077,Greene,M
+202604281828,2026/04/28 18:28,33.71,-98.55,1.0,OUN,H,HAIL,6 NW Scotland,Archer,TX,Public,Report from mPING: Quarter (1.00 in.).,TXC009,Archer,E
+202604281829,2026/04/28 18:29,37.33,-95.26,0.75,ICT,H,HAIL,1 SE Parsons,Labette,KS,Public,Report from mPING: Dime (0.75 in.).,KSC099,Labette,E
+202604281829,2026/04/28 18:29,37.11,-93.46,1.0,SGF,H,HAIL,1 E Republic,Greene,MO,Public,Report from mPING Quarter size hail in Republic.,MOC077,Greene,M
+202604281829,2026/04/28 18:29,37.00,-93.63,1.0,SGF,H,HAIL,Marionville,Lawrence,MO,Amateur Radio,,MOC109,Lawrence,E
+202604281833,2026/04/28 18:33,33.71,-98.55,1.75,OUN,H,HAIL,6 NW Scotland,Archer,TX,Public,Report from mPING: Golf Ball (1.75 in.).,TXC009,Archer,E
+202604281835,2026/04/28 18:35,33.67,-98.63,0.88,OUN,H,HAIL,5 N Archer City,Archer,TX,Amateur Radio,,TXC009,Archer,E
+202604281837,2026/04/28 18:37,37.33,-95.27,1.0,ICT,H,HAIL,Parsons,Labette,KS,Public,Report from mPING: Quarter (1.00 in.).,KSC099,Labette,M
+202604281837,2026/04/28 18:37,37.56,-94.52,1.75,SGF,H,HAIL,Liberal,Barton,MO,Law Enforcement,Off duty officer reports golf ball sized hail in Liberal.,MOC011,Barton,M
+202604281846,2026/04/28 18:46,37.04,-93.32,1.0,SGF,H,HAIL,2 W Nixa,Christian,MO,Public,Report from mPING Quarter 1.00 inch.,MOC043,Christian,E
+202604281847,2026/04/28 18:47,37.05,-93.30,1.0,SGF,H,HAIL,1 NW Nixa,Christian,MO,Public,Report from mPING Quarter 1.00 inch.,MOC043,Christian,M
+202604281847,2026/04/28 18:47,37.06,-93.38,1.0,SGF,H,HAIL,3 NE Boaz,Christian,MO,Public,,MOC043,Christian,M
+202604281848,2026/04/28 18:48,37.04,-93.29,1.0,SGF,H,HAIL,Nixa,Christian,MO,Amateur Radio,Amateur radio reports quarter size hail in Nixa.,MOC043,Christian,E
+202604281854,2026/04/28 18:54,37.12,-93.27,1.0,SGF,H,HAIL,2 SW Galloway,Greene,MO,Public,Report from mPING Quarter 1.00 inch.,MOC077,Greene,E
+202604281855,2026/04/28 18:55,37.02,-93.23,1.0,SGF,H,HAIL,1 W Ozark,Christian,MO,Public,Report from mPING Quarter 1.00 inch.,MOC043,Christian,E
+202604281903,2026/04/28 19:03,33.68,-98.38,1.5,OUN,H,HAIL,2 SSW Lake Arrowhead,Clay,TX,Emergency Mngr,Also reported large tree limb downed.,TXC077,Clay,E
+202604281905,2026/04/28 19:05,38.33,-92.92,1.25,SGF,H,HAIL,5 W Gravois Mills,Morgan,MO,Public,Report from mPING Half Dollar 1.25 inches.,MOC141,Morgan,M
+202604281907,2026/04/28 19:07,32.60,-91.48,1.75,JAN,H,HAIL,Epps,West Carroll,LA,Public,,LAC123,West Carroll,M
+202604281910,2026/04/28 19:10,36.29,-96.01,1.0,TSA,H,HAIL,1 SW Sperry,Osage,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC113,Osage,E
+202604281916,2026/04/28 19:16,36.30,-95.99,0.75,TSA,H,HAIL,Sperry,Tulsa,OK,Public,Report from mPING: Dime (0.75 in.).,OKC143,Tulsa,E
+202604281918,2026/04/28 19:18,34.50,-97.13,1.0,OUN,H,HAIL,1 W Davis,Murray,OK,Emergency Mngr,,OKC099,Murray,E
+202604281918,2026/04/28 19:18,33.68,-98.28,2.5,OUN,H,HAIL,3 W Bluegrove,Clay,TX,Amateur Radio,Along highway 172 east of Scotland in Clay county.,TXC077,Clay,E
+202604281919,2026/04/28 19:19,33.64,-98.29,1.75,OUN,H,HAIL,4 SW Bluegrove,Clay,TX,Amateur Radio,,TXC077,Clay,E
+202604281920,2026/04/28 19:20,33.74,-98.17,1.75,OUN,H,HAIL,5 S Henrietta,Clay,TX,Public,Report from mPING: Golf Ball (1.75 in.).,TXC077,Clay,E
+202604281920,2026/04/28 19:20,32.81,-90.07,3.0,JAN,H,HAIL,2 W Vaughan,Yazoo,MS,Storm Chaser,Very large hail around Vaughn_ pics of multiple large stone between 2 and 3 inches in diameter.,MSC163,Yazoo,E
+202604281922,2026/04/28 19:22,36.33,-95.86,1.0,TSA,H,HAIL,3 SW Collinsville,Tulsa,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC143,Tulsa,E
+202604281922,2026/04/28 19:22,36.37,-95.86,1.25,TSA,H,HAIL,1 WNW Collinsville,Tulsa,OK,NWS Employee,,OKC143,Tulsa,M
+202604281922,2026/04/28 19:22,34.74,-97.07,2.5,OUN,H,HAIL,7 WSW Stratford,Garvin,OK,Trained Spotter,,OKC049,Garvin,M
+202604281923,2026/04/28 19:23,36.33,-95.86,1.25,TSA,H,HAIL,3 SW Collinsville,Tulsa,OK,Public,Report from mPING: Half Dollar (1.25 in.).,OKC143,Tulsa,E
+202604281924,2026/04/28 19:24,36.37,-95.85,1.25,TSA,H,HAIL,1 W Collinsville,Tulsa,OK,NWS Employee,,OKC143,Tulsa,E
+202604281926,2026/04/28 19:26,34.79,-96.96,1.5,OUN,H,HAIL,Stratford,Garvin,OK,Emergency Mngr,,OKC049,Garvin,E
+202604281927,2026/04/28 19:27,34.80,-96.96,1.0,OUN,H,HAIL,Stratford,Garvin,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC049,Garvin,E
+202604281928,2026/04/28 19:28,34.51,-97.01,1.75,OUN,H,HAIL,2 W Sulphur,Murray,OK,Broadcast Media,,OKC099,Murray,E
+202604281929,2026/04/28 19:29,38.35,-92.83,1.5,SGF,H,HAIL,3 N Gravois Mills,Morgan,MO,Amateur Radio,,MOC141,Morgan,E
+202604281930,2026/04/28 19:30,36.45,-95.71,0.88,TSA,H,HAIL,Oologah,Rogers,OK,Law Enforcement,,OKC131,Rogers,E
+202604281931,2026/04/28 19:31,36.45,-95.78,1.0,TSA,H,HAIL,4 W Oologah,Rogers,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC131,Rogers,E
+202604281932,2026/04/28 19:32,33.74,-98.17,1.75,OUN,H,HAIL,5 S Henrietta,Clay,TX,Public,Report from mPING: Golf Ball (1.75 in.).,TXC077,Clay,M
+202604281933,2026/04/28 19:33,36.42,-95.72,1.0,TSA,H,HAIL,2 SSW Oologah,Rogers,OK,NWS Employee,,OKC131,Rogers,E
+202604281945,2026/04/28 19:45,34.87,-96.66,1.0,OUN,H,HAIL,Byng,Pontotoc,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC123,Pontotoc,E
+202604281945,2026/04/28 19:45,36.10,-95.95,1.0,TSA,H,HAIL,3 SW Tulsa,Tulsa,OK,Trained Spotter,,OKC143,Tulsa,E
+202604281946,2026/04/28 19:46,36.10,-95.92,1.0,TSA,H,HAIL,3 S Tulsa,Tulsa,OK,Public,,OKC143,Tulsa,E
+202604281948,2026/04/28 19:48,36.13,-95.88,0.75,TSA,H,HAIL,2 ESE Tulsa,Tulsa,OK,Broadcast Media,,OKC143,Tulsa,E
+202604281950,2026/04/28 19:50,36.12,-95.86,0.75,TSA,H,HAIL,4 E Tulsa,Tulsa,OK,Public,Report from mPING: Dime (0.75 in.).,OKC143,Tulsa,E
+202604281959,2026/04/28 19:59,36.09,-95.92,0.75,TSA,H,HAIL,3 S Tulsa,Tulsa,OK,Storm Chaser,,OKC143,Tulsa,E
+202604282006,2026/04/28 20:06,32.48,-91.01,1.0,JAN,H,HAIL,11 WNW Kings,Warren,MS,Emergency Mngr,,MSC149,Warren,E
+202604282010,2026/04/28 20:10,33.53,-97.88,1.0,FWD,H,HAIL,3 SW Bowie,Montague,TX,Trained Spotter,Trained spotter reported quarter size hail 3 miles southwest of Bowie. Time estimated by radar.,TXC337,Montague,E
+202604282013,2026/04/28 20:13,35.09,-96.38,1.0,OUN,H,HAIL,1 E Holdenville,Hughes,OK,Emergency Mngr,,OKC063,Hughes,E
+202604282034,2026/04/28 20:34,36.87,-91.91,1.75,SGF,H,HAIL,Pomona,Howell,MO,Emergency Mngr,,MOC091,Howell,M
+202604282037,2026/04/28 20:37,36.81,-91.90,1.75,SGF,H,HAIL,4 SSE Pomona,Howell,MO,Amateur Radio,,MOC091,Howell,M
+202604282038,2026/04/28 20:38,34.14,-97.07,1.0,OUN,H,HAIL,4 SE Ardmore,Carter,OK,Public,Report from mPING: Quarter (1.00 in.).,OKC019,Carter,E
+202604282039,2026/04/28 20:39,36.90,-91.82,1.0,SGF,H,HAIL,4 NNW White Church,Howell,MO,Emergency Mngr,quarter size hail 9 miles southwest of Mtn View Mo_ Howell county_ spotter report.,MOC091,Howell,E
+202604282043,2026/04/28 20:43,33.22,-98.17,1.0,FWD,H,HAIL,1 W Jacksboro,Jack,TX,Public,Report of 1 inch hail from mPing.,TXC237,Jack,E
+202604282045,2026/04/28 20:45,33.09,-98.39,1.0,FWD,H,HAIL,5 S Bryson,Jack,TX,Amateur Radio,Amateur radio operator relayed report of 1 inch hail 5 miles south of Bryson.,TXC237,Jack,E
+202604282047,2026/04/28 20:47,33.29,-98.08,0.88,FWD,H,HAIL,7 NE Jacksboro,Jack,TX,Trained Spotter,Trained spotter reported nickel sized hail northeast of Jacksboro.,TXC237,Jack,E
+202604282047,2026/04/28 20:47,33.13,-98.50,1.25,FWD,H,HAIL,5 ENE Graham,Young,TX,Trained Spotter,Trained spotter reported half dollar sized hail northeast of Graham near US 380 and Cement Mountain Road.,TXC503,Young,E
+202604282053,2026/04/28 20:53,33.16,-97.98,0.88,FWD,H,HAIL,6 W Runaway Bay,Jack,TX,Trained Spotter,Trained spotter reported nickel sized hail 6 miles west of Runaway Bay.,TXC237,Jack,E
+202604282055,2026/04/28 20:55,33.09,-98.39,1.0,FWD,H,HAIL,5 S Bryson,Jack,TX,Amateur Radio,Amateur radio operator reported 1 inch hail 5 miles south of Bryson on FM 1191.,TXC237,Jack,E
+202604282055,2026/04/28 20:55,33.09,-98.39,1.75,FWD,H,HAIL,5 S Bryson,Jack,TX,Amateur Radio,Amateur radio operator reported golf ball sized hail 5 miles south of Bryson on FM 1191.,TXC237,Jack,E
+202604282057,2026/04/28 20:57,33.19,-98.04,1.75,FWD,H,HAIL,7 ESE Jacksboro,Jack,TX,Storm Chaser,Storm chaser reported golf ball sized hail east of Jacksboro. Pictures shared on X.,TXC237,Jack,E
+202604282103,2026/04/28 21:03,33.06,-98.41,2.0,FWD,H,HAIL,7 SSW Bryson,Jack,TX,Emergency Mngr,Emergency manager reported 2 inch hail south of Bryson off of FM 1191 and Flat Rock Road. Time estimated by radar.,TXC237,Jack,M
+202604282107,2026/04/28 21:07,33.10,-98.25,0.88,FWD,H,HAIL,9 ESE Bryson,Jack,TX,Trained Spotter,Trained spotter reported nickel size hail 9 miles east southeast of Bryson.,TXC237,Jack,E
+202604282107,2026/04/28 21:07,33.30,-97.80,1.5,FWD,H,HAIL,Chico,Wise,TX,Amateur Radio,Amateur radio reported golf ball sized hail in Chico off of Sherman St and Davis St.,TXC497,Wise,E
+202604282117,2026/04/28 21:17,35.99,-95.23,0.75,TSA,H,HAIL,5 W Lost City,Cherokee,OK,Public,Report from mPING: Dime (0.75 in.).,OKC021,Cherokee,E
+202604282119,2026/04/28 21:19,33.21,-97.75,1.0,FWD,H,HAIL,Bridgeport,Wise,TX,Public,Report from mPING of 1 inch hail in Bridgeport.,TXC497,Wise,E
+202604282120,2026/04/28 21:20,33.19,-97.74,1.25,FWD,H,HAIL,1 SE Bridgeport,Wise,TX,Public,Report of 1.25 inch hail southeast of Bridgeport from mPing.,TXC497,Wise,E
+202604282124,2026/04/28 21:24,33.17,-97.71,1.75,FWD,H,HAIL,2 NW Paradise,Wise,TX,Public,Report of golf ball sized hail near Paradise. From mPING.,TXC497,Wise,E
+202604282128,2026/04/28 21:28,36.10,-94.77,2.0,TSA,H,HAIL,5 E Scraper,Adair,OK,Public,,OKC001,Adair,E
+202604282129,2026/04/28 21:29,34.23,-95.71,1.75,TSA,H,HAIL,5 WSW Kellond,Pushmataha,OK,Emergency Mngr,,OKC127,Pushmataha,E
+202604282130,2026/04/28 21:30,37.01,-91.01,0.7,PAH,H,HAIL,Van Buren,Carter,MO,Emergency Mngr,,MOC035,Carter,M
+202604282132,2026/04/28 21:32,33.23,-97.61,1.25,FWD,H,HAIL,1 W Decatur,Wise,TX,Public,Report from mPING of 1.25 inch hail near Decatur.,TXC497,Wise,E
+202604282135,2026/04/28 21:35,35.95,-95.14,0.7,TSA,H,HAIL,1 N Hulbert,Cherokee,OK,Trained Spotter,,OKC021,Cherokee,E
+202604282137,2026/04/28 21:37,36.81,-90.84,1.0,PAH,H,HAIL,2 SSW Grandin,Ripley,MO,Emergency Mngr,Reported on Highway 21 on the Carter/Ripley County line.,MOC181,Ripley,M
+202604282138,2026/04/28 21:38,36.83,-90.82,2.5,PAH,H,HAIL,Grandin,Carter,MO,Public,Several hailstones photographed around 1-1.5in_ with one elongated hailstone up to 2.5in.,MOC035,Carter,M
+202604282142,2026/04/28 21:42,36.63,-90.87,1.25,PAH,H,HAIL,3 WNW Doniphan,Ripley,MO,Trained Spotter,Accompanied by winds up to 50 mph.,MOC181,Ripley,E
+202604282143,2026/04/28 21:43,36.64,-90.82,1.0,PAH,H,HAIL,1 N Doniphan,Ripley,MO,Emergency Mngr,,MOC181,Ripley,M
+202604282143,2026/04/28 21:43,36.65,-90.82,1.75,PAH,H,HAIL,2 N Doniphan,Ripley,MO,Public,,MOC181,Ripley,M
+202604282145,2026/04/28 21:45,36.62,-90.82,1.0,PAH,H,HAIL,Doniphan,Ripley,MO,Emergency Mngr,,MOC181,Ripley,M
+202604282145,2026/04/28 21:45,36.62,-90.82,2.0,PAH,H,HAIL,Doniphan,Ripley,MO,Broadcast Media,,MOC181,Ripley,M
+202604282154,2026/04/28 21:54,35.95,-94.42,1.25,TSA,H,HAIL,Lincoln,Washington,AR,Public,Report from mPING: Half Dollar (1.25 in.).,ARC143,Washington,E
+202604282154,2026/04/28 21:54,35.95,-94.42,1.75,TSA,H,HAIL,Lincoln,Washington,AR,Public,,ARC143,Washington,E
+202604282157,2026/04/28 21:57,35.96,-94.41,1.25,TSA,H,HAIL,1 NE Lincoln,Washington,AR,Trained Spotter,,ARC143,Washington,E
+202604282201,2026/04/28 22:01,36.02,-94.27,0.75,TSA,H,HAIL,1 N Walnut Grove,Washington,AR,Public,Report from mPING: Dime (0.75 in.).,ARC143,Washington,E
+202604282202,2026/04/28 22:02,36.04,-94.25,1.75,TSA,H,HAIL,Farmington,Washington,AR,Law Enforcement,,ARC143,Washington,E
+202604282204,2026/04/28 22:04,32.82,-90.25,1.0,JAN,H,HAIL,1 SSE Benton,Yazoo,MS,Public,,MSC163,Yazoo,E
+202604282204,2026/04/28 22:04,36.01,-94.28,1.75,TSA,H,HAIL,Walnut Grove,Washington,AR,Public,,ARC143,Washington,E
+202604282214,2026/04/28 22:14,36.00,-94.17,1.0,TSA,H,HAIL,Greenland,Washington,AR,Amateur Radio,,ARC143,Washington,E
+202604282217,2026/04/28 22:17,32.81,-98.15,1.25,FWD,H,HAIL,4 W Mineral Wells,Palo Pinto,TX,Public,Report from mPING: Half Dollar (1.25 in.).,TXC363,Palo Pinto,E
+202604282220,2026/04/28 22:20,32.78,-90.10,1.5,JAN,H,HAIL,3 ESE Linwood,Yazoo,MS,Emergency Mngr,,MSC163,Yazoo,E
+202604282220,2026/04/28 22:20,32.75,-98.11,2.5,FWD,H,HAIL,5 SW Mineral Wells,Palo Pinto,TX,Public,,TXC363,Palo Pinto,M
+202604282220,2026/04/28 22:20,32.81,-90.07,3.0,JAN,H,HAIL,2 W Vaughan,Yazoo,MS,Storm Chaser,Corrects previous hail report from 2 W Vaughan. Very large hail around Vaughn_ pics of multiple large stone between 2 and 3 inches in diameter.,MSC163,Yazoo,E
+202604282224,2026/04/28 22:24,32.74,-98.10,2.0,FWD,H,HAIL,6 W Millsap,Palo Pinto,TX,Amateur Radio,Amateur radio operator reported 2 inch hail southwest of KMWL.,TXC363,Palo Pinto,E
+202604282226,2026/04/28 22:26,32.93,-97.23,1.0,FWD,H,HAIL,Keller,Tarrant,TX,Emergency Mngr,Emergency manager reported multiple 1 inch hailstones around Keller_ including Rufe Snow Dr and Bear Creek Pkwy_ and 1709 and Keller Smithfield Rd.,TXC439,Tarrant,E
+202604282230,2026/04/28 22:30,35.19,-94.41,1.0,TSA,H,HAIL,Hackett,Sebastian,AR,Fire Dept/Rescue,,ARC131,Sebastian,E
+202604282230,2026/04/28 22:30,36.41,-90.59,1.75,MEG,H,HAIL,Corning,Clay,AR,Law Enforcement,,ARC021,Clay,M
+202604282231,2026/04/28 22:31,32.74,-98.11,1.5,FWD,H,HAIL,6 S Mineral Wells,Palo Pinto,TX,Public,Report from mPING of 1.5 inch hail south of Mineral Wells.,TXC363,Palo Pinto,E
+202604282234,2026/04/28 22:34,36.39,-90.20,1.5,MEG,H,HAIL,Piggott,Clay,AR,Broadcast Media,,ARC021,Clay,E
+202604282235,2026/04/28 22:35,32.93,-97.23,1.25,FWD,H,HAIL,Keller,Tarrant,TX,Public,Several social media photos and reports of hail up to half dollar size across Keller from Old Town Keller to Davis Blvd at Bear Creek Pkwy.,TXC439,Tarrant,E
+202604282237,2026/04/28 22:37,32.95,-97.15,1.25,FWD,H,HAIL,Southlake,Tarrant,TX,Public,Several social media photos of hail up to half dollar size in Southlake.,TXC439,Tarrant,M
+202604282238,2026/04/28 22:38,36.40,-90.02,1.75,MEG,H,HAIL,Holcomb,Dunklin,MO,Storm Chaser,Ping pong to golf ball size hail in Holocomb.,MOC069,Dunklin,M
+202604282240,2026/04/28 22:40,32.81,-89.86,1.5,JAN,H,HAIL,2 SE Cameron,Madison,MS,Public,Hwy 17_ hail damage to trees with leaves/debris all across the road. At least ping pong ball if not larger.,MSC089,Madison,E
+202604282241,2026/04/28 22:41,32.68,-97.99,1.75,FWD,H,HAIL,5 S Millsap,Parker,TX,Public,Report from mPING of 1.75 inch hail south of Millsap.,TXC367,Parker,M
+202604282241,2026/04/28 22:41,32.68,-98.01,2.75,FWD,H,HAIL,5 S Millsap,Parker,TX,Amateur Radio,Amateur radio operator reported a 2.75 inch hailstone in Millsap.,TXC367,Parker,E
+202604282243,2026/04/28 22:43,32.66,-97.91,2.0,FWD,H,HAIL,9 SE Millsap,Parker,TX,Amateur Radio,Amateur radio operator reported 2 inch hail southwest of Weatherford_ near Dennis Road and FM 1189.,TXC367,Parker,E
+202604282247,2026/04/28 22:47,32.68,-97.94,2.5,FWD,H,HAIL,6 SE Millsap,Parker,TX,Public,Facebook photos showed hail up to tennis ball size fell in Brock.,TXC367,Parker,E
+202604282249,2026/04/28 22:49,32.68,-97.94,1.75,FWD,H,HAIL,6 SE Millsap,Parker,TX,Emergency Mngr,Emergency manager reported golf ball sized hail in Brock.,TXC367,Parker,E
+202604282250,2026/04/28 22:50,32.73,-97.87,1.0,FWD,H,HAIL,6 WSW Weatherford,Parker,TX,Amateur Radio,Amateur radio operator reports 1 inch hail near mile marker 403 on I-20 southwest of Weatherford.,TXC367,Parker,E
+202604282252,2026/04/28 22:52,32.62,-97.80,1.0,FWD,H,HAIL,9 NNE Oak Trail Shores,Parker,TX,Amateur Radio,Amateur radio operator reported 1 inch hail in Tin Top.,TXC367,Parker,E
+202604282302,2026/04/28 23:02,32.67,-97.65,1.75,FWD,H,HAIL,Annetta South,Parker,TX,Broadcast Media,Broadcast media reported 1.75 inch hail in Annetta South.,TXC367,Parker,E
+202604282305,2026/04/28 23:05,32.64,-97.71,1.75,FWD,H,HAIL,5 WSW Annetta South,Parker,TX,Storm Chaser,Storm chaser reported golf ball size hail 5 miles west southwest of Annetta South.,TXC367,Parker,E
+202604282306,2026/04/28 23:06,33.93,-94.69,2.0,SHV,H,HAIL,6 NNW Haworth,McCurtain,OK,Trained Spotter,Report of hail a little larger than golf ball size sent by picture.,OKC089,McCurtain,M
+202604282308,2026/04/28 23:08,32.65,-97.59,1.0,FWD,H,HAIL,3 SSE Aledo,Parker,TX,Amateur Radio,Amateur radio operator reported 1 inch hail south of Aledo on Kelly Rd at the Trinity River crossing.,TXC367,Parker,E
+202604282311,2026/04/28 23:11,32.82,-89.48,1.75,JAN,H,HAIL,3 SSW Renfroe,Leake,MS,Public,,MSC079,Leake,E
+202604282312,2026/04/28 23:12,32.93,-96.85,0.75,FWD,H,HAIL,2 E Farmers Branch,Dallas,TX,Public,Report from mPING: Dime (0.75 in.).,TXC113,Dallas,E
+202604282315,2026/04/28 23:15,32.49,-89.02,1.0,JAN,H,HAIL,3 S Little Rock,Newton,MS,Public,,MSC101,Newton,M
+202604282315,2026/04/28 23:15,33.03,-89.75,1.5,JAN,H,HAIL,1 ENE Sallis,Attala,MS,Public,,MSC007,Attala,E
+202604282317,2026/04/28 23:17,33.90,-94.63,1.75,SHV,H,HAIL,4 NNE Haworth,McCurtain,OK,Public,Hail near golf ball size reported around the Redland Community.,OKC089,McCurtain,E
+202604282320,2026/04/28 23:20,34.01,-89.65,0.75,MEG,H,HAIL,3 NNE Coffeeville,Yalobusha,MS,Broadcast Media,,MSC161,Yalobusha,M
+202604282320,2026/04/28 23:20,32.53,-97.62,1.75,FWD,H,HAIL,8 NW Godley,Hood,TX,Amateur Radio,Amateur radio operator reported golf ball hail in Cresson.,TXC221,Hood,E
+202604282320,2026/04/28 23:20,32.53,-97.62,2.75,FWD,H,HAIL,8 NW Godley,Hood,TX,Public,Report from mPING of 2.75 inch hail in Cresson.,TXC221,Hood,E
+202604282321,2026/04/28 23:21,32.80,-89.39,2.0,JAN,H,HAIL,3 W Edinburg,Leake,MS,Emergency Mngr,,MSC079,Leake,E
+202604282322,2026/04/28 23:22,32.91,-96.81,0.5,FWD,H,HAIL,4 SE Addison,Dallas,TX,Public,Report from mPING: Half-inch (0.50 in.).,TXC113,Dallas,E
+202604282326,2026/04/28 23:26,32.60,-97.50,1.25,FWD,H,HAIL,6 SW Benbrook,Tarrant,TX,Public,Report from mPING of 1.25 inch hail southwest of Benbrook.,TXC439,Tarrant,E
+202604282326,2026/04/28 23:26,32.45,-97.52,2.75,FWD,H,HAIL,1 ENE Godley,Johnson,TX,Trained Spotter,Trained spotter reported baseball size hail near Godley.,TXC251,Johnson,E
+202604282328,2026/04/28 23:28,32.87,-96.78,0.5,FWD,H,HAIL,2 NE University Park,Dallas,TX,Public,Report from mPING: Half-inch (0.50 in.).,TXC113,Dallas,E
+202604282328,2026/04/28 23:28,32.53,-97.40,1.0,FWD,H,HAIL,4 W Burleson,Johnson,TX,Public,Report from mPING of 1 inch hail west southwest of Burleson.,TXC251,Johnson,E
+202604282329,2026/04/28 23:29,32.50,-97.53,3.0,FWD,H,HAIL,3 N Godley,Johnson,TX,Public,3 inch wind driven hail. Broken windows on homes. Gray Fox Court near Godley.,TXC251,Johnson,M
+202604282331,2026/04/28 23:31,32.46,-97.55,2.75,FWD,H,HAIL,2 NW Godley,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604282333,2026/04/28 23:33,32.45,-97.50,2.75,FWD,H,HAIL,2 E Godley,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604282337,2026/04/28 23:37,32.82,-89.25,2.0,JAN,H,HAIL,3 NNW Pearl River,Neshoba,MS,Public,,MSC099,Neshoba,E
+202604282337,2026/04/28 23:37,32.46,-97.55,3.0,FWD,H,HAIL,2 NW Godley,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604282337,2026/04/28 23:37,32.44,-97.49,3.5,FWD,H,HAIL,2 E Godley,Johnson,TX,Trained Spotter,Trained spotter submitted photos of measured 3.5 inch hail.,TXC251,Johnson,M
+202604282339,2026/04/28 23:39,32.42,-97.47,3.0,FWD,H,HAIL,4 ESE Godley,Johnson,TX,Other Federal,NOAA employee reported 3 inch hail between Godley and Cleburne.,TXC251,Johnson,M
+202604282339,2026/04/28 23:39,32.42,-97.46,4.5,FWD,H,HAIL,4 ESE Godley,Johnson,TX,Trained Spotter,Trained spotter reported 4.5 inch hail on 171 between Cresson and Godley.,TXC251,Johnson,E
+202604282340,2026/04/28 23:40,32.46,-97.55,3.0,FWD,H,HAIL,2 NW Godley,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604282342,2026/04/28 23:42,32.96,-89.45,1.0,JAN,H,HAIL,4 W Zama,Attala,MS,Public,,MSC007,Attala,M
+202604282342,2026/04/28 23:42,32.37,-97.44,2.0,FWD,H,HAIL,2 NW Cleburne,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604282345,2026/04/28 23:45,39.65,-106.40,0.25,GJT,H,HAIL,2 WNW Vail,Eagle,CO,Cocorahs,,COC037,Eagle,M
+202604282345,2026/04/28 23:45,32.80,-89.12,1.25,JAN,H,HAIL,2 N Philadelphia,Neshoba,MS,Public,Social media pictures of large half dollar sized hail.,MSC099,Neshoba,E
+202604282349,2026/04/28 23:49,32.93,-89.32,0.88,JAN,H,HAIL,4 SE Zama,Attala,MS,Public,Social media pictures of dime to nickel sized hail.,MSC007,Attala,M
+202604282350,2026/04/28 23:50,32.38,-97.42,2.75,FWD,H,HAIL,2 NNW Cleburne,Johnson,TX,Amateur Radio,Amateur radio operator reported baseball hail near US 67 and Chisholm Trail Expressway.,TXC251,Johnson,E
+202604282350,2026/04/28 23:50,32.38,-97.39,3.0,FWD,H,HAIL,2 NNE Cleburne,Johnson,TX,Amateur Radio,Amateur radio operator reported 3 inch hail at the Johnson County EOC in Cleburne.,TXC251,Johnson,E
+202604282357,2026/04/28 23:57,32.35,-97.43,2.0,FWD,H,HAIL,1 W Cleburne,Johnson,TX,Amateur Radio,Amateur radio operator reported 2 inch hail at Cleburne High School.,TXC251,Johnson,E
+202604290014,2026/04/29 00:14,32.24,-97.26,2.0,FWD,H,HAIL,4 N Covington,Johnson,TX,Amateur Radio,Amateur radio operator reported 2 inch hail 5 miles west southwest of Grandview.,TXC251,Johnson,E
+202604290027,2026/04/29 00:27,32.26,-97.15,1.0,FWD,H,HAIL,2 E Grandview,Johnson,TX,Public,Report from mPING.,TXC251,Johnson,E
+202604290034,2026/04/29 00:34,33.12,-89.17,1.0,JAN,H,HAIL,5 SSW Highpoint,Winston,MS,Emergency Mngr,,MSC159,Winston,M
+202604290043,2026/04/29 00:43,33.09,-89.21,1.0,JAN,H,HAIL,8 SSW Highpoint,Winston,MS,Emergency Mngr,,MSC159,Winston,E
+202604290051,2026/04/29 00:51,32.16,-97.14,2.5,FWD,H,HAIL,Itasca,Hill,TX,Public,Report from mPING.,TXC217,Hill,E
+202604290053,2026/04/29 00:53,32.16,-97.15,3.25,FWD,H,HAIL,Itasca,Hill,TX,Trained Spotter,Photo of measured 3.25 inch hail. Time estimated.,TXC217,Hill,M
+202604290057,2026/04/29 00:57,32.12,-97.13,3.0,FWD,H,HAIL,3 S Itasca,Hill,TX,Public,Report from mPING.,TXC217,Hill,M
+202604290100,2026/04/29 01:00,33.06,-89.08,1.0,JAN,H,HAIL,5 N Noxapater,Winston,MS,Emergency Mngr,,MSC159,Winston,E
+202604290107,2026/04/29 01:07,32.11,-97.32,1.75,FWD,H,HAIL,5 ESE Blum,Hill,TX,Public,Social media reports of at least golf ball size hail in the Blanton community.,TXC217,Hill,M
+202604290110,2026/04/29 01:10,33.04,-88.94,1.0,JAN,H,HAIL,4 N Vernon,Winston,MS,Emergency Mngr,,MSC159,Winston,E
+202604290116,2026/04/29 01:16,33.02,-88.88,1.0,JAN,H,HAIL,3 S Ellison Ridge,Winston,MS,Emergency Mngr,,MSC159,Winston,E
+202604290125,2026/04/29 01:25,33.73,-92.81,2.0,LZK,H,HAIL,Amy,Ouachita,AR,Public,,ARC103,Ouachita,E
+202604290133,2026/04/29 01:33,32.04,-97.77,1.5,FWD,H,HAIL,2 SW Walnut Springs,Bosque,TX,Public,Social media report of ping pong ball size hail on FM 927 near Walnut Springs.,TXC035,Bosque,M
+202604290147,2026/04/29 01:47,31.89,-97.09,1.25,FWD,H,HAIL,1 NW Abbott,Hill,TX,Trained Spotter,Spotter reports 1.25 inch hail near Abbott.,TXC217,Hill,E
+202604290156,2026/04/29 01:56,31.88,-97.07,1.0,FWD,H,HAIL,Abbott,Hill,TX,Public,1 inch hail from public phone call in Abbott.,TXC217,Hill,M
+202604290200,2026/04/29 02:00,33.44,-88.80,0.88,JAN,H,HAIL,1 ESE Starkville,Oktibbeha,MS,Public,Report of nickel sized hail.,MSC105,Oktibbeha,M
+202604290200,2026/04/29 02:00,31.83,-97.05,2.75,FWD,H,HAIL,3 NE West,McLennan,TX,Public,Baseball size hail between West and Penelope via social media report.,TXC309,McLennan,E
+202604290204,2026/04/29 02:04,31.83,-97.04,3.0,FWD,H,HAIL,3 ENE West,McLennan,TX,Storm Chaser,3 inch hail on Cottonwood near North Czech Hall Road.,TXC309,McLennan,M
+202604290306,2026/04/29 03:06,31.74,-97.29,1.5,FWD,H,HAIL,4 WNW Gholson,Bosque,TX,Public,Facebook photo showed ping pong ball size hail on PR 3666 near China Spring.,TXC035,Bosque,E
+202604290312,2026/04/29 03:12,31.54,-96.54,1.0,FWD,H,HAIL,1 NW Groesbeck,Limestone,TX,Emergency Mngr,Quarter sized hail was reported in Groesbeck.,TXC293,Limestone,M
+202604290315,2026/04/29 03:15,31.58,-96.53,1.25,FWD,H,HAIL,4 N Groesbeck,Limestone,TX,Public,Report from mPING Half Dollar sized hail 4 miles north of Groesbeck.,TXC293,Limestone,E
+202604290320,2026/04/29 03:20,31.52,-96.53,1.5,FWD,H,HAIL,Groesbeck,Limestone,TX,Public,Report from mPING Ping Pong Ball sized hail in Groesbeck.,TXC293,Limestone,E
+202604290323,2026/04/29 03:23,31.53,-96.52,1.75,FWD,H,HAIL,1 NE Groesbeck,Limestone,TX,Emergency Mngr,Golf ball sized hail was reported in Groesbeck.,TXC293,Limestone,M
+202604290329,2026/04/29 03:29,31.60,-96.47,1.5,FWD,H,HAIL,6 S Mexia,Limestone,TX,Public,Report from mPING Ping Pong Ball.,TXC293,Limestone,E
+202604290330,2026/04/29 03:30,31.59,-96.48,1.75,FWD,H,HAIL,5 NNE Groesbeck,Limestone,TX,Emergency Mngr,Golf ball sized hail was measured 7 miles south of Mexia.,TXC293,Limestone,M
+202604290334,2026/04/29 03:34,31.67,-97.13,1.0,FWD,H,HAIL,3 NW Northcrest,McLennan,TX,Public,Report from mPING Quarter 1.00 in.,TXC309,McLennan,E
+202604290335,2026/04/29 03:35,31.64,-97.09,1.0,FWD,H,HAIL,1 E Northcrest,McLennan,TX,Public,Report from mPING Quarter 1.00 in.,TXC309,McLennan,E
+202604290335,2026/04/29 03:35,31.67,-97.10,1.0,FWD,H,HAIL,2 N Northcrest,McLennan,TX,Emergency Mngr,Quarter sized hail was reported in Elm Mott.,TXC309,McLennan,E
+202604290340,2026/04/29 03:40,31.59,-97.09,1.5,FWD,H,HAIL,1 SE Bellmead,McLennan,TX,Public,Report from mPING Ping Pong Ball 1.50 in.,TXC309,McLennan,E
+202604290343,2026/04/29 03:43,31.63,-97.10,2.5,FWD,H,HAIL,1 NE Lacy-Lakeview,McLennan,TX,Public,Report from mPING: Tennis Ball 2.50 in.,TXC309,McLennan,M
+202604290350,2026/04/29 03:50,31.56,-96.98,2.25,FWD,H,HAIL,2 WNW Hallsburg,McLennan,TX,Emergency Mngr,2.25 inch diameter hail reported near Tradinghouse Lake.,TXC309,McLennan,M
+202604290355,2026/04/29 03:55,31.55,-96.95,2.75,FWD,H,HAIL,Hallsburg,McLennan,TX,Public,Delayed report from Tuesday night April 28th. Numerous social media photos showed hail from golfball to baseball size fell in Hallsburg. Significant damage occurred to vehicles with destroyed windshields and large dents.,TXC309,McLennan,E
+202604290414,2026/04/29 04:14,31.42,-96.86,2.5,FWD,H,HAIL,6 SE Riesel,Falls,TX,Public,Facebook photo showed tennis ball size hail fell on CR 142 between Perry and Otto.,TXC145,Falls,E
+202604290804,2026/04/29 08:04,34.50,-88.21,1.0,MEG,H,HAIL,Belmont,Tishomingo,MS,Public,Photo of quarter size hail near Belmont_ MS.,MSC141,Tishomingo,E
+202604290915,2026/04/29 09:15,34.48,-89.54,1.0,MEG,H,HAIL,3 SW Abbeville,Lafayette,MS,Local Official,,MSC071,Lafayette,E
+202604290920,2026/04/29 09:20,34.42,-87.08,0.88,HUN,H,HAIL,8 W Hartselle,Morgan,AL,Broadcast Media,Nickel size hail was reported in the Danville area.,ALC103,Morgan,M
+202604290942,2026/04/29 09:42,34.51,-89.04,1.0,MEG,H,HAIL,2 NNW New Albany,Union,MS,Broadcast Media,,MSC145,Union,E
+202604291113,2026/04/29 11:13,36.31,-81.81,0.75,RNK,H,HAIL,2 S Reese,Watauga,NC,Public,,NCC189,Watauga,E

@@ -262,12 +262,12 @@ Sources, read 2026-11-19:
 
 | Id | Level | Rule | Fails | Fix |
 |---|---|---|---|---|
-| HAIL-REPORT-LABEL | fix | A hail size (in digits or words) says it was reported, or the post carries the label | "Golf ball size hail hit Collinsville last night.", "Hail up to two inches hit Owasso." | append: "Hail sizes are preliminary reports to the NOAA Storm Prediction Center, not a damage assessment of any home." |
+| HAIL-REPORT-LABEL | fix | A hail size (in digits or words) says it was reported, or the post carries the label | "Golf ball size hail hit Collinsville last night.", "Hail up to two inches hit Owasso." | append: "Hail sizes are preliminary reports to the National Weather Service, not a damage assessment of any home." |
 | STORM-FEAR | flag | No fear or fake urgency | "Act now before it's too late! Your roof is damaged." | what was reported, what to check, an invitation to ask ("Don't wait until spring to clean your gutters" is seasonal advice and passes) |
 | ROOF-CLIMB | flag | Never advise a homeowner to get on the roof or a ladder | "Grab a ladder and check your roof" | "Check from the ground; stay off the ladder." |
 
-SPC calls its storm reports preliminary and unverified (spc.noaa.gov report
-pages; see `sources.md`); a size reported at a crossroads says nothing about
+Local storm reports are preliminary: the National Weather Service sends them
+as they come in (see `sources.md`); a size reported at a crossroads says nothing about
 a particular roof. The label also covers a warning's listed hail size when
 the post says the warning listed it. Storm-chaser tactics (scare, rush, sign
 today) are what homeowners and state agencies warn about; a local roofer's

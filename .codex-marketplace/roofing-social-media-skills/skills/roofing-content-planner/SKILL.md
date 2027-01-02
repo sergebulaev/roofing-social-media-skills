@@ -61,7 +61,7 @@ Full rules: `../../references/memory.md`.
    and the state's season (hail season in the Plains in spring, hurricane
    season June 1 to November 30 on the Gulf and Atlantic coasts, winter storms
    in the north), reserve open "Storm Watch" slots and say that
-   `roofing-storm-watch` (or the autopilot) fills them when NOAA reports hail
+   `roofing-storm-watch` (or the autopilot) fills them when hail is reported
    or the NWS issues a warning in the service area. Never put a hail size,
    a date of a storm or a count in the plan: write "hail post if reported",
    not a guessed storm. When the month has no storm, the slot becomes an

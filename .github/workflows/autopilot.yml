@@ -1,6 +1,6 @@
 name: Autopilot
 
-# Watches NOAA Storm Prediction Center hail reports and National Weather Service warnings for your area and leaves DRAFTS in Publora. Never publishes.
+# Watches National Weather Service hail reports and warnings for your area and leaves DRAFTS in Publora. Never publishes.
 # Setup: references/autopilot.md. Runs only in your copy of the repo (not in
 # the original), and only once autopilot/config.json exists.
 

@@ -388,9 +388,9 @@
         "\\b(reported|preliminary|storm reports?|reports? (to|from) (the )?(NOAA|National Weather Service|NWS|Storm Prediction Center|SPC))\\b",
         "\\b(radar[- ]indicated|in the warning|warning (said|says|listed|lists|mentioned|mentions))\\b"
       ],
-      "append": "Hail sizes are preliminary reports to the NOAA Storm Prediction Center, not a damage assessment of any home.",
-      "message": "Storm Prediction Center hail reports are preliminary and unverified, and a report near a street is not damage to a given roof. Say the size was reported, and do not imply every roof was damaged.",
-      "source": "NOAA Storm Prediction Center storm reports pages ('preliminary'); FTC Act 5",
+      "append": "Hail sizes are preliminary reports to the National Weather Service, not a damage assessment of any home.",
+      "message": "National Weather Service hail reports are preliminary and unverified, and a report near a street is not damage to a given roof. Say the size was reported, and do not imply every roof was damaged.",
+      "source": "National Weather Service local storm reports ('preliminary'); FTC Act 5",
       "checked": "2026-11-19"
     },
     {

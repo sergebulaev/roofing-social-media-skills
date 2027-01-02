@@ -18,6 +18,6 @@
   ],
   "feeds": [
     "nws_alerts",
-    "spc_hail"
+    "storm_reports"
   ]
 }

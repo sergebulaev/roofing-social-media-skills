@@ -5,7 +5,7 @@ site refuses a script. Checked 2026-11-19 from a US server; the HTTP status
 is what that check returned.
 
 Contents
-- NOAA Storm Prediction Center hail reports (automatic, Storm Watch)
+- National Weather Service hail reports (automatic, Storm Watch)
 - National Weather Service alerts (automatic, Storm Watch)
 - Finding your NWS codes
 - National Hurricane Center (seasonal)
@@ -14,41 +14,40 @@ Contents
 - Your own sources
 - Manual fallback for any source
 
-## NOAA Storm Prediction Center hail reports (automatic, Storm Watch)
+## National Weather Service hail reports (automatic, Storm Watch)
 
-- **What:** preliminary local storm reports of hail, collected by the NWS
-  offices and published by the Storm Prediction Center through the day. They
-  are unverified: a post says the hail was **reported**, never that it
-  damaged a given roof.
-- **URLs** (free, no key):
-  - `https://www.spc.noaa.gov/climo/reports/today_hail.csv` (HTTP 200)
-  - `https://www.spc.noaa.gov/climo/reports/yesterday_hail.csv` (HTTP 200)
-  - `https://www.spc.noaa.gov/climo/reports/<YYMMDD>_rpts_hail.csv`, any day,
-    for example `260428_rpts_hail.csv` (HTTP 200; the bundle's fixture
-    `tests/fixtures/feeds/spc-hail-sample.csv` is this file byte for byte)
-  - Human page for a post's source link:
-    `https://www.spc.noaa.gov/climo/reports/<YYMMDD>_rpts.html` (HTTP 200);
-    `today.html`, `yesterday.html` (HTTP 200).
-- **Day:** an SPC report day runs 12:00 UTC to 11:59 UTC the next day
-  (today.html on 2026-11-19 read "20261119 1200 UTC - 20261120 1159 UTC").
-  Storm Watch reads the current day and the one before.
-- **Format:** CSV, `Time,Size,Location,County,State,Lat,Lon,Comments`; Time is
-  HHMM UTC, Size is hundredths of an inch (`125` = 1.25 in). On 2026-11-19 the
-  file held one report: `2103,100,5 NW Clovis,Fresno,CA,36.87,-119.76` (saved
-  as `tests/fixtures/feeds/spc-hail-2026-11-19.csv`).
-- **Parser:** `lib/feeds/spc_hail.py`: `parse(raw)` (size as "1.25"),
-  `near(reports, lat, lon, radius_miles, min_size_in)`, `check_raw(raw)` (the
-  header). `autopilot/trigger.py` adds the day, the dedup id
-  (`spc-<report day>`, one per day) and the post data. A 404 for the current
-  report day (before SPC's 12:00 UTC rollover) counts as no reports.
+Checked 2027-01-02.
+
+- **What:** preliminary local storm reports of hail, sent out by the NWS
+  offices through the day and served by the Iowa Environmental Mesonet (IEM)
+  at Iowa State University. They are unverified: a post says the hail was
+  **reported**, never that it damaged a given roof.
+- **URL** (free, no key, HTTP 200):
+  `https://mesonet.agron.iastate.edu/cgi-bin/request/gis/lsr.py?sts=2026-04-28T12:00Z&ets=2026-04-29T12:00Z&fmt=csv&type=HAIL`.
+  The site's robots.txt allows this address; its disclaimer page puts the
+  materials in the public domain and welcomes credit, so a hail post carries
+  the link below.
+- **Human page** for a post's source link: `https://mesonet.agron.iastate.edu/lsr/`
+  (a map and table; choose the day and the state).
+- **Day:** a report day runs 12:00 UTC to 11:59 UTC the next day, so one
+  evening of storms stays one day. Storm Watch reads the current day and the
+  one before, in one request.
+- **Format:** CSV: `VALID` (UTC), `LAT`, `LON`, `MAG` (inches), `TYPETEXT`,
+  `CITY`, `COUNTY`, `STATE`, `SOURCE`, `REMARK` and more. Fixtures:
+  `tests/fixtures/feeds/storm-reports-2026-04-28.csv` and
+  `storm-reports-2026-11-19.csv`, real answers for those days.
+- **Parser:** `lib/feeds/storm_reports.py`: `parse(raw)` (size as "1.25"; a
+  report sent twice counts once), `near(reports, lat, lon, radius_miles,
+  min_size_in)`, `check_raw(raw)` (the header). `autopilot/trigger.py` adds
+  the dedup id (`hail-<report day>`, one per day) and the post data.
 - **Cadence:** reports arrive within minutes to hours of a storm; the
   autopilot checks every 30 minutes (`*/30 * * * *`), so a draft is usually waiting
   within the hour of the report (GitHub's scheduled runs can be delayed or,
   under load, skipped).
 - **Used by:** `roofing-storm-watch` and the autopilot.
 - **Say it right:** "Hail up to 1.25 inch was reported near 1 WNW
-  Collinsville (Tulsa County) on Apr 28, 2026, according to preliminary NOAA
-  Storm Prediction Center reports." Not "1.25 inch hail destroyed roofs in
+  Collinsville (Tulsa County) on Apr 28, 2026, according to preliminary
+  National Weather Service reports." Not "1.25 inch hail destroyed roofs in
   Collinsville".
 
 ## National Weather Service alerts (automatic, Storm Watch)
@@ -128,10 +127,10 @@ Contents
 ## Manual fallback for any source
 
 If a site refuses scripts or the feed changes shape:
-1. Open `https://www.spc.noaa.gov/climo/reports/today.html` (or yesterday) in
+1. Open `https://mesonet.agron.iastate.edu/lsr/` in
    a browser, or the warnings map at `https://www.weather.gov`.
 2. Copy the rows for your area (time, size, location, county, state) or the
    warning headline, and paste them into the chat, or save the CSV and give
-   the path (`--spc-file <csv> --today <YYYY-MM-DD>`).
+   the path (`--reports-file <csv> --today <YYYY-MM-DD>`).
 3. The skill quotes what you pasted exactly, with the day you say it is from.
    Nothing is filled in from memory or from a news story.

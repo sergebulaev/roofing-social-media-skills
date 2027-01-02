@@ -1,0 +1,8 @@
+VALID,VALID2,LAT,LON,MAG,WFO,TYPECODE,TYPETEXT,CITY,COUNTY,STATE,SOURCE,REMARK,UGC,UGCNAME,QUALIFIER
+202611192025,2026/11/19 20:25,36.86,-120.00,0.25,HNX,H,HAIL,9 SE Madera,Madera,CA,Trained Spotter,,CAC039,Madera,M
+202611192037,2026/11/19 20:37,36.88,-119.85,0.5,HNX,H,HAIL,8 NW Fresno,Madera,CA,Public,&&,CAC039,Madera,M
+202611192103,2026/11/19 21:03,36.87,-119.76,1.0,HNX,H,HAIL,5 NW Clovis,Fresno,CA,Public,&&,CAC019,Fresno,E
+202611192108,2026/11/19 21:08,36.86,-119.75,0.25,HNX,H,HAIL,4 NW Clovis,Fresno,CA,Trained Spotter,Location approximate; reported heavy rain and constant lightning/thunder.,CAC019,Fresno,M
+202611192116,2026/11/19 21:16,36.88,-119.76,0.75,HNX,H,HAIL,5 NW Clovis,Fresno,CA,Public,Location approximate.,CAC019,Fresno,E
+202611192130,2026/11/19 21:30,37.23,-119.71,0.25,HNX,H,HAIL,2 S Coarsegold,Madera,CA,Trained Spotter,Location and time approximate; elevation 1_600 feet. Near one inch accumulation of pea-sized hail.,CAC039,Madera,M
+202611192348,2026/11/19 23:48,36.20,-119.09,0.25,HNX,H,HAIL,Lindsay,Tulare,CA,Trained Spotter,Spotter called in to report 0.25 inch sized hail in Lindsay.,CAC107,Tulare,E

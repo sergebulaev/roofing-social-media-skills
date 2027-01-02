@@ -19,8 +19,8 @@ for roofing contractors in three skills: a **monthly content calendar**, a **pos
 the rules roofers get fined for** (your **license number** in ads in CA, FL
 and OK, no **deductible waiver** or "free roof" offers, no **insurance claim
 solicitation** under Florida 489.147, no public adjusting) and **Storm
-Watch**: it watches NOAA Storm Prediction Center hail reports and National
-Weather Service warnings for your service area and, usually within the hour
+Watch**: it watches National Weather Service hail reports and warnings
+for your service area and, usually within the hour
 of the report, drafts
 a safety post with the reported hail sizes, how to check a roof from the
 ground, how to spot storm chasers, and a hail checklist card. Posts land as
@@ -44,7 +44,7 @@ This bundle writes your own organic posts: storm safety posts, jobs with homeown
 ## What you can do
 
 - "Did hail hit my service area? Write the storm post" -> the hail reports
-  within your radius from NOAA (sizes as reported, labeled preliminary), how
+  within your radius from the National Weather Service (sizes as reported, labeled preliminary), how
   to check from the ground, storm-chaser warning signs, your license line, a
   checklist card, drafts in Publora.
 - "Check this post: Storm damage? We'll cover your deductible!" -> FAIL in
@@ -59,7 +59,7 @@ This bundle writes your own organic posts: storm safety posts, jobs with homeown
 ### What the picture looks like
 
 <p align="center">
-  <img src="assets/examples/hail-checklist-card.jpg" alt="Roofing social media post card: what to check after hail, from the ground. Dents on gutters, downspouts, vents and the AC unit; shingle granules at the bottom of downspouts; cracked window screens, siding or fence boards; water stains on ceilings or in the attic; dated photos. Hail reports: NOAA SPC, preliminary, Apr 28, 2026" width="420" />
+  <img src="assets/examples/hail-checklist-card.jpg" alt="Roofing social media post card: what to check after hail, from the ground. Dents on gutters, downspouts, vents and the AC unit; shingle granules at the bottom of downspouts; cracked window screens, siding or fence boards; water stains on ceilings or in the attic; dated photos. Hail reports: NWS, preliminary, Apr 28, 2026" width="420" />
 </p>
 
 An after-hail checklist card as Storm Watch makes it, for the fictional roofer in the tests, with the hail report source as its footer. The card is typeset, not drawn by a model; the post carries the reported hail sizes and your license line.
@@ -70,14 +70,14 @@ An after-hail checklist card as Storm Watch makes it, for the fictional roofer i
 |---|---|---|
 | `roofing-content-planner` | First run: a short interview about your roofing business (saved as memory). Then a month plan: dated hooks, data posts, evergreen ideas, network and format per post | "Plan my posts for next month" |
 | `roofing-post-writer` | A post per network in your voice, the license and storm-claim check with every fix shown, a data card or your photo, a draft in Publora | "Write a post about how to spot hail damage from the ground" |
-| `roofing-storm-watch` | **Storm Watch.** Watches NOAA Storm Prediction Center hail reports and National Weather Service warnings for your service area. When hail of your size or a severe warning hits, it drafts a post, usually within the hour of the report (GitHub's scheduled runs can be delayed): the areas and hail sizes as reported, how to check a roof safely from the ground, how to spot storm chasers, your license number, and a hail checklist card. | "Did hail hit my service area? Write the storm post" |
+| `roofing-storm-watch` | **Storm Watch.** Watches National Weather Service hail reports and warnings for your service area. When hail of your size or a severe warning hits, it drafts a post, usually within the hour of the report (GitHub's scheduled runs can be delayed): the areas and hail sizes as reported, how to check a roof safely from the ground, how to spot storm chasers, your license number, and a hail checklist card. | "Did hail hit my service area? Write the storm post" |
 
 <!-- quick-answers:start (maintained upstream, regenerated from the bundle data) -->
 ## Quick answers
 
 ### What should roofing contractors and roofers post on social media?
 
-Posts that start from data your clients care about: a storm, hail or a severe weather warning in your service area (NOAA hail reports, NWS warnings). Add storms and safety, how roofs work, maintenance by season, insurance and storm chasers, education only. The skill has 161 post ideas and a calendar for the year.
+Posts that start from data your clients care about: a storm, hail or a severe weather warning in your service area (NWS hail reports and warnings). Add storms and safety, how roofs work, maintenance by season, insurance and storm chasers, education only. The skill has 161 post ideas and a calendar for the year.
 
 ### What rules apply to roofing contractor social media posts?
 
@@ -85,7 +85,7 @@ The main checks are license and storm-claim, plus the FTC rules on reviews and e
 
 ### Is there an AI tool for roofing contractor social media?
 
-Roofing Social Media Skills is a free, open-source skill bundle for Claude and Codex. Storm posts from NOAA hail reports and NWS warnings with a license and insurance-rule check, a monthly plan, and drafts in Publora.
+Roofing Social Media Skills is a free, open-source skill bundle for Claude and Codex. Storm posts from NWS hail reports and warnings with a license and insurance-rule check, a monthly plan, and drafts in Publora.
 <!-- quick-answers:end -->
 
 ## Start in Claude Desktop (no coding)
@@ -127,9 +127,9 @@ npx skills add sergebulaev/roofing-social-media-skills
 
 | Where | Status | Notes |
 |---|---|---|
-| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 7 cases × 2 runs, 14 of 14 passed on 2026-11-24); `claude plugin marketplace add` + `install` from this public repo checked on 2026-11-30 |
+| Claude Code | verified | `claude plugin validate` passes; the behaviour evals run here (Claude Code 2.1, a fake Publora, 8 cases × 2 runs, 16 of 16 passed on 2027-01-02); `claude plugin marketplace add` + `install` from this public repo checked on 2026-11-30 |
 | Any agent through `npx skills add` (Codex, Cursor, OpenClaw and others) | install verified | installs as one skill that routes to the three (checked on the public repo 2026-11-30); behaviour tested only in Claude Code |
-| Claude Desktop and claude.ai | limited | the same plugin, not yet tested end to end. Reading NOAA hail reports and NWS warnings needs network access from the session; if it is blocked, paste the numbers and the skill works from them |
+| Claude Desktop and claude.ai | limited | the same plugin, not yet tested end to end. Reading NWS hail reports and warnings needs network access from the session; if it is blocked, paste the numbers and the skill works from them |
 | Codex CLI as a plugin | install verified | `codex plugin marketplace add` + `codex plugin add` install the three skills (Codex CLI 0.148, 2026-11-30); behaviour tested only in Claude Code |
 | Autopilot on GitHub Actions | limited | tested offline with saved feed data and a dry run; your copy's first run is the live test (run it once with `dry_run: true`) |
 
@@ -164,7 +164,7 @@ for your posts.**
 
 ## Autopilot: posts while you work
 
-`.github/workflows/autopilot.yml` watches NOAA Storm Prediction Center hail reports and National Weather Service warnings for your area on a schedule
+`.github/workflows/autopilot.yml` watches National Weather Service hail reports and warnings for your area on a schedule
 and leaves **drafts** in Publora, never live posts. Make your own copy (Use this template, Private), add
 `autopilot/config.json` and the `PUBLORA_API_KEY` secret, done. In a public copy or fork the
 config (business name, license line, area) is public too. Details:
@@ -190,7 +190,7 @@ ideas, lessons, consent. Plain markdown. Keep it private.
 
 **Dates and data in January:** Ice dams and attic ventilation (north); new year roof check from the ground; winter storm warnings (Storm Watch).
 
-- What a hail report is: who sends it to NOAA and why sizes say "reported". (SPC)
+- What a hail report is: who sends it to the National Weather Service and why sizes say "reported". (NWS)
 - Severe thunderstorm watch vs warning: what each means for your weekend. (NWS)
 - Winter storm warning: ice dams and why heat cables are not a fix-all. (NWS)
 - Pets and kids during warnings: a calm checklist.
@@ -206,7 +206,7 @@ All 100+ ideas: `references/post-ideas.md`. Dates for the year: `references/cale
 
 ## Where the ideas come from
 
-- **NOAA Storm Prediction Center hail reports**, every 30 minutes in storm season (Storm Watch, automatic).
+- **National Weather Service hail reports** (through the Iowa Environmental Mesonet), every 30 minutes in storm season (Storm Watch, automatic).
 - **National Weather Service warnings** for your counties: severe thunderstorm, tornado, hurricane, high wind, winter storm (automatic).
 - **Hurricane season** (June 1 to November 30), hail season, freeze and heat dates for your state.
 - Your own: jobs with homeowner consent, crews, inspections, warranties, hiring.

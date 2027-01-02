@@ -16,7 +16,7 @@ Contents
 
 Does: on its cron (`.github/workflows/autopilot.yml`), runs
 `autopilot/watch.py`, which asks `autopilot/trigger.py` whether the source has
-a new event for your area (a NOAA Storm Prediction Center hail report at or above your size inside your service radius, or a National Weather Service severe thunderstorm, tornado, hurricane, high wind or winter storm warning for your counties). For each new event it writes
+a new event for your area (a National Weather Service hail report at or above your size inside your service radius, or a severe thunderstorm, tornado, hurricane, high wind or winter storm warning for your counties). For each new event it writes
 the post (with Claude, or from `autopilot/templates.json`), runs the same
 compliance check and number check as the skills, adds a data card when a
 Pixfaro key is set, fits the text to each network (a short version for X,

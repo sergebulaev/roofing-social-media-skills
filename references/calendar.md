@@ -3,7 +3,7 @@
 Dated hooks for planning. Dates fixed by law or by the publisher are marked;
 the rest are seasonal habits that differ by state. Check each year's exact
 date before posting. Storms themselves are never on a calendar: Storm Watch
-fills those slots when NOAA reports hail or the NWS issues a warning.
+fills those slots when hail is reported or the NWS issues a warning.
 
 Contents
 - Every week

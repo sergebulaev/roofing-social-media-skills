@@ -19,12 +19,12 @@ Contents
 
 ## Storms and safety (1-25)
 
-1. Storm Watch hail post: "Hail was reported near <places> on <date>. Here's how to check from the ground." (NOAA SPC)
+1. Storm Watch hail post: "Hail was reported near <places> on <date>. Here's how to check from the ground." (NWS)
 2. Warning post: "The National Weather Service issued a <warning> for <county>. Stay in, then check from the ground." (NWS)
 3. The five-item after-hail checklist as a carousel, one item per slide. (Storm Watch card)
 4. "Why we tell you to stay off the ladder": falls after storms, in plain words.
-5. What a hail report is: who sends it to NOAA and why sizes say "reported". (SPC)
-6. Hail size names explained: quarter, half dollar, golf ball, as NOAA reports list them. (SPC)
+5. What a hail report is: who sends it to the National Weather Service and why sizes say "reported". (NWS)
+6. Hail size names explained: quarter, half dollar, golf ball, as the reports list them. (NWS)
 7. Severe thunderstorm watch vs warning: what each means for your weekend. (NWS)
 8. Tornado warning: where to shelter, then when it's safe to look at the house. (NWS)
 9. Hurricane season starts June 1: a pre-season list for the outside of your home. (NHC)
@@ -37,7 +37,7 @@ Contents
 16. Dents on the AC unit and mailbox: what they can tell you about hail size.
 17. Water stains on the ceiling after rain: what to do the same day.
 18. "One year ago today": a storm from the NOAA Storm Events Database for your county. (NCEI)
-19. The month's storm recap: what was reported in the service area, with links. (SPC, NWS)
+19. The month's storm recap: what was reported in the service area, with links. (NWS)
 20. Storm season in our state: when hail usually comes, without a forecast. (calendar)
 21. How to sign up for your county's emergency alerts. (local emergency office)
 22. Pets and kids during warnings: a calm checklist.
@@ -192,9 +192,9 @@ Contents
 153. October: leaves in the valleys: why the roof's valleys clog first and what that does to water.
 154. November: Veterans Day: veterans on our crew or in our town, with their okay (consent).
 155. November: Thanksgiving week office hours and how to reach us over the long weekend. (holidays file)
-156. November: the month in storm reports for our state, as NOAA SPC listed them. (SPC)
+156. November: the month in storm reports for our state, as the National Weather Service listed them. (NWS)
 157. November: the Atlantic hurricane season closes on the 30th; what coastal followers can put away. (NHC)
 158. December: snow on the roof: when it's normal, when it's heavy, and who to call.
 159. December: year-end thank-you to the crew, names and years with each person's okay (consent).
-160. December: the year in hail reports for our county, from the NOAA SPC archive. (SPC)
+160. December: the year in hail reports for our county, from the storm report archive. (NWS)
 161. December: shortest days of the year: how daylight and cold decide which days we install.

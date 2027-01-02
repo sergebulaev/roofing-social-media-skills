@@ -278,9 +278,9 @@ class Cards(unittest.TestCase):
         e = cards.plan_render({"kind": "event", "title": "Open house", "when": "Sat", "where": "12 Elm"}, cat,
                               business_name="X")
         self.assertEqual((e["template"], e["slots"]["date"], e["slots"]["place"]), ("event-card", "Sat", "12 Elm"))
-        c = cards.plan_render({"kind": "checklist", "title": "T", "items": ["a", "b", "c"], "source": "NOAA SPC"},
+        c = cards.plan_render({"kind": "checklist", "title": "T", "items": ["a", "b", "c"], "source": "NWS reports"},
                               cat, business_name="X")
-        self.assertEqual((c["template"], c["slots"]["footer"]), ("checklist-card", "Source: NOAA SPC"))
+        self.assertEqual((c["template"], c["slots"]["footer"]), ("checklist-card", "Source: NWS reports"))
 
     def test_text_fits_slot(self):
         plan = cards.plan_render({"kind": "checklist", "title": "t", "items": ["x" * 300] * 5},
